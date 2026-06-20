@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Smart Investor">
+<meta name="theme-color" content="#0f1714">
+<link rel="manifest" href="manifest.json">
+<title>Smart Investor — Learn & Quiz</title>
+<style>
+  :root{
+    --bg:#0f1714;
+    --panel:#16221d;
+    --panel-2:#1d2e27;
+    --ink:#e9f1ec;
+    --muted:#9bb3a8;
+    --accent:#2fb37a;
+    --accent-soft:#143b2c;
+    --gold:#e3b341;
+    --good:#3fb950;
+    --good-bg:#0f3a1f;
+    --bad:#f85149;
+    --bad-bg:#3a1414;
+    --line:#27382f;
+    --radius:16px;
+    --shadow:0 8px 30px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  header.app{
+    text-align:center;
+    padding:24px 12px 14px;
+  }
+  header.app .badge{
+    display:inline-block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:14px;
+  }
+  header.app h1{font-size:1.9rem;margin:.1em 0 .15em;letter-spacing:-.5px}
+  header.app p{color:var(--muted);margin:.2em auto;max-width:34em;font-size:.98rem}
+
+  .progress-bar{height:8px;background:var(--panel);border-radius:999px;overflow:hidden;margin:18px 0 6px}
+  .progress-bar > div{height:100%;background:linear-gradient(90deg,var(--accent),#6fe0ad);width:0;transition:width .5s ease}
+  .progress-label{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:8px}
+
+  /* Module list */
+  .modules{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;cursor:pointer;transition:transform .12s ease,border-color .2s ease;
+    display:flex;align-items:center;gap:16px;
+  }
+  .card:active{transform:scale(.99)}
+  .card:hover{border-color:var(--accent)}
+  .card .num{
+    flex:0 0 46px;height:46px;border-radius:12px;background:var(--accent-soft);color:#9af0c6;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;
+  }
+  .card.done .num{background:var(--good-bg);color:var(--good)}
+  .card .meta{flex:1;min-width:0}
+  .card .meta h3{margin:0 0 3px;font-size:1.08rem}
+  .card .meta p{margin:0;color:var(--muted);font-size:.86rem}
+  .card .chev{color:var(--muted);font-size:1.4rem}
+  .card .score-pill{font-size:.74rem;color:var(--good);border:1px solid var(--good);border-radius:999px;padding:2px 9px;margin-top:6px;display:inline-block}
+
+  /* Lesson view */
+  .view{display:none;animation:fade .3s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .back{
+    background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer;
+  }
+  .back:active{background:var(--panel-2)}
+  .topbar .crumb{color:var(--muted);font-size:.82rem;letter-spacing:.04em}
+
+  .lesson h2{font-size:1.55rem;margin:.2em 0 .5em;letter-spacing:-.4px}
+  .lesson h4{color:var(--gold);font-size:1.05rem;margin:1.4em 0 .3em}
+  .lesson p{margin:.6em 0;color:#d4e2da}
+  .lesson ul{margin:.5em 0 .9em;padding-left:1.25em}
+  .lesson li{margin:.35em 0;color:#d4e2da}
+  .lesson .key{
+    background:var(--panel);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:1.1em 0;
+  }
+  .lesson .key strong{color:#9af0c6}
+  .lesson .term{color:#fff;font-weight:600}
+  .lesson em{color:var(--gold);font-style:normal}
+
+  .startquiz{
+    display:block;width:100%;margin:26px 0 8px;padding:16px;border:none;border-radius:14px;
+    background:linear-gradient(90deg,var(--accent),#54cf99);color:#04210f;font-size:1.05rem;font-weight:700;
+    cursor:pointer;box-shadow:var(--shadow);
+  }
+  .startquiz:active{transform:scale(.99)}
+
+  /* Quiz */
+  .qcount{color:var(--muted);font-size:.85rem;margin-bottom:6px}
+  .qprog{height:6px;background:var(--panel);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .qprog>div{height:100%;background:var(--gold);width:0;transition:width .3s}
+  .question{font-size:1.2rem;font-weight:600;margin-bottom:18px}
+  .options{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:14px 16px;font-size:1rem;cursor:pointer;transition:.15s;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default}
+  .opt .letter{
+    flex:0 0 24px;height:24px;border-radius:6px;background:var(--panel-2);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;
+  }
+  .opt.correct{background:var(--good-bg);border-color:var(--good)}
+  .opt.correct .letter{background:var(--good);color:#04210f}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.wrong .letter{background:var(--bad);color:#2a0606}
+
+  .explain{
+    margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    display:none;
+  }
+  .explain.show{display:block}
+  .explain .verdict{font-weight:700;margin-bottom:5px}
+  .explain .verdict.ok{color:var(--good)}
+  .explain .verdict.no{color:var(--bad)}
+  .explain p{margin:.2em 0;color:#d4e2da;font-size:.95rem}
+  .next{
+    margin-top:16px;width:100%;padding:14px;border:none;border-radius:12px;background:var(--accent);
+    color:#04210f;font-size:1rem;font-weight:700;cursor:pointer;display:none;
+  }
+  .next.show{display:block}
+  .next:active{transform:scale(.99)}
+
+  /* Results */
+  .results{text-align:center;padding:20px 0}
+  .results .ring{
+    width:140px;height:140px;border-radius:50%;margin:10px auto 18px;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:conic-gradient(var(--accent) var(--pct,0%), var(--panel) 0);
+  }
+  .results .ring .inner{
+    width:112px;height:112px;border-radius:50%;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+  }
+  .results .ring .pct{font-size:2rem;font-weight:800}
+  .results .ring .sub{font-size:.72rem;color:var(--muted)}
+  .results h2{margin:.2em 0}
+  .results .msg{color:var(--muted);max-width:30em;margin:.4em auto 1.4em}
+  .results .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .results .actions button{
+    padding:13px 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);font-size:.95rem;font-weight:600;cursor:pointer;
+  }
+  .results .actions button.primary{background:var(--accent);border-color:var(--accent);color:#04210f}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:40px;line-height:1.5}
+  .reset{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.78rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <div id="home" class="view active">
+    <header class="app">
+      <span class="badge">Smart Investor</span>
+      <h1>Investing, Made Clear</h1>
+      <p>Twelve short lessons on building wealth as a long-term investor — then test yourself. Built for learning on the go.</p>
+    </header>
+
+    <div class="progress-bar"><div id="overallBar"></div></div>
+    <div class="progress-label" id="overallLabel">0 of 12 lessons completed</div>
+
+    <div class="modules" id="moduleList"></div>
+
+    <footer>
+      Educational overview of general investing principles.
+      Not financial, tax, or investment advice — your situation is unique, and all investing carries risk.
+      <br><button class="reset" id="resetBtn">Reset all progress</button>
+    </footer>
+  </div>
+
+  <!-- ============ LESSON ============ -->
+  <div id="lesson" class="view">
+    <div class="topbar">
+      <button class="back" data-go="home">‹ All lessons</button>
+      <span class="crumb" id="lessonCrumb"></span>
+    </div>
+    <div class="lesson" id="lessonBody"></div>
+    <button class="startquiz" id="startQuizBtn">Take the quiz ›</button>
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <div id="quiz" class="view">
+    <div class="topbar">
+      <button class="back" data-go="lesson">‹ Back to lesson</button>
+      <span class="crumb" id="quizCrumb"></span>
+    </div>
+    <div class="qcount" id="qCount"></div>
+    <div class="qprog"><div id="qProg"></div></div>
+    <div class="question" id="qText"></div>
+    <div class="options" id="qOptions"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="next" id="nextBtn">Next ›</button>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div id="results" class="view">
+    <div class="results">
+      <div class="ring" id="resultRing"><div class="inner"><span class="pct" id="resultPct">0%</span><span class="sub" id="resultFrac"></span></div></div>
+      <h2 id="resultTitle"></h2>
+      <p class="msg" id="resultMsg"></p>
+      <div class="actions">
+        <button id="retryBtn">Retry quiz</button>
+        <button id="reviewBtn">Review lesson</button>
+        <button class="primary" id="homeBtn">Next lesson ›</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   CONTENT
+   ============================================================ */
+const MODULES = [
+  {
+    id:"why",
+    title:"Why Invest? The Power of Compounding",
+    blurb:"Inflation, compounding, and why time is your biggest ally",
+    lesson:`
+      <h2>Why Invest? The Power of Compounding</h2>
+      <p>Money left in a checking account doesn't stand still — it quietly loses value. <span class="term">Inflation</span> is the steady rise in prices over time, meaning each dollar buys a little less each year. Investing is how you put your money to work so it can grow faster than inflation erodes it.</p>
+
+      <div class="key"><strong>Big idea:</strong> The goal of investing isn't to get rich quick. It's to grow your purchasing power steadily over years and decades so your money outpaces inflation.</div>
+
+      <h4>The miracle of compounding</h4>
+      <p><span class="term">Compounding</span> is earning returns on your returns. In year one you earn a return on your original money. In year two you earn a return on the original money <em>plus</em> last year's gains. Over time this snowballs — growth begins to feed on itself.</p>
+      <ul>
+        <li>$10,000 growing at 7% a year becomes roughly $20,000 in 10 years, ~$40,000 in 20 years, and ~$76,000 in 30 years.</li>
+        <li>The longest stretch of growth happens at the <em>end</em>, which is why starting early matters so much.</li>
+      </ul>
+
+      <div class="key"><strong>The Rule of 72:</strong> Divide 72 by your annual return to estimate how many years it takes your money to double. At 8%, money doubles in about 9 years (72 ÷ 8 = 9). <em>(cf. used by Bogle, Buffett as a quick mental check.)</em></div>
+
+      <h4>Why time beats timing</h4>
+      <p>A small amount invested early can outgrow a much larger amount invested later, because the early money has more years to compound. Time in the market is the single most powerful lever an ordinary investor has — and the only one that's truly free.</p>
+
+      <div class="key"><strong>Takeaway:</strong> Start as early as you can, even with small amounts. The most important ingredient in compounding isn't the size of the contribution — it's <em>time</em>.</div>
+    `,
+    quiz:[
+      {q:"What does 'compounding' mean in investing?",
+       opts:["Adding more money each month","Earning returns on your previous returns, not just your original money","Avoiding all taxes","Buying and selling quickly"],
+       a:1,e:"Compounding is earning returns on top of returns already earned. Over time, growth feeds on itself and snowballs."},
+      {q:"Inflation is best described as:",
+       opts:["The interest a bank pays you","The steady rise in prices that reduces what each dollar can buy","A type of investment account","A government tax on savings"],
+       a:1,e:"Inflation erodes purchasing power over time. Investing aims to grow your money faster than inflation shrinks it."},
+      {q:"Using the Rule of 72, about how long does it take money to double at an 8% annual return?",
+       opts:["About 3 years","About 9 years","About 18 years","About 30 years"],
+       a:1,e:"72 ÷ 8 = 9. The Rule of 72 is a quick way to estimate doubling time from an annual rate of return."},
+      {q:"Why does starting to invest early matter so much?",
+       opts:["Markets are safer when you're young","Early money has more years to compound, and the biggest growth comes at the end","Young people pay no taxes","Stocks are cheaper for beginners"],
+       a:1,e:"The longest compounding happens in the later years, so money invested early has far more time to snowball."},
+      {q:"The main reason to invest rather than hold cash is to:",
+       opts:["Guarantee you never lose money","Grow your purchasing power faster than inflation erodes it","Get rich within a year","Avoid ever paying taxes"],
+       a:1,e:"Cash loses value to inflation over time. Investing is how you grow purchasing power over the long run."}
+    ]
+  },
+  {
+    id:"risk",
+    title:"Risk, Return & Diversification",
+    blurb:"Why higher returns demand more risk — and how to tame it",
+    lesson:`
+      <h2>Risk, Return & Diversification</h2>
+      <p>Every investment involves a trade-off between <span class="term">risk</span> (the chance of losing money or seeing it swing in value) and <span class="term">return</span> (what you earn). The two are linked: there is no free lunch.</p>
+
+      <div class="key"><strong>The iron law:</strong> Higher expected returns come with higher risk. Anything promising high returns with "no risk" is a red flag — often a scam.</div>
+
+      <h4>Two kinds of risk</h4>
+      <ul>
+        <li><span class="term">Volatility</span> — how much an investment's value bounces up and down. Stocks are volatile; cash is not.</li>
+        <li><span class="term">Permanent loss</span> — actually losing money for good (a company going bankrupt). This is the risk that truly matters; short-term volatility is survivable if you don't sell.</li>
+      </ul>
+
+      <h4>Diversification: the one free lunch</h4>
+      <p><span class="term">Diversification</span> means spreading your money across many investments so no single one can sink you. When you own hundreds of companies, one going bankrupt barely dents your portfolio.</p>
+
+      <div class="key"><strong>Don't put all your eggs in one basket:</strong> A single stock can go to zero. A broad basket of stocks has never gone to zero. Diversification is often called the only "free lunch" in investing — it reduces risk without necessarily reducing expected return.</div>
+
+      <h4>Systematic vs. specific risk</h4>
+      <ul>
+        <li><span class="term">Specific (diversifiable) risk</span> — tied to one company or industry. You can largely eliminate it by diversifying.</li>
+        <li><span class="term">Systematic (market) risk</span> — affects the whole market (recessions, rate changes). You can't diversify it away; it's the risk you're compensated for bearing.</li>
+      </ul>
+
+      <div class="key"><strong>Takeaway:</strong> You can't escape all risk, and you shouldn't try — risk is what produces return. But you <em>can</em> erase the unrewarded, single-company risk simply by spreading out.</div>
+    `,
+    quiz:[
+      {q:"What is the fundamental relationship between risk and return?",
+       opts:["Higher returns generally require taking on more risk","Risk and return are unrelated","Lower risk always means higher return","Return has nothing to do with risk"],
+       a:0,e:"Risk and expected return are linked. To pursue higher returns you must accept more risk — there is no free lunch."},
+      {q:"Diversification reduces risk by:",
+       opts:["Guaranteeing a profit every year","Spreading money across many investments so no single one can sink you","Investing only in one strong company","Timing the market perfectly"],
+       a:1,e:"By owning many investments, the failure of any single one has little impact on your overall portfolio."},
+      {q:"Which type of risk can be largely eliminated through diversification?",
+       opts:["Systematic (market) risk","Specific (single-company) risk","Inflation risk","Interest-rate risk"],
+       a:1,e:"Specific, single-company risk can be diversified away. Systematic market risk affects everything and cannot be diversified out."},
+      {q:"An investment advertised as 'high return with no risk' should be treated as:",
+       opts:["A great opportunity to act on fast","A red flag, often a scam","Normal for the stock market","A government-backed product"],
+       a:1,e:"High return with no risk violates the basic risk/return trade-off. It's a classic warning sign of fraud."},
+      {q:"For a long-term investor, which risk matters most?",
+       opts:["Short-term volatility (price swings)","Permanent loss of capital","Daily news headlines","Small fluctuations in cash"],
+       a:1,e:"Volatility is survivable if you don't sell; permanent loss — like a single company going bankrupt — is the danger to guard against."}
+    ]
+  },
+  {
+    id:"assets",
+    title:"Stocks, Bonds & Asset Classes",
+    blurb:"The building blocks: equities, fixed income, and cash",
+    lesson:`
+      <h2>Stocks, Bonds & Asset Classes</h2>
+      <p>Investments fall into broad categories called <span class="term">asset classes</span>. The three core ones are stocks, bonds, and cash. Understanding each is the foundation of building a portfolio.</p>
+
+      <h4>Stocks (equities) — ownership</h4>
+      <p>A <span class="term">stock</span> is a share of ownership in a company. As an owner you benefit when the company grows — through rising share prices and sometimes <span class="term">dividends</span> (a slice of profits paid to shareholders).</p>
+      <ul>
+        <li>Highest long-term returns historically (~7–10% a year before inflation).</li>
+        <li>Also the most volatile — big swings, including steep drops.</li>
+        <li>Best suited for long time horizons.</li>
+      </ul>
+
+      <h4>Bonds (fixed income) — lending</h4>
+      <p>A <span class="term">bond</span> is a loan you make to a government or company. They promise to pay you regular interest and return your principal at maturity.</p>
+      <ul>
+        <li>Lower returns than stocks, but steadier.</li>
+        <li>Provide income and cushion a portfolio when stocks fall.</li>
+        <li>Main risks: the borrower defaulting, and rising interest rates lowering a bond's market value.</li>
+      </ul>
+
+      <div class="key"><strong>Stocks vs. bonds in one line:</strong> A stockholder <em>owns</em> a piece of the company; a bondholder <em>lends</em> to it. Owners get paid last but share unlimited upside; lenders get paid first but only what they're owed.</div>
+
+      <h4>Cash and equivalents</h4>
+      <p><span class="term">Cash</span> (savings, money-market funds, short-term Treasury bills) is the safest and most liquid, but barely keeps up with inflation. It's for your emergency fund and money you'll need soon — not long-term growth.</p>
+
+      <div class="key"><strong>Other asset classes:</strong> Real estate, commodities (like gold), and others exist too — but for most investors, a sound mix of stocks and bonds does the heavy lifting.</div>
+    `,
+    quiz:[
+      {q:"Owning a stock means you:",
+       opts:["Have lent money to the company","Own a share of the company","Are guaranteed fixed interest","Are first in line if the company fails"],
+       a:1,e:"A stock is an ownership stake. Stockholders share in the company's growth but are paid after creditors if it fails."},
+      {q:"A bond is essentially:",
+       opts:["A share of company ownership","A loan you make to a government or company","A type of savings account","A share of profits called a dividend"],
+       a:1,e:"A bond is a loan. The borrower pays you interest and repays your principal at maturity."},
+      {q:"Compared with bonds, stocks have historically offered:",
+       opts:["Lower returns and lower volatility","Higher long-term returns but higher volatility","Guaranteed returns","No risk of loss"],
+       a:1,e:"Stocks have delivered higher long-term returns than bonds, but with bigger price swings along the way."},
+      {q:"What role does cash (savings, T-bills) best play in a plan?",
+       opts:["Long-term growth engine","Emergency fund and money needed soon","The bulk of a retirement portfolio","Beating inflation over decades"],
+       a:1,e:"Cash is safe and liquid but barely beats inflation. It's for emergencies and near-term needs, not long-term growth."},
+      {q:"A key risk of bonds is that:",
+       opts:["They can never lose value","Rising interest rates can lower a bond's market value","They always outperform stocks","They give voting rights in the company"],
+       a:1,e:"When rates rise, existing bonds paying lower rates become less valuable. Default risk is the other main bond risk."}
+    ]
+  },
+  {
+    id:"funds",
+    title:"Index Funds & ETFs",
+    blurb:"Why owning the whole market beats picking winners",
+    lesson:`
+      <h2>Index Funds & ETFs</h2>
+      <p>You don't have to pick individual stocks. A <span class="term">fund</span> pools money from many investors to buy a basket of securities, giving you instant diversification in a single purchase.</p>
+
+      <h4>Index funds: the smart default</h4>
+      <p>An <span class="term">index fund</span> doesn't try to beat the market — it simply <em>owns</em> the market by tracking an index like the <span class="term">S&P 500</span> (the 500 largest U.S. companies). You get hundreds or thousands of companies in one low-cost fund.</p>
+
+      <div class="key"><strong>The case for indexing:</strong> Over long periods, the large majority of professional active managers <em>underperform</em> a simple index fund — mostly because of fees and the difficulty of consistently picking winners. Owning the whole haystack beats searching for needles.</div>
+
+      <h4>Active vs. passive</h4>
+      <ul>
+        <li><span class="term">Active funds</span> — a manager tries to beat the market by picking stocks. Higher fees, and most fail to beat their benchmark over time.</li>
+        <li><span class="term">Passive (index) funds</span> — simply match a market index. Very low fees, broad diversification, tax-efficient.</li>
+      </ul>
+
+      <h4>ETFs vs. mutual funds</h4>
+      <ul>
+        <li><span class="term">ETF (exchange-traded fund)</span> — trades on an exchange like a stock, all day long. Often very low cost and tax-efficient.</li>
+        <li><span class="term">Mutual fund</span> — bought/sold once a day at the closing price. Many index mutual funds are excellent too.</li>
+      </ul>
+
+      <div class="key"><strong>The two-second portfolio:</strong> A single broad "total market" or S&P 500 index fund already holds hundreds of companies. For many investors, that — plus some bonds — is a complete, diversified portfolio. <em>(cf. championed by Jack Bogle, founder of Vanguard.)</em></div>
+    `,
+    quiz:[
+      {q:"An index fund aims to:",
+       opts:["Beat the market by picking the best stocks","Match the market by owning a whole index, like the S&P 500","Trade rapidly for short-term gains","Invest only in bonds"],
+       a:1,e:"Index funds track an index rather than trying to beat it, delivering broad diversification at very low cost."},
+      {q:"Over long periods, most professional active fund managers:",
+       opts:["Beat a simple index fund","Underperform a simple index fund, largely due to fees","Match the index exactly","Avoid the stock market"],
+       a:1,e:"The large majority of active managers fail to beat their index over time, mainly because of higher fees."},
+      {q:"What does the S&P 500 represent?",
+       opts:["The 500 cheapest stocks","500 of the largest U.S. companies","All bonds issued by the U.S. government","The 500 newest startups"],
+       a:1,e:"The S&P 500 is an index of about 500 of the largest U.S. companies, widely used as a benchmark for the U.S. stock market."},
+      {q:"A key difference between an ETF and a traditional mutual fund is that an ETF:",
+       opts:["Cannot be diversified","Trades on an exchange throughout the day like a stock","Always has higher fees","Holds only one company"],
+       a:1,e:"ETFs trade all day on an exchange, while mutual funds are priced and traded once daily at the close."},
+      {q:"The main advantage of passive index funds over active funds is:",
+       opts:["Guaranteed higher returns","Much lower fees plus broad diversification","They never lose value","A manager who beats the market every year"],
+       a:1,e:"Low costs and broad diversification are indexing's edge — and low costs are one of the few reliable predictors of better returns."}
+    ]
+  },
+  {
+    id:"allocation",
+    title:"Asset Allocation & Time Horizon",
+    blurb:"The mix of stocks and bonds that fits your timeline",
+    lesson:`
+      <h2>Asset Allocation & Time Horizon</h2>
+      <p><span class="term">Asset allocation</span> is how you divide your money among asset classes — mainly stocks and bonds. Research shows it's the single biggest driver of your long-term results, far more than which specific funds you pick.</p>
+
+      <div class="key"><strong>Big idea:</strong> The right stock/bond mix depends mostly on two things — your <em>time horizon</em> (when you'll need the money) and your <em>risk tolerance</em> (how much volatility you can stomach without panicking).</div>
+
+      <h4>Time horizon drives the mix</h4>
+      <ul>
+        <li><span class="term">Long horizon (10+ years)</span> — you can hold more stocks. Time lets you ride out downturns and capture stocks' higher returns.</li>
+        <li><span class="term">Short horizon (a few years)</span> — favor bonds and cash. You can't risk a crash right before you need the money.</li>
+      </ul>
+
+      <h4>Risk tolerance</h4>
+      <p>The best allocation is one you can <em>stick with</em>. A "perfect" portfolio you abandon in a panic is worse than a more conservative one you hold through thick and thin.</p>
+
+      <div class="key"><strong>A rough rule of thumb:</strong> Some suggest holding roughly "110 minus your age" percent in stocks (so a 30-year-old ~80% stocks, a 70-year-old ~40%). It's just a starting point, not a law — adjust to your own situation.</div>
+
+      <h4>Why bonds, even for growth investors</h4>
+      <p>Bonds reduce the size of your drops and give you "dry powder" — stable assets you can rebalance from to buy stocks when they're cheap. They smooth the ride so you're more likely to stay invested.</p>
+
+      <div class="key"><strong>Takeaway:</strong> Get the big decision — your stock/bond split — roughly right for your timeline and temperament. That matters far more than chasing the hottest fund.</div>
+    `,
+    quiz:[
+      {q:"Asset allocation refers to:",
+       opts:["Picking individual winning stocks","How you divide money among asset classes like stocks and bonds","Timing when to enter the market","Choosing a brokerage firm"],
+       a:1,e:"Asset allocation is your stock/bond/cash mix — research shows it's the biggest driver of long-term results."},
+      {q:"An investor with a long time horizon (20+ years) can generally afford to:",
+       opts:["Hold mostly cash","Hold a higher proportion of stocks","Avoid the market entirely","Only buy short-term bonds"],
+       a:1,e:"A long horizon lets you ride out downturns, so you can hold more stocks to capture their higher long-term returns."},
+      {q:"Money you'll need in just two or three years is best kept in:",
+       opts:["Aggressive growth stocks","Bonds and cash","A single tech stock","Cryptocurrency"],
+       a:1,e:"Short horizons can't survive a crash right before you need the money, so favor safer bonds and cash."},
+      {q:"Why is the 'best' allocation the one you can stick with?",
+       opts:["Brokers require consistency","A plan you abandon in a panic is worse than a steadier one you hold through downturns","It avoids all taxes","It guarantees higher returns"],
+       a:1,e:"Behavior matters more than perfection. An allocation you'll hold through a downturn beats a 'perfect' one you flee."},
+      {q:"Holding some bonds even as a growth investor helps by:",
+       opts:["Guaranteeing you beat the market","Reducing the depth of drops and providing assets to rebalance from","Eliminating all risk","Doubling your returns"],
+       a:1,e:"Bonds cushion declines and serve as 'dry powder' to rebalance into cheap stocks, helping you stay the course."}
+    ]
+  },
+  {
+    id:"costs",
+    title:"The Hidden Cost of Investing",
+    blurb:"Fees, expense ratios, and why small costs do huge damage",
+    lesson:`
+      <h2>The Hidden Cost of Investing</h2>
+      <p>Costs are the silent killer of investment returns. Unlike market performance, fees are one of the few things you can actually control — and controlling them is one of the surest ways to improve your results.</p>
+
+      <div class="key"><strong>Costs are certain; returns are not.</strong> You can't guarantee a fund will beat the market, but you can guarantee a low-cost fund keeps more of whatever the market gives you.</div>
+
+      <h4>The expense ratio</h4>
+      <p>The <span class="term">expense ratio</span> is the annual fee a fund charges, as a percentage of your money. A 0.04% ratio costs $4 a year per $10,000; a 1.0% ratio costs $100 — and that gap compounds for decades.</p>
+      <ul>
+        <li>Good index funds: ~0.03%–0.10%.</li>
+        <li>Many active funds: 0.5%–1.5% or more.</li>
+      </ul>
+
+      <div class="key"><strong>Why a 1% fee is brutal:</strong> Over a 40-year career, a 1% annual fee can quietly consume roughly a <em>quarter or more</em> of your final nest egg. The fee compounds against you exactly as your money compounds for you.</div>
+
+      <h4>Other costs to watch</h4>
+      <ul>
+        <li><span class="term">Loads</span> — sales commissions on some mutual funds. Avoid them; buy "no-load" funds.</li>
+        <li><span class="term">Trading costs / spreads</span> — frequent trading racks up costs and taxes.</li>
+        <li><span class="term">Advisory fees</span> — a 1%-of-assets advisor adds another layer; make sure you're getting value for it.</li>
+      </ul>
+
+      <div class="key"><strong>Takeaway:</strong> "In investing, you get what you <em>don't</em> pay for." Minimizing costs is the closest thing to a guaranteed edge an investor has. <em>(cf. Jack Bogle's lifelong message.)</em></div>
+    `,
+    quiz:[
+      {q:"A fund's 'expense ratio' is:",
+       opts:["A one-time purchase fee","The annual fee charged as a percentage of your invested money","The fund's yearly return","A government tax"],
+       a:1,e:"The expense ratio is the ongoing annual cost of owning a fund, expressed as a percent of assets."},
+      {q:"Why are fees described as the 'silent killer' of returns?",
+       opts:["They only apply in bad years","They're certain and compound against you year after year","They appear on your statement in red","They replace taxes"],
+       a:1,e:"Unlike uncertain returns, fees are guaranteed and compound against you every year, quietly eroding wealth over decades."},
+      {q:"Roughly how much does a 1% annual fee cost on $10,000 in one year?",
+       opts:["$1","$10","$100","$1,000"],
+       a:2,e:"1% of $10,000 is $100 per year — and that drag compounds, consuming a large share of wealth over a lifetime."},
+      {q:"A 'load' on a mutual fund is:",
+       opts:["A measure of risk","A sales commission you pay to buy or sell","The fund's dividend","A type of bond"],
+       a:1,e:"A load is a sales charge. Investors can avoid it by choosing 'no-load' funds."},
+      {q:"Which is generally true about fund costs?",
+       opts:["Higher fees reliably buy higher returns","Low costs are one of the few reliable predictors of better long-term returns","Fees don't affect the final outcome","Only active funds charge fees"],
+       a:1,e:"Low costs are among the strongest predictors of better net returns — you keep more of what the market delivers."}
+    ]
+  },
+  {
+    id:"accounts",
+    title:"Tax-Advantaged Accounts",
+    blurb:"401(k)s, IRAs, Roth vs. traditional, and the employer match",
+    lesson:`
+      <h2>Tax-Advantaged Accounts</h2>
+      <p><em>Where</em> you hold investments matters almost as much as <em>what</em> you hold. Special accounts let your money grow with major tax benefits. (Specifics below are U.S.-focused and simplified — rules change and limits apply.)</p>
+
+      <h4>The big idea: shelter your growth from taxes</h4>
+      <p>In a regular ("taxable") account, you owe tax on dividends and gains. <span class="term">Tax-advantaged accounts</span> let your investments grow without that yearly drag, dramatically boosting long-term compounding.</p>
+
+      <h4>Employer plans: the 401(k)</h4>
+      <ul>
+        <li>A <span class="term">401(k)</span> lets you invest straight from your paycheck, often pre-tax.</li>
+        <li>Many employers offer a <span class="term">matching contribution</span> — free money.</li>
+      </ul>
+
+      <div class="key"><strong>Always grab the match first:</strong> If your employer matches, say, 100% up to 4% of pay, that's an instant 100% return. Capturing the full match is usually the highest-priority move in all of investing.</div>
+
+      <h4>IRAs: Roth vs. Traditional</h4>
+      <ul>
+        <li><span class="term">Traditional IRA/401(k)</span> — contribute <em>pre-tax</em> now (lowering today's taxable income); pay tax when you withdraw in retirement. <em>Tax break today.</em></li>
+        <li><span class="term">Roth IRA/401(k)</span> — contribute <em>after-tax</em> now; withdrawals in retirement are <em>tax-free</em>. <em>Tax break later.</em></li>
+      </ul>
+
+      <div class="key"><strong>Rule of thumb:</strong> Expect to be in a <em>higher</em> tax bracket later? Roth may win (pay tax now while it's cheap). Expect a <em>lower</em> bracket in retirement? Traditional may win. Many people use both.</div>
+
+      <div class="key"><strong>A sensible priority order:</strong> 1) 401(k) up to the full match → 2) max a Roth or Traditional IRA → 3) more into the 401(k) → 4) taxable account for anything beyond.</div>
+    `,
+    quiz:[
+      {q:"What makes a 401(k) employer 'match' so valuable?",
+       opts:["It's a loan you repay later","It's essentially free money — an instant return on your contribution","It eliminates all future taxes","It guarantees stock gains"],
+       a:1,e:"An employer match is free money on top of your own contribution — typically the highest-priority move in investing."},
+      {q:"With a traditional (pre-tax) 401(k) or IRA, you generally:",
+       opts:["Pay tax now and withdraw tax-free later","Get a tax break now and pay tax when you withdraw in retirement","Never pay any tax","Pay tax twice"],
+       a:1,e:"Traditional accounts give a tax break today; you pay ordinary income tax on withdrawals in retirement."},
+      {q:"With a Roth account, qualified withdrawals in retirement are:",
+       opts:["Taxed at the highest rate","Tax-free","Taxed twice","Subject to a 50% penalty"],
+       a:1,e:"Roth contributions are made with after-tax money, so qualified withdrawals — including growth — come out tax-free."},
+      {q:"A Roth may be the better choice if you expect to be in a ___ tax bracket later.",
+       opts:["Lower","Higher","Zero","Negative"],
+       a:1,e:"If you'll be in a higher bracket later, paying tax now (Roth) while rates are lower can be advantageous."},
+      {q:"What is the main benefit of tax-advantaged accounts versus a regular taxable account?",
+       opts:["They guarantee higher returns","Investments grow without the yearly tax drag, boosting compounding","They have no contribution limits","They can never lose value"],
+       a:1,e:"Sheltering growth from annual taxes lets compounding work harder over decades — a powerful, controllable edge."}
+    ]
+  },
+  {
+    id:"dca",
+    title:"Dollar-Cost Averaging & Market Timing",
+    blurb:"Why steady, automatic investing beats waiting for the dip",
+    lesson:`
+      <h2>Dollar-Cost Averaging & Market Timing</h2>
+      <p>Many beginners freeze, waiting for the "right time" to invest. The evidence is humbling: trying to <span class="term">time the market</span> — jumping in and out to catch tops and bottoms — reliably backfires for almost everyone.</p>
+
+      <div class="key"><strong>Time IN the market beats TIMING the market.</strong> Missing just a handful of the best days — which often cluster right after the scariest drops — can devastate long-term returns. The best and worst days tend to be close together.</div>
+
+      <h4>Dollar-cost averaging</h4>
+      <p><span class="term">Dollar-cost averaging (DCA)</span> means investing a fixed amount on a regular schedule (say, every paycheck) regardless of what the market is doing.</p>
+      <ul>
+        <li>When prices are low, your fixed sum buys <em>more</em> shares.</li>
+        <li>When prices are high, it buys <em>fewer</em>.</li>
+        <li>Automatically, you buy more when it's cheap — removing emotion and guesswork.</li>
+      </ul>
+
+      <div class="key"><strong>Automate it:</strong> Set up automatic contributions so investing happens whether you feel optimistic or terrified. Consistency beats willpower, and removing the decision removes the chance to panic.</div>
+
+      <h4>The danger of waiting for the dip</h4>
+      <p>Investors who sit in cash "until things calm down" often miss the recovery — markets tend to rebound sharply and without warning. And "calm" markets are usually expensive ones.</p>
+
+      <div class="key"><strong>Takeaway:</strong> Pick a sound plan, automate steady contributions, and ignore the urge to time tops and bottoms. Boring, consistent investing quietly outperforms clever timing.</div>
+    `,
+    quiz:[
+      {q:"Dollar-cost averaging means:",
+       opts:["Buying only when the market dips","Investing a fixed amount on a regular schedule regardless of price","Selling a fixed amount each month","Putting everything in at the very bottom"],
+       a:1,e:"DCA is investing a set amount on a regular schedule. It buys more shares when prices are low and fewer when high — automatically."},
+      {q:"What does evidence say about trying to time the market?",
+       opts:["It reliably boosts returns","It backfires for almost everyone","It works if you watch the news closely","It's risk-free"],
+       a:1,e:"Market timing reliably fails for most investors. Time in the market beats trying to time it."},
+      {q:"Why is missing the market's best days so damaging?",
+       opts:["The best days are evenly spread out","The best days often cluster right after the scariest drops, when scared investors are out","Best days only happen in bull markets","They don't actually matter"],
+       a:1,e:"Many of the biggest up days come right after sharp declines. Sitting in cash 'until it calms down' risks missing them."},
+      {q:"A practical way to remove emotion from investing is to:",
+       opts:["Check prices hourly","Automate regular contributions","Only invest after big news","Keep all your money in cash"],
+       a:1,e:"Automating contributions means you invest steadily through fear and greed, removing the chance to panic or hesitate."},
+      {q:"An investor who waits in cash 'until things calm down' often:",
+       opts:["Buys at the perfect low","Misses the sharp, unpredictable recovery","Earns guaranteed returns","Avoids all risk forever"],
+       a:1,e:"Markets rebound suddenly and without warning, so waiting for 'calm' frequently means missing the recovery."}
+    ]
+  },
+  {
+    id:"valuation",
+    title:"Reading a Stock: Valuation Basics",
+    blurb:"P/E ratios, earnings, and what 'expensive' really means",
+    lesson:`
+      <h2>Reading a Stock: Valuation Basics</h2>
+      <p>Even if you mostly buy index funds, understanding how stocks are valued makes you a sharper, calmer investor. A stock's price alone tells you almost nothing — what matters is the price <em>relative to</em> what the company earns.</p>
+
+      <div class="key"><strong>Price ≠ value:</strong> A $500 stock can be cheap and a $5 stock can be wildly expensive. You have to compare price to the underlying business.</div>
+
+      <h4>Earnings: the engine of value</h4>
+      <p>A company's <span class="term">earnings</span> (profits) are what ultimately drive its value. <span class="term">EPS (earnings per share)</span> is total profit divided by the number of shares.</p>
+
+      <h4>The P/E ratio</h4>
+      <p>The <span class="term">price-to-earnings (P/E) ratio</span> = share price ÷ earnings per share. It tells you how many dollars you pay for each dollar of annual profit.</p>
+      <ul>
+        <li>A P/E of 20 means you pay $20 for $1 of annual earnings.</li>
+        <li>High P/E → investors expect strong growth (or the stock is pricey).</li>
+        <li>Low P/E → modest expectations (or a bargain — or a troubled company).</li>
+      </ul>
+
+      <div class="key"><strong>Context is everything:</strong> A P/E is only meaningful compared to the company's own history, its industry, and the broader market. A fast-growing tech firm and a stable utility naturally carry very different P/Es.</div>
+
+      <h4>A few other gauges</h4>
+      <ul>
+        <li><span class="term">Dividend yield</span> — annual dividend ÷ price; the income a stock pays.</li>
+        <li><span class="term">Market capitalization</span> — share price × total shares; the company's overall size.</li>
+        <li><span class="term">P/B (price-to-book)</span> — price versus the company's net asset value.</li>
+      </ul>
+
+      <div class="key"><strong>Value vs. growth:</strong> <em>Value</em> investing seeks solid companies trading cheaply relative to earnings; <em>growth</em> investing pays more for companies expected to expand rapidly. Both have their seasons. <em>(cf. Benjamin Graham, "The Intelligent Investor".)</em></div>
+    `,
+    quiz:[
+      {q:"The price-to-earnings (P/E) ratio measures:",
+       opts:["A company's total debt","How many dollars you pay for each dollar of annual earnings","The dividend a stock pays","The number of shares outstanding"],
+       a:1,e:"P/E = price ÷ earnings per share. It shows how much you pay for each dollar of the company's annual profit."},
+      {q:"Why does a stock's price alone tell you little about whether it's expensive?",
+       opts:["Prices are always random","You must compare price to the company's earnings and value","High prices always mean a good company","Low prices always mean a bargain"],
+       a:1,e:"A $500 stock can be cheap and a $5 stock costly. Valuation compares price to underlying earnings and value."},
+      {q:"A relatively high P/E ratio often signals that investors:",
+       opts:["Expect the company to shrink","Expect strong future growth (or the stock is pricey)","Believe the company will go bankrupt","Are ignoring the company"],
+       a:1,e:"A high P/E usually reflects high growth expectations — or simply that the stock has become expensive."},
+      {q:"To judge whether a P/E ratio is high or low, you should compare it to:",
+       opts:["Nothing — the number stands alone","The company's history, its industry, and the broader market","The CEO's salary","The stock's price ten years ago only"],
+       a:1,e:"P/E is only meaningful in context — versus the firm's own past, its peers, and the overall market."},
+      {q:"'Value' investing generally seeks:",
+       opts:["The most expensive, fastest-growing stocks","Solid companies trading cheaply relative to their earnings","Only brand-new companies","Stocks with no earnings"],
+       a:1,e:"Value investing looks for sound businesses priced low relative to earnings or assets — the tradition of Benjamin Graham."}
+    ]
+  },
+  {
+    id:"behavior",
+    title:"Behavioral Investing & Common Mistakes",
+    blurb:"Your own brain is the biggest threat to your returns",
+    lesson:`
+      <h2>Behavioral Investing & Common Mistakes</h2>
+      <p>The biggest obstacle between you and good returns usually isn't the market — it's <em>you</em>. Human brains are wired in ways that sabotage investors. Knowing the traps is half the battle.</p>
+
+      <div class="key"><strong>The investor's real enemy:</strong> "The investor's chief problem — and even his worst enemy — is likely to be himself." Discipline matters more than brilliance. <em>(cf. Benjamin Graham.)</em></div>
+
+      <h4>The big behavioral traps</h4>
+      <ul>
+        <li><span class="term">Loss aversion</span> — losses hurt about twice as much as equal gains feel good, tempting us to sell in a panic.</li>
+        <li><span class="term">Herding / FOMD &amp; FOMO</span> — buying what's hot (after it's risen) and selling what's crashing — the opposite of "buy low, sell high."</li>
+        <li><span class="term">Recency bias</span> — assuming recent trends will continue forever, at exactly the wrong moments.</li>
+        <li><span class="term">Overconfidence</span> — believing you can beat the market by trading more, which usually lowers returns.</li>
+        <li><span class="term">Anchoring</span> — fixating on an irrelevant number, like the price you paid, instead of the company's prospects.</li>
+      </ul>
+
+      <div class="key"><strong>The behavior gap:</strong> Studies repeatedly find the <em>average investor</em> earns less than the very funds they own — because they buy high (greed) and sell low (fear). The fund did fine; the behavior didn't.</div>
+
+      <h4>How to protect yourself</h4>
+      <ul>
+        <li>Write a simple plan in calm times and follow it when you're scared.</li>
+        <li>Automate contributions so emotion never gets a vote.</li>
+        <li>Check your portfolio <em>less</em> often — daily watching breeds panic.</li>
+        <li>Treat market drops as sales, not disasters: stocks on sale are a long-term investor's friend.</li>
+      </ul>
+
+      <div class="key"><strong>Takeaway:</strong> Good investing is more about temperament than IQ. The investor who can stay calm and stick to a plan beats the genius who panics.</div>
+    `,
+    quiz:[
+      {q:"According to behavioral finance, the average investor often earns LESS than the funds they own because they:",
+       opts:["Pick bad funds","Buy high out of greed and sell low out of fear","Hold for too long","Pay no fees"],
+       a:1,e:"The 'behavior gap': poor timing — buying after rises and selling during crashes — costs investors versus simply holding."},
+      {q:"'Loss aversion' is the tendency to:",
+       opts:["Feel losses far more intensely than equivalent gains","Enjoy losing money","Ignore all risk","Never sell anything"],
+       a:0,e:"Losses sting about twice as much as equal gains feel good, which tempts investors to sell in a panic at the worst time."},
+      {q:"Buying an investment mainly because it has recently soared and everyone's talking about it is an example of:",
+       opts:["Diversification","Herding / chasing performance","Dollar-cost averaging","Rebalancing"],
+       a:1,e:"Herding and chasing hot performance often means buying high — the opposite of disciplined investing."},
+      {q:"A practical defense against emotional mistakes is to:",
+       opts:["Check your portfolio every hour","Write a plan in calm times and follow it when scared","Trade based on the news","Sell whenever the market falls"],
+       a:1,e:"A written plan and automated contributions keep emotion from driving decisions during fearful or euphoric moments."},
+      {q:"For a long-term investor, a sharp market drop is best viewed as:",
+       opts:["A disaster requiring you to sell","A sale — a chance to buy good assets cheaper","A reason to stop investing forever","Proof that investing doesn't work"],
+       a:1,e:"Lower prices let your ongoing contributions buy more. Disciplined investors treat drops as opportunities, not catastrophes."}
+    ]
+  },
+  {
+    id:"portfolio",
+    title:"Building & Rebalancing a Portfolio",
+    blurb:"Putting it together and keeping it on target over time",
+    lesson:`
+      <h2>Building & Rebalancing a Portfolio</h2>
+      <p>Now we assemble the pieces into a real, working <span class="term">portfolio</span> — your complete collection of investments — and learn to maintain it with minimal effort.</p>
+
+      <h4>A simple, powerful structure</h4>
+      <p>You don't need dozens of funds. A handful of broad, low-cost index funds can cover the world:</p>
+      <ul>
+        <li>A <span class="term">total U.S. stock</span> (or S&P 500) index fund.</li>
+        <li>A <span class="term">total international stock</span> index fund.</li>
+        <li>A <span class="term">total bond</span> index fund.</li>
+      </ul>
+      <div class="key"><strong>The "three-fund portfolio":</strong> Those three funds, in a mix that suits your time horizon, give you thousands of companies and bonds worldwide — diversified, cheap, and easy to manage.</div>
+
+      <h4>Or even simpler: one fund</h4>
+      <p>A <span class="term">target-date fund</span> bundles all of this into a single fund tied to your retirement year. It holds a diversified mix and automatically grows more conservative as you age — a complete portfolio in one decision.</p>
+
+      <h4>Rebalancing: staying on target</h4>
+      <p>Over time, winners grow and your mix drifts. If stocks surge, an 80/20 portfolio might become 90/10 — now riskier than you intended. <span class="term">Rebalancing</span> means periodically selling a bit of what's grown and buying what's lagged to restore your target.</p>
+
+      <div class="key"><strong>Rebalancing enforces discipline:</strong> It mechanically makes you <em>sell high and buy low</em> — trimming the hot asset, adding to the unloved one — without relying on emotion or forecasts.</div>
+
+      <h4>How often?</h4>
+      <ul>
+        <li>Once a year, or when an allocation drifts more than ~5 percentage points off target, is plenty.</li>
+        <li>In tax-advantaged accounts, rebalancing triggers no tax — another reason to use them.</li>
+        <li>You can also rebalance simply by directing <em>new</em> contributions to the lagging asset.</li>
+      </ul>
+
+      <div class="key"><strong>Takeaway:</strong> Build a simple, diversified, low-cost portfolio; automate contributions; rebalance occasionally; then leave it alone. Simplicity and consistency win.</div>
+    `,
+    quiz:[
+      {q:"Rebalancing a portfolio means:",
+       opts:["Selling everything during a crash","Periodically restoring your target mix by trimming winners and adding to laggards","Buying only the best-performing fund","Checking prices every day"],
+       a:1,e:"Rebalancing brings your drifted allocation back to target — selling some of what grew and buying what lagged."},
+      {q:"How does rebalancing enforce good discipline?",
+       opts:["It guarantees gains","It mechanically makes you sell high and buy low","It eliminates all risk","It avoids the need to diversify"],
+       a:1,e:"By trimming the asset that surged and adding to the one that lagged, rebalancing automates 'sell high, buy low.'"},
+      {q:"A 'target-date fund' is appealing because it:",
+       opts:["Guarantees a return by your retirement year","Holds a diversified mix and automatically grows more conservative as you age","Invests only in one company","Never charges fees"],
+       a:1,e:"A target-date fund is a complete, diversified portfolio in one fund that automatically de-risks as the date approaches."},
+      {q:"The classic 'three-fund portfolio' typically combines:",
+       opts:["Three individual hot stocks","Total U.S. stock, total international stock, and total bond index funds","Three cryptocurrencies","Three actively managed funds"],
+       a:1,e:"A U.S. stock fund, an international stock fund, and a bond fund deliver worldwide diversification cheaply and simply."},
+      {q:"A reasonable approach to how often you rebalance is:",
+       opts:["Every single day","About once a year, or when your mix drifts ~5 points off target","Never","Only after watching the news"],
+       a:1,e:"Annual rebalancing, or when allocations drift materially (~5 points), is plenty. Overdoing it adds costs and taxes."}
+    ]
+  },
+  {
+    id:"crashes",
+    title:"Crashes, Bubbles & Staying the Course",
+    blurb:"Surviving the storms that test every investor",
+    lesson:`
+      <h2>Crashes, Bubbles & Staying the Course</h2>
+      <p>Markets don't go up in a straight line. Every long-term investor will live through scary declines. Understanding them in advance is what lets you survive — and even profit from — the storms.</p>
+
+      <h4>The vocabulary of decline</h4>
+      <ul>
+        <li><span class="term">Correction</span> — a drop of 10% or more from a recent peak. Common; happens roughly every year or two.</li>
+        <li><span class="term">Bear market</span> — a drop of 20% or more. Happens every several years on average.</li>
+        <li><span class="term">Crash</span> — a sudden, severe plunge over days or weeks.</li>
+      </ul>
+
+      <div class="key"><strong>Declines are the price of admission:</strong> Stocks' higher long-term returns exist <em>because</em> you must endure these gut-wrenching drops. The volatility is the toll you pay for the reward — and historically the market has gone on to new highs after every single decline.</div>
+
+      <h4>Bubbles</h4>
+      <p>A <span class="term">bubble</span> forms when prices detach from any reasonable value, driven by euphoria and the fear of missing out — tulips, dot-coms, and various manias since. Bubbles eventually burst. Broad diversification and a steady plan protect you from betting the farm on the latest craze.</p>
+
+      <div class="key"><strong>"Be fearful when others are greedy, and greedy when others are fearful."</strong> The best buying opportunities feel the most terrifying; the most dangerous moments feel euphoric. <em>(cf. Warren Buffett.)</em></div>
+
+      <h4>How to stay the course</h4>
+      <ul>
+        <li>Keep an <span class="term">emergency fund</span> (3–6 months of expenses) in cash so you're never forced to sell investments at a bad time.</li>
+        <li>Remember your time horizon — a 30% drop matters little if you won't touch the money for 20 years.</li>
+        <li>Keep contributing through downturns; you're buying at a discount.</li>
+        <li>Turn off the financial news during panics; it's engineered to frighten.</li>
+      </ul>
+
+      <div class="key"><strong>Takeaway:</strong> The investor who calmly holds (and keeps buying) through crashes captures the market's full long-term return. Doing nothing — sticking to the plan — is often the hardest and most profitable move.</div>
+    `,
+    quiz:[
+      {q:"A 'bear market' is generally defined as a decline of:",
+       opts:["5% or more","10% or more","20% or more","50% or more"],
+       a:2,e:"A drop of 20%+ from a recent peak is a bear market. A 10%+ drop is called a correction."},
+      {q:"Why do stocks offer higher long-term returns than safer assets?",
+       opts:["Because they never fall","As compensation for enduring volatility and scary declines","Because the government guarantees them","Because they have no risk"],
+       a:1,e:"The higher return is the reward for bearing volatility. The gut-wrenching drops are the 'price of admission.'"},
+      {q:"Buffett's advice to 'be greedy when others are fearful' suggests that the best buying opportunities:",
+       opts:["Feel comfortable and obvious","Often feel the most terrifying","Only appear in bull markets","Come with guaranteed profits"],
+       a:1,e:"Great opportunities usually arrive during fear and falling prices, while euphoria often marks the riskiest moments."},
+      {q:"Keeping an emergency fund in cash helps an investor by:",
+       opts:["Boosting stock returns","Avoiding being forced to sell investments at a bad time","Eliminating market risk","Replacing the need to invest"],
+       a:1,e:"A cash cushion means a job loss or surprise bill won't force you to sell investments during a downturn."},
+      {q:"Historically, after major market declines the broad market has:",
+       opts:["Never recovered","Eventually gone on to new highs","Stayed flat forever","Been shut down"],
+       a:1,e:"The market has recovered from every past decline and reached new highs — which is why staying invested has rewarded patience."}
+    ]
+  }
+];
+
+/* ============================================================
+   STATE & STORAGE
+   ============================================================ */
+const STORE_KEY = "smartInvestorProgress_v1";
+let progress = loadProgress();
+let current = { modIndex:0, qIndex:0, score:0, answered:false };
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function show(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(view).classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(){
+  const list = document.getElementById("moduleList");
+  list.innerHTML = "";
+  let doneCount = 0;
+  MODULES.forEach((m,i)=>{
+    const p = progress[m.id];
+    const done = p && p.best != null;
+    if(done) doneCount++;
+    const card = document.createElement("div");
+    card.className = "card" + (done ? " done" : "");
+    card.innerHTML = `
+      <div class="num">${done ? "✓" : (i+1)}</div>
+      <div class="meta">
+        <h3>${m.title}</h3>
+        <p>${m.blurb}</p>
+        ${done ? `<span class="score-pill">Best: ${p.best}/${m.quiz.length}</span>` : ""}
+      </div>
+      <div class="chev">›</div>`;
+    card.addEventListener("click",()=>openLesson(i));
+    list.appendChild(card);
+  });
+  const pct = Math.round(doneCount/MODULES.length*100);
+  document.getElementById("overallBar").style.width = pct + "%";
+  document.getElementById("overallLabel").textContent =
+    `${doneCount} of ${MODULES.length} lessons completed`;
+}
+
+/* ============================================================
+   LESSON
+   ============================================================ */
+function openLesson(i){
+  current.modIndex = i;
+  const m = MODULES[i];
+  document.getElementById("lessonCrumb").textContent = `Lesson ${i+1} of ${MODULES.length}`;
+  document.getElementById("lessonBody").innerHTML = m.lesson;
+  show("lesson");
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function startQuiz(){
+  current.qIndex = 0;
+  current.score = 0;
+  current.answered = false;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const m = MODULES[current.modIndex];
+  const q = m.quiz[current.qIndex];
+  current.answered = false;
+
+  document.getElementById("quizCrumb").textContent = m.title;
+  document.getElementById("qCount").textContent =
+    `Question ${current.qIndex+1} of ${m.quiz.length}`;
+  document.getElementById("qProg").style.width =
+    (current.qIndex/m.quiz.length*100) + "%";
+  document.getElementById("qText").textContent = q.q;
+
+  const letters = ["A","B","C","D","E"];
+  const opts = document.getElementById("qOptions");
+  opts.innerHTML = "";
+  q.opts.forEach((text,idx)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="letter">${letters[idx]}</span><span>${text}</span>`;
+    b.addEventListener("click",()=>selectAnswer(idx));
+    opts.appendChild(b);
+  });
+
+  const ex = document.getElementById("qExplain");
+  ex.className = "explain";
+  ex.innerHTML = "";
+  document.getElementById("nextBtn").className = "next";
+}
+
+function selectAnswer(idx){
+  if(current.answered) return;
+  current.answered = true;
+  const m = MODULES[current.modIndex];
+  const q = m.quiz[current.qIndex];
+  const buttons = document.querySelectorAll("#qOptions .opt");
+  buttons.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===q.a) b.classList.add("correct");
+    if(i===idx && idx!==q.a) b.classList.add("wrong");
+  });
+
+  const correct = idx===q.a;
+  if(correct) current.score++;
+
+  const ex = document.getElementById("qExplain");
+  ex.className = "explain show";
+  ex.innerHTML = `
+    <div class="verdict ${correct?"ok":"no"}">${correct?"✓ Correct":"✗ Not quite"}</div>
+    <p>${q.e}</p>`;
+
+  const next = document.getElementById("nextBtn");
+  next.className = "next show";
+  next.textContent = (current.qIndex < m.quiz.length-1) ? "Next ›" : "See results ›";
+}
+
+function nextQuestion(){
+  const m = MODULES[current.modIndex];
+  if(current.qIndex < m.quiz.length-1){
+    current.qIndex++;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:"instant"});
+  } else {
+    finishQuiz();
+  }
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function finishQuiz(){
+  const m = MODULES[current.modIndex];
+  const total = m.quiz.length;
+  const score = current.score;
+  const pct = Math.round(score/total*100);
+
+  const prev = progress[m.id] && progress[m.id].best != null ? progress[m.id].best : -1;
+  if(score > prev){
+    progress[m.id] = { best: score, total };
+    saveProgress();
+  }
+
+  const ring = document.getElementById("resultRing");
+  ring.style.setProperty("--pct", pct + "%");
+  document.getElementById("resultPct").textContent = pct + "%";
+  document.getElementById("resultFrac").textContent = `${score} / ${total}`;
+
+  let title, msg;
+  if(pct===100){ title="Perfect! 🎉"; msg="Flawless. You've mastered this topic — move on to the next lesson."; }
+  else if(pct>=80){ title="Great work! 👏"; msg="Strong grasp of the material. A quick review of any missed points and you're set."; }
+  else if(pct>=60){ title="Good progress 👍"; msg="You've got the basics. Review the lesson to lock in the details, then retry."; }
+  else { title="Keep going 💪"; msg="Investing wisdom takes repetition. Re-read the lesson and try the quiz again — it'll click."; }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMsg").textContent = msg;
+  show("results");
+}
+
+/* ============================================================
+   EVENT WIRING
+   ============================================================ */
+document.querySelectorAll("[data-go]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const dest = btn.getAttribute("data-go");
+    if(dest==="home"){ renderHome(); show("home"); }
+    else if(dest==="lesson"){ openLesson(current.modIndex); }
+  });
+});
+document.getElementById("startQuizBtn").addEventListener("click",startQuiz);
+document.getElementById("nextBtn").addEventListener("click",nextQuestion);
+document.getElementById("retryBtn").addEventListener("click",startQuiz);
+document.getElementById("reviewBtn").addEventListener("click",()=>openLesson(current.modIndex));
+document.getElementById("homeBtn").addEventListener("click",()=>{
+  // advance to next lesson if available, else home
+  if(current.modIndex < MODULES.length-1){
+    openLesson(current.modIndex+1);
+  } else {
+    renderHome(); show("home");
+  }
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("Reset all quiz progress and scores?")){
+    progress = {};
+    saveProgress();
+    renderHome();
+  }
+});
+
+/* INIT */
+renderHome();
+
+/* Service worker — offline support */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
+}
+</script>
+</body>
+</html>

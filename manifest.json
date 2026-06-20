@@ -1,0 +1,9 @@
+{
+  "name": "Smart Investor — Learn & Quiz",
+  "short_name": "Smart Investor",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1714",
+  "theme_color": "#0f1714",
+  "icons": []
+}
