@@ -178,7 +178,7 @@
     <header class="app">
       <span class="badge">Smart Investor</span>
       <h1>Investing, Made Clear</h1>
-      <p>Twelve short lessons on building wealth as a long-term investor — then test yourself. Built for learning on the go.</p>
+      <p>Short, focused lessons on building wealth and understanding markets — then test yourself. Built for learning on the go.</p>
     </header>
 
     <div class="progress-bar"><div id="overallBar"></div></div>
@@ -512,53 +512,6 @@ const MODULES = [
     ]
   },
   {
-    id:"accounts",
-    title:"Tax-Advantaged Accounts",
-    blurb:"401(k)s, IRAs, Roth vs. traditional, and the employer match",
-    lesson:`
-      <h2>Tax-Advantaged Accounts</h2>
-      <p><em>Where</em> you hold investments matters almost as much as <em>what</em> you hold. Special accounts let your money grow with major tax benefits. (Specifics below are U.S.-focused and simplified — rules change and limits apply.)</p>
-
-      <h4>The big idea: shelter your growth from taxes</h4>
-      <p>In a regular ("taxable") account, you owe tax on dividends and gains. <span class="term">Tax-advantaged accounts</span> let your investments grow without that yearly drag, dramatically boosting long-term compounding.</p>
-
-      <h4>Employer plans: the 401(k)</h4>
-      <ul>
-        <li>A <span class="term">401(k)</span> lets you invest straight from your paycheck, often pre-tax.</li>
-        <li>Many employers offer a <span class="term">matching contribution</span> — free money.</li>
-      </ul>
-
-      <div class="key"><strong>Always grab the match first:</strong> If your employer matches, say, 100% up to 4% of pay, that's an instant 100% return. Capturing the full match is usually the highest-priority move in all of investing.</div>
-
-      <h4>IRAs: Roth vs. Traditional</h4>
-      <ul>
-        <li><span class="term">Traditional IRA/401(k)</span> — contribute <em>pre-tax</em> now (lowering today's taxable income); pay tax when you withdraw in retirement. <em>Tax break today.</em></li>
-        <li><span class="term">Roth IRA/401(k)</span> — contribute <em>after-tax</em> now; withdrawals in retirement are <em>tax-free</em>. <em>Tax break later.</em></li>
-      </ul>
-
-      <div class="key"><strong>Rule of thumb:</strong> Expect to be in a <em>higher</em> tax bracket later? Roth may win (pay tax now while it's cheap). Expect a <em>lower</em> bracket in retirement? Traditional may win. Many people use both.</div>
-
-      <div class="key"><strong>A sensible priority order:</strong> 1) 401(k) up to the full match → 2) max a Roth or Traditional IRA → 3) more into the 401(k) → 4) taxable account for anything beyond.</div>
-    `,
-    quiz:[
-      {q:"What makes a 401(k) employer 'match' so valuable?",
-       opts:["It's a loan you repay later","It's essentially free money — an instant return on your contribution","It eliminates all future taxes","It guarantees stock gains"],
-       a:1,e:"An employer match is free money on top of your own contribution — typically the highest-priority move in investing."},
-      {q:"With a traditional (pre-tax) 401(k) or IRA, you generally:",
-       opts:["Pay tax now and withdraw tax-free later","Get a tax break now and pay tax when you withdraw in retirement","Never pay any tax","Pay tax twice"],
-       a:1,e:"Traditional accounts give a tax break today; you pay ordinary income tax on withdrawals in retirement."},
-      {q:"With a Roth account, qualified withdrawals in retirement are:",
-       opts:["Taxed at the highest rate","Tax-free","Taxed twice","Subject to a 50% penalty"],
-       a:1,e:"Roth contributions are made with after-tax money, so qualified withdrawals — including growth — come out tax-free."},
-      {q:"A Roth may be the better choice if you expect to be in a ___ tax bracket later.",
-       opts:["Lower","Higher","Zero","Negative"],
-       a:1,e:"If you'll be in a higher bracket later, paying tax now (Roth) while rates are lower can be advantageous."},
-      {q:"What is the main benefit of tax-advantaged accounts versus a regular taxable account?",
-       opts:["They guarantee higher returns","Investments grow without the yearly tax drag, boosting compounding","They have no contribution limits","They can never lose value"],
-       a:1,e:"Sheltering growth from annual taxes lets compounding work harder over decades — a powerful, controllable edge."}
-    ]
-  },
-  {
     id:"dca",
     title:"Dollar-Cost Averaging & Market Timing",
     blurb:"Why steady, automatic investing beats waiting for the dip",
@@ -649,6 +602,392 @@ const MODULES = [
       {q:"'Value' investing generally seeks:",
        opts:["The most expensive, fastest-growing stocks","Solid companies trading cheaply relative to their earnings","Only brand-new companies","Stocks with no earnings"],
        a:1,e:"Value investing looks for sound businesses priced low relative to earnings or assets — the tradition of Benjamin Graham."}
+    ]
+  },
+  {
+    id:"earnings",
+    title:"Corporate Earnings: The Bottom Line",
+    blurb:"Why profits drive prices, earnings season, and beating expectations",
+    lesson:`
+      <h2>Corporate Earnings: The Bottom Line</h2>
+      <p>Over the long run, a stock is worth the stream of profits the company will produce. That's why <span class="term">earnings</span> (a company's profits) are arguably the single most important fundamental driver of stock prices.</p>
+
+      <div class="key"><strong>Why it matters so much:</strong> "In the short run the market is a voting machine, but in the long run it is a weighing machine." What it ultimately weighs is <em>earnings</em>. Prices can wander in the short term, but over years they track profits. <em>(cf. Benjamin Graham.)</em></div>
+
+      <h4>Earnings season</h4>
+      <p>Public companies report results four times a year (quarterly). The few weeks each quarter when most report is called <span class="term">earnings season</span>. Each report includes <span class="term">revenue</span> (the "top line" — total sales), <span class="term">earnings / net income</span> (the "bottom line" — profit after costs), <span class="term">EPS</span> (earnings per share), and crucially <span class="term">guidance</span> (management's forecast for coming quarters).</p>
+
+      <h4>It's all about expectations</h4>
+      <p>Analysts publish a <span class="term">consensus estimate</span> before each report. The stock usually moves not on the raw number but on the <span class="term">surprise</span> — how results compare to that expectation.</p>
+      <ul>
+        <li><span class="term">Beat</span> — results above expectations; often (not always) lifts the stock.</li>
+        <li><span class="term">Miss</span> — below expectations; often pressures the stock.</li>
+        <li><span class="term">Guidance</span> can matter most of all — a company can beat on this quarter yet fall hard if it <em>lowers</em> its outlook.</li>
+      </ul>
+
+      <div class="key"><strong>Up vs. down — what it signals:</strong> Rising aggregate earnings generally support a rising market (more profit to value); falling earnings are a headwind. But because prices are forward-looking, a stock can drop on great earnings if expectations were even higher, and rise on weak earnings if the worst was already priced in.</div>
+
+      <h4>The whole market runs on earnings too</h4>
+      <p>Add up the earnings of all S&P 500 companies and you get the market's profit engine. Long-term index returns come from two things: <em>earnings growth</em> and changes in the <em>valuation multiple</em> (the P/E) investors will pay.</p>
+
+      <div class="key"><strong>Best source for information:</strong> For a single company — its quarterly press release and <span class="term">10-Q</span> filing on the SEC's <span class="term">EDGAR</span> database, plus the earnings-call transcript (free on sites like Motley Fool or Seeking Alpha). For the big picture — <span class="term">FactSet's "Earnings Insight"</span> (a free weekly report on S&P 500 earnings) and earnings calendars on Yahoo Finance, Nasdaq, or Earnings Whispers.</div>
+    `,
+    quiz:[
+      {q:"Why are corporate earnings considered the most important fundamental driver of a stock's value?",
+       opts:["They determine the dividend by law","Over the long run a stock is worth the profits the company produces","They are guaranteed by the SEC","They set the company's tax rate"],
+       a:1,e:"A stock ultimately reflects the stream of profits a company generates. Over the long run, prices track earnings."},
+      {q:"When a stock moves after an earnings report, it usually reacts most to:",
+       opts:["The absolute profit number alone","How results and guidance compare to expectations (the surprise)","The CEO's salary","The number of employees"],
+       a:1,e:"Markets price in a consensus estimate beforehand, so the stock moves on the surprise versus expectations — and on guidance."},
+      {q:"A company reports record profits but its stock falls sharply. The most likely reason is:",
+       opts:["Record profits always cause selling","It missed expectations or lowered its forward guidance","Earnings don't affect stock prices","The market was closed"],
+       a:1,e:"If results fell short of high expectations, or management cut its outlook (guidance), the stock can drop despite strong absolute numbers."},
+      {q:"In an earnings report, 'guidance' refers to:",
+       opts:["The auditor's signature","Management's forecast for future quarters","The dividend payment date","The stock's ticker symbol"],
+       a:1,e:"Guidance is management's outlook for coming periods — often the most market-moving part of a report."},
+      {q:"A good free source for the big-picture view of S&P 500 earnings is:",
+       opts:["FactSet's weekly 'Earnings Insight' report","A company's hiring page","The stock's daily chart","A press release from a competitor"],
+       a:0,e:"FactSet's free 'Earnings Insight' tracks aggregate S&P 500 earnings; individual filings live on SEC EDGAR (10-Q/10-K)."}
+    ]
+  },
+  {
+    id:"technicals",
+    title:"Technical Indicators: Reading the Chart",
+    blurb:"Moving averages, volume, RSI, and support & resistance",
+    lesson:`
+      <h2>Technical Indicators: Reading the Chart</h2>
+      <p>While <em>fundamental</em> analysis studies the business, <span class="term">technical analysis</span> studies the price chart itself — patterns of price and volume — to judge trend, momentum, and likely turning points. The premise: price action reflects all known information, and trends tend to persist.</p>
+
+      <div class="key"><strong>For a long-term investor:</strong> You don't need technicals to succeed, but they're useful for <em>timing</em> entries and exits and gauging the strength of a trend. Treat them as probabilities, never certainties.</div>
+
+      <h4>Moving averages (MA)</h4>
+      <p>A <span class="term">moving average</span> is the average closing price over a set number of days, smoothing out noise. The <span class="term">50-day</span> and <span class="term">200-day</span> are the most watched.</p>
+      <ul>
+        <li>Price above a rising MA = uptrend; below a falling MA = downtrend.</li>
+        <li><span class="term">Golden cross</span> — the 50-day crossing <em>above</em> the 200-day: a bullish signal.</li>
+        <li><span class="term">Death cross</span> — the 50-day crossing <em>below</em> the 200-day: a bearish signal.</li>
+      </ul>
+
+      <h4>Volume</h4>
+      <p><span class="term">Volume</span> is the number of shares traded. It measures conviction: a price breakout on <em>heavy</em> volume is far more credible than one on light volume, which may fizzle.</p>
+
+      <h4>RSI (Relative Strength Index)</h4>
+      <p>The <span class="term">RSI</span> is a momentum gauge from 0 to 100. Above 70 is considered <span class="term">overbought</span> (stretched, may pull back); below 30 is <span class="term">oversold</span> (beaten down, may bounce). It's a clue about extremes, not a guaranteed reversal.</p>
+
+      <h4>Support, resistance & MACD</h4>
+      <ul>
+        <li><span class="term">Support</span> — a price floor where buyers have tended to step in.</li>
+        <li><span class="term">Resistance</span> — a ceiling where sellers have tended to appear.</li>
+        <li><span class="term">MACD</span> — tracks the relationship between two moving averages to flag shifts in momentum.</li>
+      </ul>
+
+      <div class="key"><strong>The big caveat:</strong> No indicator is a crystal ball. Technicals work best <em>combined</em> with fundamentals and disciplined risk management — and they fail often enough that you must size positions sensibly.</div>
+
+      <div class="key"><strong>Best source for information:</strong> Free charting platforms — <span class="term">TradingView</span> (the most popular), <span class="term">StockCharts</span>, and <span class="term">Finviz</span> — let you plot MAs, RSI, volume, and MACD on any stock.</div>
+    `,
+    quiz:[
+      {q:"Technical analysis primarily studies:",
+       opts:["A company's profits and balance sheet","Patterns of price and volume on the chart","Interest-rate policy","The company's management team"],
+       a:1,e:"Technical analysis focuses on price and volume action, in contrast to fundamental analysis of the underlying business."},
+      {q:"A '50-day moving average' shows:",
+       opts:["The highest price in 50 days","The average closing price over the last 50 days","The number of shares traded in 50 days","The company's 50-day profit"],
+       a:1,e:"A moving average smooths price by averaging closes over a window — here 50 days. The 200-day is also widely watched."},
+      {q:"An RSI reading above 70 traditionally suggests a stock is:",
+       opts:["Oversold and likely to fall further","Overbought and potentially stretched","Guaranteed to rise","Paying a high dividend"],
+       a:1,e:"RSI above 70 is 'overbought' (possible pullback); below 30 is 'oversold' (possible bounce). It flags extremes, not certainties."},
+      {q:"Why does volume matter when confirming a price breakout?",
+       opts:["High volume means the breakout has more conviction behind it","Volume sets the dividend","Low volume guarantees a bigger move","Volume measures the P/E ratio"],
+       a:0,e:"A breakout on heavy volume reflects strong conviction and is more credible; a move on light volume often fizzles."},
+      {q:"A 'golden cross' occurs when:",
+       opts:["The 50-day MA crosses above the 200-day MA","A stock pays a special dividend","RSI hits 100","Volume drops to zero"],
+       a:0,e:"A golden cross (50-day rising above the 200-day) is a bullish trend signal; the reverse is a bearish 'death cross.'"}
+    ]
+  },
+  {
+    id:"sentiment",
+    title:"Market Sentiment: Fear vs. Greed",
+    blurb:"The VIX, put/call ratio, and contrarian signals",
+    lesson:`
+      <h2>Market Sentiment: Fear vs. Greed</h2>
+      <p><span class="term">Sentiment</span> is the crowd's collective mood — how optimistic or fearful investors feel. At <em>extremes</em>, it often works as a <span class="term">contrarian</span> signal: peak fear tends to cluster near market bottoms, and peak greed near tops.</p>
+
+      <div class="key"><strong>The contrarian idea:</strong> When everyone is euphoric, most buying is already done and risk is high. When everyone is terrified, most selling is done and bargains appear. Sentiment extremes mark the moments the crowd is most often wrong.</div>
+
+      <h4>The VIX — Wall Street's "fear gauge"</h4>
+      <p>The <span class="term">VIX</span> measures the volatility investors expect in the S&P 500 over the next 30 days, derived from options prices.</p>
+      <ul>
+        <li>Low VIX (e.g., under ~15) = complacency, calm markets.</li>
+        <li>High VIX (e.g., spiking above ~30–40) = fear; such spikes often coincide with market bottoms.</li>
+      </ul>
+
+      <h4>The put/call ratio</h4>
+      <p>This compares trading in <span class="term">puts</span> (bets on a decline) versus <span class="term">calls</span> (bets on a rise). A very high put/call ratio signals excessive fear — a contrarian bullish hint; a very low ratio signals greedy complacency.</p>
+
+      <h4>Surveys and composite gauges</h4>
+      <ul>
+        <li><span class="term">AAII Investor Sentiment Survey</span> — weekly poll of individual investors' bullishness/bearishness.</li>
+        <li><span class="term">CNN Fear &amp; Greed Index</span> — blends the VIX, momentum, put/call, and more into one 0–100 score.</li>
+      </ul>
+
+      <div class="key"><strong>The caveat:</strong> Sentiment is a <em>timing aid, not a system</em>. "Markets can remain irrational longer than you can remain solvent" — extremes can get more extreme. Use it to check your own emotions, not as a sole trigger.</div>
+
+      <div class="key"><strong>Best source for information:</strong> The <span class="term">CBOE</span> for the VIX and put/call data, the <span class="term">CNN Fear &amp; Greed Index</span> (free, daily), and the <span class="term">AAII</span> sentiment survey.</div>
+    `,
+    quiz:[
+      {q:"At extremes, market sentiment often works as a:",
+       opts:["Guaranteed predictor of next-day prices","Contrarian signal — peak fear near bottoms, peak greed near tops","Measure of a company's earnings","Type of dividend"],
+       a:1,e:"Sentiment extremes tend to mark moments the crowd is wrong: peak fear clusters near bottoms, peak greed near tops."},
+      {q:"The VIX is best known as:",
+       opts:["The 'fear gauge' of expected market volatility","A measure of company profits","The Fed's interest rate","A bond index"],
+       a:0,e:"The VIX reflects expected 30-day S&P 500 volatility from options prices; spikes signal fear and often appear near bottoms."},
+      {q:"A very high put/call ratio generally indicates:",
+       opts:["Excessive greed","Excessive fear (a contrarian bullish hint)","Rising earnings","Falling interest rates"],
+       a:1,e:"Heavy put buying relative to calls reflects fear; at extremes contrarians read it as a potential bullish signal."},
+      {q:"What is the main limitation of using sentiment indicators?",
+       opts:["They are illegal to view","They're a timing aid, not a precise system — extremes can get more extreme","They only work for bonds","They guarantee profits"],
+       a:1,e:"Sentiment helps gauge mood but isn't precise; irrational extremes can persist, so it shouldn't be a sole trigger."},
+      {q:"A good free, daily composite sentiment gauge is the:",
+       opts:["CNN Fear & Greed Index","Company's annual report","S&P 500 dividend yield","Death cross"],
+       a:0,e:"The CNN Fear & Greed Index blends the VIX, momentum, put/call and more into one score; AAII and the CBOE are other sources."}
+    ]
+  },
+  {
+    id:"liquidity",
+    title:"Liquidity: The Market's Fuel",
+    blurb:"What it is, what drives it, and why it moves asset prices",
+    lesson:`
+      <h2>Liquidity: The Market's Fuel</h2>
+      <p>"Liquidity" has two related meanings, and a sharp investor watches both.</p>
+
+      <h4>1. Market liquidity (of an asset)</h4>
+      <p>How easily you can buy or sell something <em>without moving its price</em>. It shows up in the <span class="term">bid-ask spread</span>, trading <span class="term">volume</span>, and market depth.</p>
+      <ul>
+        <li><span class="term">Liquid</span> — large-cap stocks, major ETFs, Treasuries: tight spreads, trade instantly.</li>
+        <li><span class="term">Illiquid</span> — small caps, real estate, exotic assets: wide spreads, hard to exit, especially in a panic.</li>
+      </ul>
+
+      <h4>2. System (macro) liquidity</h4>
+      <p>The total amount of money and credit sloshing through the financial system. This is the bigger market driver.</p>
+
+      <div class="key"><strong>Key factors that influence system liquidity:</strong> central-bank policy (rate cuts and <span class="term">QE</span> add liquidity; hikes and <span class="term">QT</span> drain it), the <span class="term">money supply</span> (M2), bank lending standards, government borrowing flows (Treasury issuance and the Treasury's cash account), and credit spreads.</div>
+
+      <h4>What happens when liquidity rises or falls</h4>
+      <ul>
+        <li><span class="term">Rising liquidity</span> — a "rising tide" that lifts risk assets: stocks and other risk assets tend to climb, spreads tighten, volatility falls. Cheap, plentiful money flows into investments.</li>
+        <li><span class="term">Falling liquidity</span> — the tide goes out: risk assets struggle or fall, the riskiest drop first, spreads widen, and volatility rises. "Don't fight the Fed" is really a statement about liquidity.</li>
+      </ul>
+
+      <div class="key"><strong>Why it matters:</strong> Many big market moves are driven less by earnings than by the flood or drought of liquidity. Knowing whether the tide is coming in or going out frames every other decision.</div>
+
+      <div class="key"><strong>Best source for information:</strong> The Fed's <span class="term">FRED</span> database (track the Fed balance sheet "WALCL" and money supply "M2"), the Fed's weekly <span class="term">H.4.1</span> balance-sheet release, and <span class="term">financial conditions indices</span> like the Chicago Fed's NFCI or the Goldman Sachs FCI. For a single asset's liquidity, watch its bid-ask spread and average volume.</div>
+    `,
+    quiz:[
+      {q:"In the context of a single asset, 'liquidity' means:",
+       opts:["How much profit it makes","How easily you can buy or sell it without moving its price","Its dividend yield","Its credit rating"],
+       a:1,e:"Asset liquidity is the ease of trading without moving the price — reflected in the bid-ask spread, volume, and depth."},
+      {q:"Which action by a central bank tends to ADD system liquidity?",
+       opts:["Raising interest rates","Quantitative tightening (QT)","Cutting rates and quantitative easing (QE)","Selling its bond holdings"],
+       a:2,e:"Rate cuts and QE inject money and credit; rate hikes and QT drain liquidity from the system."},
+      {q:"When system liquidity is rising, risk assets like stocks tend to:",
+       opts:["Fall sharply","Climb, as a 'rising tide lifts all boats'","Stay perfectly flat","Become illiquid"],
+       a:1,e:"Ample, cheap money flows into investments, lifting risk assets, tightening spreads, and calming volatility."},
+      {q:"Which is a classic sign of a LIQUID asset?",
+       opts:["A wide bid-ask spread and thin volume","A tight bid-ask spread and heavy volume","No buyers at any price","A long settlement delay"],
+       a:1,e:"Liquid assets (large caps, Treasuries) trade with tight spreads and high volume; illiquid ones have wide spreads and thin trading."},
+      {q:"A good source for tracking macro liquidity is:",
+       opts:["The Fed's FRED database (balance sheet, M2) and financial conditions indices","A company's earnings call","The stock's RSI","A press release"],
+       a:0,e:"FRED (Fed balance sheet, M2), the Fed's H.4.1 release, and financial conditions indices (e.g., Chicago Fed NFCI) track system liquidity."}
+    ]
+  },
+  {
+    id:"fed",
+    title:"The Fed & the Stock Market",
+    blurb:"Rates, QE/QT, and how policy ripples through every asset",
+    lesson:`
+      <h2>The Fed & the Stock Market</h2>
+      <p>The <span class="term">Federal Reserve</span> — the U.S. central bank — is the most powerful force in financial markets. Its dual mandate is stable prices (low inflation) and maximum employment, and the tools it uses to pursue them move stocks, bonds, and the dollar.</p>
+
+      <h4>The Fed's key instruments</h4>
+      <ul>
+        <li><span class="term">The federal funds rate</span> — its main lever, the short-term policy interest rate. <em>Raising</em> rates ("tightening") cools the economy and inflation; <em>cutting</em> rates ("easing") stimulates growth.</li>
+        <li><span class="term">Quantitative easing (QE) / tightening (QT)</span> — buying bonds to inject money and lower long-term rates (QE), or shrinking its balance sheet to drain liquidity (QT).</li>
+        <li><span class="term">Forward guidance</span> — signaling the likely future path of policy, including the famous <span class="term">"dot plot"</span> of officials' rate projections.</li>
+      </ul>
+
+      <div class="key"><strong>The golden rule:</strong> "Don't fight the Fed." When the Fed is easing, the wind is at the market's back; when it's tightening, it's a headwind. Markets often move on what the Fed is <em>expected</em> to do next, not just what it just did.</div>
+
+      <h4>How Fed policy ripples through assets</h4>
+      <ul>
+        <li><span class="term">Currency (the dollar)</span> — higher rates tend to <em>strengthen</em> the dollar (they attract global capital seeking yield); cuts tend to weaken it.</li>
+        <li><span class="term">Fixed income (bonds)</span> — when rates rise, existing bond prices <em>fall</em> (yields up, prices down). The Fed controls the short end directly; long-term yields also reflect growth and inflation expectations.</li>
+        <li><span class="term">Equities (stocks)</span> — higher rates raise the discount rate used to value future profits (hurting valuations, especially fast-growing/tech stocks), increase borrowing costs, and let bonds compete with stocks for capital. Rate cuts generally support equities.</li>
+      </ul>
+
+      <div class="key"><strong>Why growth stocks are rate-sensitive:</strong> Their value rests on profits far in the future. Higher rates discount those distant profits more heavily, so high-growth names often fall hardest when rates rise — and rally hardest when rates fall.</div>
+
+      <div class="key"><strong>Best source for information:</strong> <span class="term">federalreserve.gov</span> for FOMC statements, minutes, and the dot plot (the "SEP"); the <span class="term">CME FedWatch Tool</span> for market-implied odds of the next rate move; and <span class="term">FRED</span> for the underlying data.</div>
+    `,
+    quiz:[
+      {q:"What is the Fed's main policy lever?",
+       opts:["The corporate tax rate","The federal funds (short-term policy) interest rate","The minimum wage","The stock market index"],
+       a:1,e:"The federal funds rate is the Fed's primary tool — raising it tightens policy, cutting it eases."},
+      {q:"All else equal, when the Fed RAISES interest rates, the U.S. dollar tends to:",
+       opts:["Strengthen, as higher yields attract capital","Become worthless","Always weaken","Be unaffected"],
+       a:0,e:"Higher rates attract global capital seeking yield, which tends to strengthen the dollar; cuts tend to weaken it."},
+      {q:"When interest rates rise, the prices of existing bonds generally:",
+       opts:["Rise","Fall","Stay exactly the same","Double"],
+       a:1,e:"Bond prices move inversely to rates: when rates rise, existing lower-rate bonds become less valuable, so their prices fall."},
+      {q:"Why are high-growth (e.g., tech) stocks especially sensitive to rising rates?",
+       opts:["They pay the largest dividends","Their value rests on distant future profits, which higher rates discount more heavily","They are owned only by the Fed","They have no earnings ever"],
+       a:1,e:"Higher discount rates reduce the present value of profits far in the future, hitting growth stocks hardest."},
+      {q:"To see the market's expectations for the Fed's next rate move, a useful tool is:",
+       opts:["The CME FedWatch Tool","A company's 10-K","The VIX put/call ratio","A stock's golden cross"],
+       a:0,e:"The CME FedWatch Tool shows market-implied odds of rate moves; the Fed's own statements and dot plot are at federalreserve.gov."}
+    ]
+  },
+  {
+    id:"macro",
+    title:"Macro Dimensions to Watch",
+    blurb:"Growth, inflation, jobs, and rates — the big-picture drivers",
+    lesson:`
+      <h2>Macro Dimensions to Watch</h2>
+      <p>Individual stocks float on a sea of <span class="term">macroeconomics</span> — the economy-wide forces that shape the environment every company operates in. You don't have to be an economist, but knowing the handful of variables that matter keeps you oriented.</p>
+
+      <h4>The variables that move markets</h4>
+      <ul>
+        <li><span class="term">Growth (GDP)</span> — total economic output. A <span class="term">recession</span> is broadly a sustained decline (rule of thumb: two negative quarters).</li>
+        <li><span class="term">Inflation (CPI, PCE)</span> — the pace of rising prices. The <span class="term">PCE</span> is the Fed's preferred gauge. Hot inflation pushes the Fed to tighten.</li>
+        <li><span class="term">Jobs (nonfarm payrolls, unemployment, jobless claims)</span> — the labor market's health and a key Fed input.</li>
+        <li><span class="term">Interest rates &amp; the yield curve</span> — the cost of money. An <span class="term">inverted yield curve</span> (short-term yields above long-term) has historically preceded recessions.</li>
+        <li><span class="term">Activity gauges</span> — retail sales, consumer confidence, and the <span class="term">ISM/PMI</span> manufacturing and services surveys.</li>
+        <li><span class="term">The dollar &amp; commodities (oil)</span> — global capital flows and input costs.</li>
+      </ul>
+
+      <div class="key"><strong>How macro drives markets:</strong> The "goldilocks" mix — solid growth with moderate inflation — is ideal for stocks. High inflation forces the Fed to tighten (a headwind). A recession cuts earnings, though the Fed may then cut rates to cushion the blow. Each force pulls on equities, bonds, and the dollar at once.</div>
+
+      <div class="key"><strong>Markets trade the surprise:</strong> Like earnings, macro data moves markets relative to <em>expectations</em>. A "strong" jobs number that's weaker than forecast can still rattle markets, and vice versa. Watch the consensus, not just the headline.</div>
+
+      <h4>A note on the forward-looking market</h4>
+      <p>Stocks tend to <em>lead</em> the economy, often bottoming during recessions (before the news improves) and topping while things still feel great. By the time the data is obviously good or bad, the market has frequently already moved.</p>
+
+      <div class="key"><strong>Best source for information:</strong> An <span class="term">economic calendar</span> (free on Investing.com, ForexFactory, or Trading Economics) lists releases, forecasts, and results. The official sources: the <span class="term">BLS</span> (jobs and CPI), the <span class="term">BEA</span> (GDP and PCE), and <span class="term">ISM</span> (PMIs) — all charted on <span class="term">FRED</span>.</div>
+    `,
+    quiz:[
+      {q:"Which is the Federal Reserve's preferred measure of inflation?",
+       opts:["The PCE price index","The stock market's P/E","The VIX","Corporate revenue"],
+       a:0,e:"The Fed watches the PCE price index most closely, though the CPI is the more widely reported inflation gauge."},
+      {q:"An 'inverted yield curve' (short-term yields above long-term) has historically been a warning of:",
+       opts:["A coming recession","Guaranteed market gains","Falling inflation forever","A stock split"],
+       a:0,e:"Yield-curve inversion has preceded most modern U.S. recessions, making it a closely watched macro signal."},
+      {q:"The 'goldilocks' macro backdrop that's generally best for stocks is:",
+       opts:["High inflation and recession","Solid growth with moderate inflation","Zero growth and deflation","Soaring interest rates"],
+       a:1,e:"Steady growth with contained inflation lets companies grow profits without forcing the Fed to tighten aggressively."},
+      {q:"Like earnings, macro data tends to move markets based on:",
+       opts:["The result versus expectations (the surprise)","Only the raw headline number","The day of the week","The company's logo"],
+       a:0,e:"Markets price in a forecast, so the surprise versus consensus matters more than the absolute number."},
+      {q:"A convenient free tool for tracking upcoming data releases and forecasts is:",
+       opts:["An economic calendar (e.g., Investing.com or Trading Economics)","A company's earnings call","A stock's RSI chart","The CNN Fear & Greed Index"],
+       a:0,e:"Economic calendars list releases with consensus forecasts; official data comes from the BLS, BEA, and ISM, charted on FRED."}
+    ]
+  },
+  {
+    id:"sectors",
+    title:"Sectors & the Business Cycle",
+    blurb:"The 11 sectors and how money rotates through the cycle",
+    lesson:`
+      <h2>Sectors & the Business Cycle</h2>
+      <p>The stock market isn't one thing — it's divided into <span class="term">11 sectors</span> (the GICS framework): Technology, Financials, Health Care, Energy, Consumer Discretionary, Consumer Staples, Industrials, Materials, Utilities, Real Estate, and Communication Services. They don't all move together, and knowing why is a real edge.</p>
+
+      <h4>Cyclical vs. defensive</h4>
+      <ul>
+        <li><span class="term">Cyclical sectors</span> — Consumer Discretionary, Industrials, Financials, Materials, and Technology — boom when the economy is growing and suffer in downturns. Their fortunes swing with the cycle.</li>
+        <li><span class="term">Defensive sectors</span> — Consumer Staples, Utilities, and Health Care — provide things people need in any economy (food, power, medicine), so they hold up better in recessions.</li>
+      </ul>
+
+      <div class="key"><strong>Sector rotation:</strong> As the economy moves through its cycle, money <em>rotates</em> from one group of sectors to another. Watching where leadership sits tells you what the market believes about the cycle's stage.</div>
+
+      <h4>A simplified rotation map</h4>
+      <ul>
+        <li><span class="term">Early recovery</span> — cyclicals and Financials tend to lead as growth resumes.</li>
+        <li><span class="term">Late cycle</span> — Energy and Materials often shine as the economy runs hot.</li>
+        <li><span class="term">Slowdown / recession</span> — defensives (Staples, Utilities, Health Care) hold up best as investors seek safety.</li>
+      </ul>
+
+      <h4>The interest-rate angle</h4>
+      <p>Rates push sectors around too. Rising rates pressure rate-sensitive sectors like <span class="term">Utilities</span> and <span class="term">Real Estate</span> (high-dividend, debt-heavy) and high-growth <span class="term">Tech</span>, while often <em>helping</em> <span class="term">Financials</span> (banks earn more on the spread between lending and deposit rates).</p>
+
+      <div class="key"><strong>Why it matters even if you index:</strong> Spreading across sectors lowers risk, and reading sector leadership reveals the market's read on the economy — a useful cross-check on the headlines.</div>
+
+      <div class="key"><strong>Best source for information:</strong> The <span class="term">SPDR Select Sector ETFs</span> (and sectorspdrs.com) track each sector; <span class="term">Finviz</span> offers a free sector/industry performance heatmap; and relative-strength charts on TradingView or StockCharts show which sectors are leading or lagging.</div>
+    `,
+    quiz:[
+      {q:"Which group of sectors typically holds up BEST during a recession?",
+       opts:["Cyclicals like Industrials and Materials","Defensives like Consumer Staples, Utilities, and Health Care","High-growth Technology only","Energy and Financials"],
+       a:1,e:"Defensive sectors sell necessities people buy in any economy (food, power, medicine), so they're more resilient in downturns."},
+      {q:"'Sector rotation' refers to:",
+       opts:["Companies changing their logos","Money shifting between sectors as the economy moves through its cycle","Splitting a stock into two","Rotating board members"],
+       a:1,e:"As the cycle turns, capital rotates among sectors; tracking leadership reveals the market's view of the cycle's stage."},
+      {q:"Rising interest rates tend to HELP which sector the most?",
+       opts:["Utilities","Real Estate","Financials (banks)","High-growth Tech"],
+       a:2,e:"Banks often earn more on the spread between lending and deposit rates when rates rise, while rate-sensitive sectors get pressured."},
+      {q:"Consumer Discretionary, Industrials, and Materials are examples of ___ sectors.",
+       opts:["Defensive","Cyclical","Tax-exempt","Foreign"],
+       a:1,e:"These are cyclical sectors — they thrive when the economy grows and struggle during downturns."},
+      {q:"A good free way to see which sectors are leading or lagging is:",
+       opts:["A Finviz sector performance heatmap or sector ETFs","A company's dividend history","The federal funds rate alone","A single stock's earnings call"],
+       a:0,e:"Finviz heatmaps and the SPDR Select Sector ETFs make sector performance easy to compare at a glance."}
+    ]
+  },
+  {
+    id:"shorting",
+    title:"Short Selling & Short Squeezes",
+    blurb:"Betting against a stock — and why it matters even if you never short",
+    lesson:`
+      <h2>Short Selling & Short Squeezes</h2>
+      <p>Most investing is "going long" — buying, hoping the price rises. <span class="term">Short selling</span> is the mirror image: profiting when a price <em>falls</em>.</p>
+
+      <h4>How shorting works</h4>
+      <p>A short seller <span class="term">borrows</span> shares, sells them at today's price, and aims to buy them back later at a <em>lower</em> price, return them to the lender, and keep the difference.</p>
+
+      <h4>Why people short</h4>
+      <ul>
+        <li>They believe a stock is overvalued or the company is failing.</li>
+        <li>To <span class="term">hedge</span> — offset risk in a long portfolio.</li>
+        <li>To express a negative view for profit.</li>
+      </ul>
+
+      <div class="key"><strong>The danger — asymmetric risk:</strong> A stock you buy can only fall to zero (your loss is capped). But a short's loss is theoretically <em>unlimited</em>, because a price can keep rising with no ceiling. Shorting is inherently riskier than buying.</div>
+
+      <h4>The short squeeze</h4>
+      <p><span class="term">Short interest</span> is the percentage of a company's shares sold short. When a heavily shorted stock starts <em>rising</em>, shorts face mounting losses and rush to buy shares to <span class="term">cover</span> (close) their positions. That buying pushes the price up further, forcing still more shorts to cover — a self-feeding spike called a <span class="term">short squeeze</span>.</p>
+
+      <div class="key"><strong>Famous example:</strong> In early 2021, <span class="term">GameStop</span> was extremely heavily shorted. A wave of buying triggered a massive short squeeze, sending the stock up many hundreds of percent in days as trapped shorts scrambled to cover.</div>
+
+      <h4>How this helps an ordinary investor</h4>
+      <ul>
+        <li>High short interest flags where skepticism is concentrated — sometimes a warning that informed players expect trouble.</li>
+        <li>But a <em>crowded</em> short can become squeeze fuel: be cautious chasing such names higher, and wary of shorting them yourself.</li>
+        <li>The <span class="term">days-to-cover</span> ratio (short interest ÷ average daily volume) estimates how "squeezable" a stock is — more days means a bigger potential squeeze.</li>
+      </ul>
+
+      <div class="key"><strong>Best source for information:</strong> Exchanges and <span class="term">FINRA</span> publish short-interest data twice a month; <span class="term">Nasdaq</span> and <span class="term">Finviz</span> ("Short Float") show it free; specialists like <span class="term">S3 Partners</span> and <span class="term">Ortex</span> provide real-time estimates.</div>
+    `,
+    quiz:[
+      {q:"A short seller profits when the stock's price:",
+       opts:["Rises","Falls","Stays flat","Pays a dividend"],
+       a:1,e:"Shorting means borrowing and selling shares, then buying them back cheaper to return — a profit if the price falls."},
+      {q:"Why is short selling riskier than simply buying a stock?",
+       opts:["Losses are capped at the amount invested","The potential loss is theoretically unlimited, since a price can keep rising","It is illegal","There is no way to profit"],
+       a:1,e:"A long can only fall to zero (capped loss), but a short's loss is theoretically unlimited because prices can rise without limit."},
+      {q:"A 'short squeeze' happens when:",
+       opts:["A company issues new shares","A heavily shorted stock rises, forcing shorts to buy to cover and pushing it higher","The Fed cuts rates","A stock pays a special dividend"],
+       a:1,e:"Rising prices force shorts to buy back shares to cover their losses, fueling a self-reinforcing upward spike."},
+      {q:"For a normal investor, high short interest in a stock is useful because it:",
+       opts:["Guarantees the stock will fall","Flags concentrated skepticism — and warns the stock could squeeze higher if it rises","Means the company pays no taxes","Sets the dividend"],
+       a:1,e:"High short interest signals where bears are concentrated, but a crowded short can squeeze violently higher — useful context either way."},
+      {q:"Where can an investor find short-interest data?",
+       opts:["FINRA/exchange reports, Nasdaq, and Finviz's 'Short Float'","A company's logo","The VIX","The federal funds rate"],
+       a:0,e:"Exchanges and FINRA publish short interest twice monthly; Nasdaq and Finviz show it free, and S3/Ortex offer real-time estimates."}
     ]
   },
   {
