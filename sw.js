@@ -1,4 +1,4 @@
-const CACHE = 'smartinvestor-v2';
+const CACHE = 'smartinvestor-v3';
 const PAGES = [
   './index.html',
   './manifest.json',

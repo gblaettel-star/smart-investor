@@ -939,6 +939,125 @@ const MODULES = [
     ]
   },
   {
+    id:"banking",
+    title:"Banking Fundamentals",
+    blurb:"How banks earn, leverage, capital, and the risk of a bank run",
+    lesson:`
+      <h2>Banking Fundamentals</h2>
+      <p>A bank is a <span class="term">financial intermediary</span>: it gathers money from savers (deposits) and channels it to borrowers (loans). Understanding this simple engine explains both how banks earn and why they occasionally fail spectacularly.</p>
+
+      <h4>How a bank makes money</h4>
+      <p>The core trick is <span class="term">maturity transformation</span> — banks borrow <em>short</em> (deposits, which customers can pull out any time) and lend <em>long</em> (mortgages and business loans for years). They profit on the gap between the two interest rates.</p>
+
+      <div class="key"><strong>Net interest margin (NIM):</strong> The difference between the interest a bank earns on its loans and the interest it pays on deposits — the "spread." Add fees (accounts, cards, advice), and that's most of banking. <em>(cf. why rising rates often help banks — see Sectors lesson.)</em></div>
+
+      <h4>A balance sheet built on leverage and trust</h4>
+      <ul>
+        <li><span class="term">Deposits are liabilities</span> — money the bank <em>owes</em> you.</li>
+        <li><span class="term">Loans are assets</span> — money owed <em>to</em> the bank.</li>
+        <li>Banks operate on <span class="term">fractional reserves</span>: they keep only a small slice of deposits on hand and lend out the rest. That makes them highly leveraged — and dependent on confidence.</li>
+      </ul>
+
+      <h4>The key risks</h4>
+      <ul>
+        <li><span class="term">Credit risk</span> — borrowers default and loans go bad, especially in a recession.</li>
+        <li><span class="term">Liquidity risk / a bank run</span> — if many depositors demand their money at once, the bank can't sell its long-term loans fast enough to pay them, and it collapses (e.g., Silicon Valley Bank, 2023).</li>
+        <li><span class="term">Interest-rate risk</span> — a mismatch between short-term funding and long-term assets can hurt badly when rates swing.</li>
+      </ul>
+
+      <div class="key"><strong>The safeguards:</strong> <span class="term">Capital requirements</span> (an equity cushion — e.g., "Tier 1 / CET1" capital — to absorb losses), <span class="term">deposit insurance</span> (the FDIC in the U.S.) to stop panics, a central bank acting as <span class="term">lender of last resort</span>, and regular stress tests.</div>
+
+      <h4>The investor's angle</h4>
+      <p>Banks are leveraged and <em>cyclical</em> — their fortunes track the economy and credit cycle. When sizing up a bank stock, look at:</p>
+      <ul>
+        <li><span class="term">Net interest margin</span> and <span class="term">return on equity (ROE)</span> — profitability.</li>
+        <li><span class="term">Efficiency ratio</span> — costs as a share of revenue (lower is better).</li>
+        <li><span class="term">Loan-loss provisions</span> — money set aside for bad loans (rising provisions warn of stress).</li>
+        <li><span class="term">Price-to-book (P/B)</span> — banks are often valued against book value, and capital ratios (CET1) show their safety buffer.</li>
+      </ul>
+
+      <div class="key"><strong>Best source for information:</strong> A bank's quarterly results and <span class="term">10-Q/10-K</span> on SEC EDGAR (for NIM, ROE, provisions, capital ratios); the <span class="term">FDIC</span> and Federal Reserve for industry data and stress-test results.</div>
+    `,
+    quiz:[
+      {q:"How does a bank primarily earn money from its core business?",
+       opts:["By paying more on deposits than it earns on loans","On the spread (net interest margin) between interest earned on loans and paid on deposits","By selling stock to depositors","Only through government subsidies"],
+       a:1,e:"Banks borrow short (deposits) and lend long (loans), profiting on the net interest margin — the spread between the two rates."},
+      {q:"On a bank's balance sheet, customer deposits are:",
+       opts:["Assets the bank owns","Liabilities the bank owes to customers","Equity capital","Loan-loss provisions"],
+       a:1,e:"Deposits are money the bank owes you, so they're liabilities; the loans it makes are its assets."},
+      {q:"A 'bank run' happens when:",
+       opts:["A bank's stock rises sharply","Many depositors demand their money at once and the bank can't sell long-term assets fast enough to pay","The central bank raises rates","A bank issues new loans"],
+       a:1,e:"Because banks lend out most deposits, a sudden rush of withdrawals can exceed available cash and topple the bank (e.g., SVB 2023)."},
+      {q:"What is the main purpose of deposit insurance (like the FDIC)?",
+       opts:["To guarantee the bank's profits","To reassure depositors and prevent panics / bank runs","To set interest rates","To eliminate credit risk on loans"],
+       a:1,e:"Insuring deposits removes the incentive to rush for the exits, helping prevent the self-fulfilling panic of a bank run."},
+      {q:"Bank stocks are often valued against which metric?",
+       opts:["Price-to-book (P/B) value","Combined ratio","Days-to-cover","Dividend per employee"],
+       a:0,e:"Banks are commonly valued on price-to-book, alongside ROE, net interest margin, loan-loss provisions, and capital ratios."}
+    ]
+  },
+  {
+    id:"insurance",
+    title:"Insurance Fundamentals",
+    blurb:"Premiums, underwriting, the 'float,' and how insurers profit",
+    lesson:`
+      <h2>Insurance Fundamentals</h2>
+      <p>Insurance is the business of <span class="term">pooling risk</span>. Many people pay small, regular <span class="term">premiums</span>; the unlucky few who suffer a loss receive a large <span class="term">claim</span>. The insurer's job is to price that risk accurately enough to come out ahead.</p>
+
+      <h4>Two engines of profit</h4>
+      <ul>
+        <li><span class="term">Underwriting profit</span> — the premiums collected, minus the claims and expenses paid out.</li>
+        <li><span class="term">Investment income on the "float"</span> — see below.</li>
+      </ul>
+
+      <div class="key"><strong>The float — insurance's secret weapon:</strong> Insurers collect premiums <em>now</em> but pay claims <em>later</em>. In the meantime they hold and invest that pile of money — the <span class="term">float</span>. It's effectively an interest-free loan the insurer earns returns on. Warren Buffett built much of Berkshire Hathaway on cheap insurance float. <em>(cf. GEICO, Berkshire Hathaway.)</em></div>
+
+      <h4>The combined ratio: the scorecard</h4>
+      <p>The <span class="term">combined ratio</span> = (claims + expenses) ÷ premiums.</p>
+      <ul>
+        <li><span class="term">Below 100%</span> — the insurer made an underwriting profit (it kept more in premiums than it paid out).</li>
+        <li><span class="term">Above 100%</span> — an underwriting loss, which it hopes to offset with investment income on the float.</li>
+      </ul>
+
+      <h4>The main types</h4>
+      <ul>
+        <li><span class="term">Life insurance</span> — pays out on death; very long-dated obligations.</li>
+        <li><span class="term">Property &amp; casualty (P&amp;C)</span> — homes, autos, and liability; shorter-tail claims.</li>
+        <li><span class="term">Health insurance</span> — medical costs.</li>
+        <li><span class="term">Reinsurance</span> — insurance <em>for insurers</em>, spreading large risks.</li>
+      </ul>
+
+      <h4>The key risks</h4>
+      <ul>
+        <li><span class="term">Underpricing</span> — charging too little for the risk taken on.</li>
+        <li><span class="term">Catastrophes</span> — hurricanes, earthquakes, and other big, correlated losses.</li>
+        <li><span class="term">Under-reserving</span> — failing to set aside enough for future claims.</li>
+        <li><span class="term">Investment losses</span> on the float.</li>
+      </ul>
+
+      <div class="key"><strong>The investor's angle:</strong> The best insurers pair <em>disciplined underwriting</em> (a consistently low combined ratio) with <em>growing, low-cost float</em> that compounds in their investments. Higher interest rates lift the income an insurer earns on its float, boosting profits. Judge insurers by their combined ratio, float growth, book value, and ROE.</div>
+
+      <div class="key"><strong>Best source for information:</strong> An insurer's <span class="term">10-Q/10-K</span> and annual report on SEC EDGAR (for combined ratio, float, and reserves); rating agencies like <span class="term">AM Best</span> assess insurers' financial strength.</div>
+    `,
+    quiz:[
+      {q:"At its core, insurance works by:",
+       opts:["Guaranteeing everyone a profit","Pooling risk — many pay premiums so the unlucky few who suffer losses can be paid","Lending money like a bank","Trading stocks for clients"],
+       a:1,e:"Insurance pools risk: many policyholders pay premiums, funding large claims for the few who suffer losses."},
+      {q:"In insurance, the 'float' is:",
+       opts:["The profit left after taxes","Premiums collected now but not yet paid out as claims, which the insurer invests in the meantime","A type of catastrophe bond","The agent's commission"],
+       a:1,e:"Float is the money held between collecting premiums and paying claims — effectively an interest-free loan the insurer invests."},
+      {q:"A combined ratio BELOW 100% means the insurer:",
+       opts:["Made an underwriting profit","Made an underwriting loss","Went bankrupt","Paid no claims at all"],
+       a:0,e:"Combined ratio = (claims + expenses) ÷ premiums. Below 100% means it kept more in premiums than it paid out — an underwriting profit."},
+      {q:"Why did investors like Warren Buffett prize insurance float?",
+       opts:["It is tax-free forever","It's a low-cost pool of money the insurer can invest before claims come due","It eliminates all risk","It guarantees a high combined ratio"],
+       a:1,e:"Cheap, growing float gives an insurer a large pool to invest for years before paying claims — a powerful compounding engine."},
+      {q:"Which is a major risk specific to property & casualty insurers?",
+       opts:["A bank run","Catastrophes like hurricanes causing large, correlated claims","Deposit insurance","Maturity transformation"],
+       a:1,e:"Catastrophes can trigger huge simultaneous claims; underpricing and under-reserving are other core insurance risks."}
+    ]
+  },
+  {
     id:"shorting",
     title:"Short Selling & Short Squeezes",
     blurb:"Betting against a stock — and why it matters even if you never short",
