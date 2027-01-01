@@ -697,15 +697,81 @@ tspan.bookCurrent{fill:white;stroke:#993500}
 @media(max-width:880px){#matchDock{right:50%;transform:translateX(50%);width:max-content}.opened #matchDock{display:none}}
 @media(max-height:510px){#matchStrip{margin-top:2px}#matchStrip button{height:28px}#matchDock{bottom:4px}}
 @media print{.matchTools{display:none!important}::highlight(book-matches),::highlight(book-current){background:transparent;color:inherit}mark.bookMatch{background:none;color:inherit}}
+</style><style>@media screen{
+.uxFast,#uxTools,#uxWork>div{display:flex;align-items:center;gap:8px}
+.uxFast{margin:0 0 1.1rem;flex-wrap:wrap}
+.uxFast a,#uxWork button,#uxJump,#uxToggle{font:650 .92rem/1.25 var(--font);border-radius:7px;min-height:42px;cursor:pointer;border:1px solid #aec8bc;background:#fff;color:#075e50;padding:.55rem .95rem;text-decoration:none}
+.uxFast a{display:flex;align-items:center;justify-content:center}
+.uxFast a:first-child,#uxSave{background:#075e50;border-color:#075e50;color:#fff}
+.uxFast a:hover,#uxWork button:hover,#uxToggle:hover{background:#163f39;color:white}
+#uxResume{display:inline-block;font-size:.97rem;font-weight:650;margin:0 0 .5em}
+#uxTools{padding:0 18px;justify-content:space-between;border-bottom:1px solid #d2e1da}
+#uxTools a{font-size:.85rem;font-weight:650;padding:12px 0;text-underline-offset:3px}
+#uxToggle{width:100%;margin-top:8px;min-height:34px;font-size:.85rem;padding:.3rem}
+#uxToggle:not([hidden])+#modeHelp{display:none}
+.lab,#definitions,.linked-glossary dt,main article,#sources{scroll-margin-top:7px}
+#uxWork{position:sticky;top:var(--sticky);z-index:3;padding:.5rem 0;background:#f7f8f1;border-bottom:1px solid #c0d5cc;box-shadow:0 4px 0 #f7f8f1}
+#uxJump{flex:1;min-width:0;max-width:100%;padding-inline:.45rem}
+#uxStatus{display:block;font:500 .8rem/1.32 var(--font);color:#385951;margin-top:.38rem}
+#uxStatus.unsaved{color:#913c13;font-weight:650}
+#ledger18 :is(h3,summary,label,input,textarea),#workbook ~ * [id^=plan19],#workbook #ledger18 [id]{scroll-margin-top:115px!important}
+#workbook .commands{margin-top:1.2rem}
+#workbook h2{font-weight:650}
+.opening .qLabel{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.uxPin{display:inline-flex;align-items:center;gap:5px;min-height:38px;cursor:pointer;border:0;background:transparent;color:#286355;font:600 .82rem/1.2 var(--font);padding:0 .25rem;flex:none}
+.uxPin svg{fill:none}.uxPin[aria-pressed=true] svg{fill:currentColor}
+.uxPin:hover{text-decoration:underline}
+#uxAction{position:fixed;bottom:78px;right:16px;max-width:min(340px,90vw);z-index:7;border-radius:10px;padding:1rem;background:#153e36;color:#fff;font:500 .93rem/1.45 var(--font)}
+.uxHint{margin-top:1rem;font:600 .85rem/1.4 var(--font);color:#176051}
+.uxFit table{min-width:0;width:100%}
+.wide.uxFit tr>*:first-child{min-width:0}
+#outline .navitem.refs{margin-top:.2rem}
+#lookup{padding-bottom:10px}
+#matches,#outline{scroll-padding-block:8px}
+#contents:has(#uxToggle:not([hidden])) #modeHelp{display:none}
+#workbook #uxWork #uxSave{background:#075e50;color:#fff}
+}
+@media screen and (max-width:880px){
+body.opened{overflow:hidden}
+.bar{background:#fffefa;gap:6px}
+.barRight button,.barRight a{min-width:39px;height:40px;line-height:38px}
+#matchStrip button{height:39px}
+#uxJump{font-size:16px}
+#bookTitle{margin-top:.65rem;margin-bottom:1rem}
+.identity{padding-block:14px}
+}
+@media screen and (max-width:510px){
+.uxFast{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.uxFast a,#uxWork button{font-size:.86rem;padding:.55rem .45rem}
+#uxWork>div{gap:6px}
+.notice22{padding:.8rem .95rem}
+.notice22,.notice22 p{font-size:.94rem;line-height:1.48}
+.uxFit td,.uxFit th{padding:.48rem .33rem}
+.uxPin{min-width:38px;min-height:40px;justify-content:center;border-radius:6px;background:#edf5ef}
+.uxPin span{display:none}
+}
+@media screen and (max-width:355px){
+.uxFast a{font-size:.79rem;padding:.45rem .25rem}
+#uxTools{padding:0 12px}
+#uxWork button{padding-inline:.33rem}
+#uxJump{padding-inline:2px}
+#uxTools a{font-size:.78rem}
+}
+@media screen and (max-height:530px){
+.rail .identity{padding:4px 15px}.rail .identity svg{height:26px}
+#lookup{padding-bottom:3px}.rail #uxToggle{margin-top:3px;min-height:28px}
+#uxTools a{padding-block:6px}
+}
+@media print{.uxFast,#uxTools,.uxPin,#uxResume,#uxWork,#uxAction,.uxHint{display:none!important}}
 </style></head><body>
 <a href="#top" class="skip">Skip to guide</a><div class="book">
 <div id="contents" class="rail"><div class="identity"><a href="#top"><svg class="logo" aria-hidden="true" viewbox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#0c5f50"></rect><path d="M8 27v-8h4v8zm9 0V14h4v13zm9 0V8h4v19z" fill="#e3f6ed"></path><circle cx="10" cy="12" r="2.5" fill="#edb663"></circle></svg><span>Markets Unfiltered</span></a><a class="closeMenu" href="#top" aria-label="Close contents">×</a></div>
-<div id="lookup"><div class="searchbox"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg><input type="search" autocomplete="off" aria-label="Search all 50 questions and glossary" id="find" placeholder="Search the guide" spellcheck="false"><button type="button" aria-label="Clear search" id="clear" hidden>×</button><kbd id="slash">/</kbd></div><div class="searchOptions"><label for="searchMode">Match</label><select id="searchMode" aria-describedby="modeHelp"><option value="partial">Partial words</option><option value="whole">Whole words</option><option value="phrase">Exact phrase</option></select></div><div id="modeHelp">Use quotes for a phrase or Q25 for a question.</div><div id="found" role="status" aria-live="polite" hidden></div><div class="matchTools" id="matchStrip" role="group" aria-label="Search occurrences" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="railPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button></div></div>
-<nav class="chapters" aria-label="Reading order" id="outline"><a class="introNav" id="introNav" href="#top" aria-current="location">Introduction</a><div class="partLabel"><span>I</span>Before you invest</div><a class="navitem" href="#q35" title="How much of my savings can I safely invest?"><small>01</small><span>Before investing</span></a><a class="navitem" href="#q36" title="How much should I invest from each pay cheque?"><small>02</small><span>The monthly saving habit</span></a><a class="navitem" href="#q37" title="How much wealth would make work optional?"><small>03</small><span>The amount I need</span></a><a class="navitem" href="#q38" title="Should I repay my mortgage before buying investments?"><small>04</small><span>Mortgage or investments</span></a><div class="partLabel"><span>II</span>How wealth grows</div><a class="navitem" href="#q27" title="Which type of investment offers the best long-term wealth-building potential?"><small>05</small><span>What can I invest in?</span></a><a class="navitem" href="#q28" title="Why should shares earn attractive returns in the future?"><small>06</small><span>Why might shares earn money?</span></a><a class="navitem" href="#q1" title="How long must I be able to leave my money invested in shares?"><small>07</small><span>When will I need the money?</span></a><a class="navitem" href="#q2" title="Why is money today worth more than the same amount later?"><small>08</small><span>Money today versus later</span></a><a class="navitem" href="#q3" title="Why does reinvesting my gains make such a difference?"><small>09</small><span>Compounding</span></a><a class="navitem" href="#q4" title="Does investing for longer make my final wealth more predictable?"><small>10</small><span>Uncertainty over time</span></a><div class="partLabel"><span>III</span>Risk and behaviour</div><a class="navitem" href="#q6" title="Can a fund holding many companies protect me in a crash?"><small>11</small><span>Surviving a crash</span></a><a class="navitem" href="#q5" title="How often should I check my investments?"><small>12</small><span>Checking prices</span></a><a class="navitem" href="#q7" title="Should I always choose the investment with the highest return?"><small>13</small><span>Return versus risk</span></a><a class="navitem" href="#q39" title="Why do I break my own rules when markets move?"><small>14</small><span>Behaviour under pressure</span></a><div class="partLabel"><span>IV</span>Know your investments</div><a class="navitem" href="#q40" title="Where should I keep money I cannot afford to lose?"><small>15</small><span>Where to park cash</span></a><a class="navitem" href="#q41" title="How can I lose money lending to a government?"><small>16</small><span>Bonds and interest rates</span></a><a class="navitem" href="#q42" title="Why own something that pays no income?"><small>17</small><span>Gold</span></a><a class="navitem" href="#q43" title="Is a property fund like owning a flat?"><small>18</small><span>Property and REITs</span></a><a class="navitem" href="#q44" title="Why look outside the country that has done best?"><small>19</small><span>International shares</span></a><a class="navitem" href="#q45" title="Should I choose the currency-hedged version?"><small>20</small><span>Currency hedging</span></a><a class="navitem" href="#q46" title="Can two volatile assets make a steadier portfolio?"><small>21</small><span>Correlation and risk</span></a><div class="partLabel"><span>V</span>Build your portfolio</div><a class="navitem" href="#q9" title="Should I buy a fund or pick individual companies?"><small>22</small><span>Index funds or individual shares</span></a><a class="navitem" href="#q17" title="How much of my wealth should be in shares, bonds and cash?"><small>23</small><span>Choosing the portfolio mix</span></a><a class="navitem" href="#q19" title="Do I really own a wide variety of investments?"><small>24</small><span>Overlap and diversification</span></a><a class="navitem" href="#q20" title="Which fund should I choose once I know what to invest in?"><small>25</small><span>Fund selection and costs</span></a><a class="navitem" href="#q47" title="How do I check the fund I am about to buy?"><small>26</small><span>Read a fund factsheet</span></a><a class="navitem" href="#q18" title="Should I invest my available money now or in stages?"><small>27</small><span>How much and when to invest</span></a><a class="navitem" href="#q48" title="Which portfolio can I fund, understand and keep?"><small>28</small><span>Build a complete portfolio</span></a><div class="partLabel"><span>VI</span>Understand companies</div><a class="navitem" href="#q11" title="What determines what a company is worth?"><small>29</small><span>Company value</span></a><a class="navitem" href="#q12" title="What should I check before buying an individual share?"><small>30</small><span>Reading company information</span></a><a class="navitem" href="#q10" title="How much should I pay for a fund that invests in shares?"><small>31</small><span>Is the fund fairly priced?</span></a><a class="navitem" href="#q29" title="Are dividend-paying shares a better investment?"><small>32</small><span>Dividends</span></a><a class="navitem" href="#q30" title="What are share buybacks, and how do they affect me?"><small>33</small><span>Share buybacks</span></a><a class="navitem" href="#q31" title="What happens to my investment when a company issues new shares?"><small>34</small><span>New shares and dilution</span></a><a class="navitem" href="#q32" title="How do mergers and acquisitions affect the shares I own?"><small>35</small><span>Mergers and acquisitions</span></a><a class="navitem" href="#q33" title="Does a stock split make a share cheaper or create an opportunity?"><small>36</small><span>Stock splits</span></a><a class="navitem" href="#q34" title="Why can a company report rising profits and its shares still fall?"><small>37</small><span>Earnings announcements</span></a><div class="partLabel"><span>VII</span>Test active strategies</div><a class="navitem" href="#q8" title="Is trying to beat the market worth my time?"><small>38</small><span>Beating the market</span></a><a class="navitem" href="#q13" title="Should I buy or sell shares when economic news is released?"><small>39</small><span>Economic news and expectations</span></a><a class="navitem" href="#q14" title="Should I stay invested or try to avoid market downturns?"><small>40</small><span>Timing the market with two averages</span></a><a class="navitem" href="#q15" title="Should I buy investments that have performed well recently?"><small>41</small><span>Momentum</span></a><a class="navitem" href="#q16" title="When can I trust a strategy tested on past market data?"><small>42</small><span>Testing a strategy</span></a><a class="navitem" href="#q26" title="Can I trust stock-picking services that claim to beat the market?"><small>43</small><span>Stock-picking services</span></a><div class="partLabel"><span>VIII</span>Manage your investments</div><a class="navitem" href="#q21" title="Could I lose my investments if my broker fails?"><small>44</small><span>Broker protection</span></a><a class="navitem" href="#q49" title="How can I tell a legitimate investment from a convincing scam?"><small>45</small><span>Fraud and paid promotion</span></a><a class="navitem" href="#q22" title="How do I buy and sell investments without expensive mistakes?"><small>46</small><span>Placing orders</span></a><a class="navitem" href="#q23" title="When should I buy more, sell or restore my original investment mix?"><small>47</small><span>Rebalancing and selling</span></a><a class="navitem" href="#q24" title="How do I invest when I start living off my savings?"><small>48</small><span>Retirement withdrawals</span></a><a class="navitem" href="#q50" title="Could someone else find and understand my investments?"><small>49</small><span>Statements and family access</span></a><a class="navitem" href="#q25" title="How do I know if my investment plan is actually working?"><small>50</small><span>Review and investment plan</span></a><div class="partLabel"><span>+</span>Apply what you learned</div><a class="navitem refs" href="#exam18"><small>✓</small><span>Practical exam</span></a><a class="navitem refs" href="#workbook"><small>W</small><span>Investment workbook</span></a><a class="navitem refs" href="#international"><small>INT</small><span>International checklist</span></a><a class="navitem refs" id="glossaryNav" href="#definitions"><small>Ab</small><span>Glossary</span></a><a class="navitem refs" href="#sources"><small>§</small><span>Evidence and assumptions</span></a><a class="navitem refs" href="#legal"><small>!</small><span>Important disclosures</span></a></nav><div id="matches" aria-label="Search results" hidden></div></div>
+<div id="lookup"><div class="searchbox"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg><input type="search" autocomplete="off" aria-label="Search all 50 questions and glossary" id="find" placeholder="Search the guide" spellcheck="false"><button type="button" aria-label="Clear search" id="clear" hidden>×</button><kbd id="slash">/</kbd></div><div class="searchOptions"><label for="searchMode">Match</label><select id="searchMode" aria-describedby="modeHelp"><option value="partial">Partial words</option><option value="whole">Whole words</option><option value="phrase">Exact phrase</option></select></div><button id="uxToggle" type="button" hidden>Show contents</button><div id="modeHelp">Use quotes for a phrase or Q25 for a question.</div><div id="found" role="status" aria-live="polite" hidden></div><div class="matchTools" id="matchStrip" role="group" aria-label="Search occurrences" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="railPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button></div></div>
+<nav id="uxTools" aria-label="Quick links"><a href="#workbook">Workbook</a><a href="#definitions">Glossary</a><a id="uxSaved" hidden></a></nav><nav class="chapters" aria-label="Reading order" id="outline"><a class="introNav" id="introNav" href="#top" aria-current="location">Introduction</a><div class="partLabel"><span>I</span>Before you invest</div><a class="navitem" href="#q35" title="How much of my savings can I safely invest?"><small>01</small><span>Before investing</span></a><a class="navitem" href="#q36" title="How much should I invest from each pay cheque?"><small>02</small><span>The monthly saving habit</span></a><a class="navitem" href="#q37" title="How much wealth would make work optional?"><small>03</small><span>The amount I need</span></a><a class="navitem" href="#q38" title="Should I repay my mortgage before buying investments?"><small>04</small><span>Mortgage or investments</span></a><div class="partLabel"><span>II</span>How wealth grows</div><a class="navitem" href="#q27" title="Which type of investment offers the best long-term wealth-building potential?"><small>05</small><span>What can I invest in?</span></a><a class="navitem" href="#q28" title="Why should shares earn attractive returns in the future?"><small>06</small><span>Why might shares earn money?</span></a><a class="navitem" href="#q1" title="How long must I be able to leave my money invested in shares?"><small>07</small><span>When will I need the money?</span></a><a class="navitem" href="#q2" title="Why is money today worth more than the same amount later?"><small>08</small><span>Money today versus later</span></a><a class="navitem" href="#q3" title="Why does reinvesting my gains make such a difference?"><small>09</small><span>Compounding</span></a><a class="navitem" href="#q4" title="Does investing for longer make my final wealth more predictable?"><small>10</small><span>Uncertainty over time</span></a><div class="partLabel"><span>III</span>Risk and behaviour</div><a class="navitem" href="#q6" title="Can a fund holding many companies protect me in a crash?"><small>11</small><span>Surviving a crash</span></a><a class="navitem" href="#q5" title="How often should I check my investments?"><small>12</small><span>Checking prices</span></a><a class="navitem" href="#q7" title="Should I always choose the investment with the highest return?"><small>13</small><span>Return versus risk</span></a><a class="navitem" href="#q39" title="Why do I break my own rules when markets move?"><small>14</small><span>Behaviour under pressure</span></a><div class="partLabel"><span>IV</span>Know your investments</div><a class="navitem" href="#q40" title="Where should I keep money I cannot afford to lose?"><small>15</small><span>Where to park cash</span></a><a class="navitem" href="#q41" title="How can I lose money lending to a government?"><small>16</small><span>Bonds and interest rates</span></a><a class="navitem" href="#q42" title="Why own something that pays no income?"><small>17</small><span>Gold</span></a><a class="navitem" href="#q43" title="Is a property fund like owning a flat?"><small>18</small><span>Property and REITs</span></a><a class="navitem" href="#q44" title="Why look outside the country that has done best?"><small>19</small><span>International shares</span></a><a class="navitem" href="#q45" title="Should I choose the currency-hedged version?"><small>20</small><span>Currency hedging</span></a><a class="navitem" href="#q46" title="Can two volatile assets make a steadier portfolio?"><small>21</small><span>Correlation and risk</span></a><div class="partLabel"><span>V</span>Build your portfolio</div><a class="navitem" href="#q9" title="Should I buy a fund or pick individual companies?"><small>22</small><span>Index funds or individual shares</span></a><a class="navitem" href="#q17" title="How much of my wealth should be in shares, bonds and cash?"><small>23</small><span>Choosing the portfolio mix</span></a><a class="navitem" href="#q19" title="Do I really own a wide variety of investments?"><small>24</small><span>Overlap and diversification</span></a><a class="navitem" href="#q20" title="Which fund should I choose once I know what to invest in?"><small>25</small><span>Fund selection and costs</span></a><a class="navitem" href="#q47" title="How do I check the fund I am about to buy?"><small>26</small><span>Read a fund factsheet</span></a><a class="navitem" href="#q18" title="Should I invest my available money now or in stages?"><small>27</small><span>How much and when to invest</span></a><a class="navitem" href="#q48" title="Which portfolio can I fund, understand and keep?"><small>28</small><span>Build a complete portfolio</span></a><div class="partLabel"><span>VI</span>Understand companies</div><a class="navitem" href="#q11" title="What determines what a company is worth?"><small>29</small><span>Company value</span></a><a class="navitem" href="#q12" title="What should I check before buying an individual share?"><small>30</small><span>Reading company information</span></a><a class="navitem" href="#q10" title="How much should I pay for a fund that invests in shares?"><small>31</small><span>Is the fund fairly priced?</span></a><a class="navitem" href="#q29" title="Are dividend-paying shares a better investment?"><small>32</small><span>Dividends</span></a><a class="navitem" href="#q30" title="What are share buybacks, and how do they affect me?"><small>33</small><span>Share buybacks</span></a><a class="navitem" href="#q31" title="What happens to my investment when a company issues new shares?"><small>34</small><span>New shares and dilution</span></a><a class="navitem" href="#q32" title="How do mergers and acquisitions affect the shares I own?"><small>35</small><span>Mergers and acquisitions</span></a><a class="navitem" href="#q33" title="Does a stock split make a share cheaper or create an opportunity?"><small>36</small><span>Stock splits</span></a><a class="navitem" href="#q34" title="Why can a company report rising profits and its shares still fall?"><small>37</small><span>Earnings announcements</span></a><div class="partLabel"><span>VII</span>Test active strategies</div><a class="navitem" href="#q8" title="Is trying to beat the market worth my time?"><small>38</small><span>Beating the market</span></a><a class="navitem" href="#q13" title="Should I buy or sell shares when economic news is released?"><small>39</small><span>Economic news and expectations</span></a><a class="navitem" href="#q14" title="Should I stay invested or try to avoid market downturns?"><small>40</small><span>Timing the market with two averages</span></a><a class="navitem" href="#q15" title="Should I buy investments that have performed well recently?"><small>41</small><span>Momentum</span></a><a class="navitem" href="#q16" title="When can I trust a strategy tested on past market data?"><small>42</small><span>Testing a strategy</span></a><a class="navitem" href="#q26" title="Can I trust stock-picking services that claim to beat the market?"><small>43</small><span>Stock-picking services</span></a><div class="partLabel"><span>VIII</span>Manage your investments</div><a class="navitem" href="#q21" title="Could I lose my investments if my broker fails?"><small>44</small><span>Broker protection</span></a><a class="navitem" href="#q49" title="How can I tell a legitimate investment from a convincing scam?"><small>45</small><span>Fraud and paid promotion</span></a><a class="navitem" href="#q22" title="How do I buy and sell investments without expensive mistakes?"><small>46</small><span>Placing orders</span></a><a class="navitem" href="#q23" title="When should I buy more, sell or restore my original investment mix?"><small>47</small><span>Rebalancing and selling</span></a><a class="navitem" href="#q24" title="How do I invest when I start living off my savings?"><small>48</small><span>Retirement withdrawals</span></a><a class="navitem" href="#q50" title="Could someone else find and understand my investments?"><small>49</small><span>Statements and family access</span></a><a class="navitem" href="#q25" title="How do I know if my investment plan is actually working?"><small>50</small><span>Review and investment plan</span></a><div class="partLabel"><span>+</span>Apply what you learned</div><a class="navitem refs" href="#exam18"><small>✓</small><span>Practical exam</span></a><a class="navitem refs" href="#workbook"><small>W</small><span>Investment workbook</span></a><a class="navitem refs" href="#international"><small>INT</small><span>International checklist</span></a><a class="navitem refs" id="glossaryNav" href="#definitions"><small>Ab</small><span>Glossary</span></a><a class="navitem refs" href="#sources"><small>§</small><span>Evidence and assumptions</span></a><a class="navitem refs" href="#legal"><small>!</small><span>Important disclosures</span></a></nav><div id="matches" aria-label="Search results" hidden></div></div>
 <a href="#top" class="shade" tabindex="-1" aria-label="Return to reading"></a>
 <div class="reading"><div id="matchDock" class="matchTools" role="group" aria-label="Find in guide" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="matchPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button><button type="button" id="endMatches" title="Clear search (Esc)" aria-label="Clear search and highlights">×</button></div><div class="bar atStart"><a id="menubtn" class="menuBtn" href="#contents" aria-label="Contents and search">☰ <span>Contents</span></a><button type="button" id="returnToLesson" hidden>← Back to lesson</button><a id="where" href="#top" title="Return to the introduction">Introduction</a><div class="barRight"><button type="button" id="msearch" aria-label="Open search"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg></button><a id="prev" href="#top" aria-label="Previous question">←</a><a id="next" href="#q27" aria-label="Next question">→</a><button type="button" id="print" aria-label="Print guide">Print</button></div><div class="progress" aria-hidden="true"></div></div><main><section id="top" class="cover" aria-labelledby="bookTitle">
-<div class="caps">Eight parts / 50 questions · Edition 22</div>
-<h1 id="bookTitle">The retail investor’s guide</h1>
+<div class="caps">Markets Unfiltered · 50 questions · Edition 22</div>
+<h1 id="bookTitle">The retail investor’s guide</h1><nav class="uxFast" aria-label="Guide shortcuts"><a href="#q35">Start Q1 →</a><a href="#workbook">Workbook</a><a href="#definitions">Glossary</a></nav><a id="uxResume" hidden></a>
 <aside class="notice22" aria-label="Important investment risks"><strong>International edition · US dollars</strong>
 <p>This AI-assisted guide is for general education. It offers no personal financial advice. A named fund, example order or workbook result does not tell you what to buy or sell.</p>
 <p><b>You can lose your entire investment.</b> Historical returns and hypothetical backtests cannot guarantee future results or limit losses. Verify the figures and local rules before acting.</p>
@@ -1356,9 +1422,10 @@ tspan.bookCurrent{fill:white;stroke:#993500}
 <details class="transfer-check" id="check-25"><summary>Try it yourself — a practical decision</summary><p>Your European fund gains 10% in euros, but each euro buys 10% fewer dollars. What is your USD return?</p><details class="transfer-answer"><summary>Check your reasoning</summary><p>1.10 × 0.90 − 1 = −1% before costs. The exchange rate affects both principal and gains.</p></details></details><div class="review-note"><h4>Final challenge: would you add a concentrated fund?</h4><p>You have $100,000 of long-term capital and can tolerate severe losses only up to roughly 40%. You can buy a broad fund or a semiconductor fund alongside accessible USD cash. You have two hours a week. The candidate data below are invented for this exercise; these are not live investment recommendations.</p><div class="tableBox"><table><thead><tr><th>Candidate</th><th>Broad fund A</th><th>Sector fund B</th></tr></thead><tbody><tr><th>Price and current earnings/unit</th><td>$200 / $10</td><td>$200 / $8</td></tr><tr><th>Assumed annual growth in earnings per unit and price paid per dollar of earnings in year 10</th><td>5% / 16×</td><td>12% / 20×</td></tr><tr><th>Assumed fall in a market crash (before currency changes)</th><td>60%</td><td>70%</td></tr><tr><th>Annual fee</th><td>0.08%</td><td>0.35%</td></tr></tbody></table></div><p><strong>Make a decision.</strong> Estimate the price of each fund in year ten. Grow earnings for ten years, then multiply by the assumed price-to-earnings ratio. What annual price growth would take $200 to that price before fees and dividends? Which assumptions worry you most?</p><p>Now test a crash in which both funds hold foreign assets and their common currency also loses 15% against the dollar. Compare 60% in A and 40% in USD cash with 50% in A, 10% in B and 40% in USD cash. Which mix would you choose, if either? What would you check before buying?</p><details class="transfer-answer"><summary>Compare your answer with a worked solution</summary><p><strong>Future prices.</strong> For A, $10 × 1.05¹⁰ × 16 ≈ $261. For B, $8 × 1.12¹⁰ × 20 ≈ $497. To find the compound yearly return, divide the future price by $200, raise the result to the power of 1/10 and subtract 1. That gives about 2.7% for A and 9.5% for B, before <a href="#g-dividend" class="gloss-link" title="Cash or other assets a company distributes to its shareholders.">dividends</a>, fees, taxes and currency movements. These are assumptions. If B grows only 5% and investors pay 16 times earnings, its price is just $8 × 1.05¹⁰ × 16 ≈ $209.</p><p><strong>Crash test.</strong> A keeps 40% of its local value and B keeps 30%. Each foreign currency unit now buys 85% as many dollars. Cash stays at $40,000. With A alone, you have $40,000 + $60,000 × 0.40 × 0.85 = $60,400, a 39.6% loss. With both funds, you have $40,000 + ($50,000 × 0.40 + $10,000 × 0.30) × 0.85 = $59,550, a 40.45% loss.</p><aside class="risk22">A loss just inside 40% in one scenario offers little protection against a worse shock. <a href="#legal">Important disclosures</a></aside><figure class="viz learnvis" data-plot="46"><div class="plotnum">Figure 46 · Example</div><div class="vtitle">Would a foreign currency loss push losses past 40%?</div><div class="cue">Start with $100,000. In local currency, fund A falls 60% and B falls 70%. Each foreign currency unit then buys 15% fewer dollars. The vertical mark shows the $60,000 you would have left after a 40% loss.</div><div class="legendline"><span style="--swatch:#136956">Cash in dollars</span><span style="--swatch:#b1cdc9">Fund value left in dollars</span><span style="--swatch:#c17742">Total loss</span></div><div class="limitkey">$60,000</div><div class="measure"><div class="mname"><span>60% A, 40% cash</span><b>$60,400 left<br><small>$400 above</small></b></div><div class="meter" aria-hidden="true"><i class="" style="width:40.000000%"></i><i class="pale" style="width:20.400000%"></i><i class="sand" style="width:39.600000%"></i></div></div><div class="measure"><div class="mname"><span>50% A, 10% B, 40% cash</span><b>$59,550 left<br><small>$450 below</small></b></div><div class="meter" aria-hidden="true"><i class="" style="width:40.000000%"></i><i class="pale" style="width:19.550000%"></i><i class="sand" style="width:40.450000%"></i></div></div><figcaption>Add the two green sections to find what remains. The first mix loses 39.6% and the second loses 40.45%. Both are so close to the limit that a slightly worse scenario could take both past it.</figcaption></figure><p><strong>Decision.</strong> Assuming constant weights, the quoted annual fees would initially cost about $48 for the first mix and $75 for the second on $100,000. The $27 difference is small compared with the uncertainty about profits. The second mix crosses the 40% limit. The first leaves almost no room for a worse crash. For example, $50,000 in A and $50,000 in cash leaves $50,000 + $50,000 × 0.40 × 0.85 = $67,000. That 33% loss leaves seven percentage points of room in this scenario. A worse shock could still breach the limit. I would test a smaller share allocation before buying either mix. Check how much of B is already in A, what the extra fees buy and whether a global fund would spread the risk better. Verify the fund’s <a href="#g-isin" class="gloss-link" title="A code that identifies a particular investment, such as one version of a fund. The same investment may trade under different short names (tickers) on different exchanges.">ISIN</a>, how closely it follows its index, how easily it trades, tax treatment, <a href="#g-custody" class="gloss-link" title="Keeping track of investments and holding them for their owners. A bank deposit works differently because the bank owes you money. The legal safeguards depend on your account and country.">custody</a> arrangements and currency costs. Write down the order you would place and how often you would compare returns and losses in dollars with the simpler mix.</p></details></div><p class="src" data-kind="Sources &amp; notes" id="n25-26"><a href="https://rpc.cfainstitute.org/sites/default/files/docs/codes-and-standards/introduction-to-the-gips-standards-for-asset-owners_requirements_online.pdf#page=23" target="_blank" rel="noopener noreferrer">CFA Institute on measuring performance</a> · Illustrative policy for education. The assumptions are specific to this case. Check account, tax and product rules for your own circumstances.</p>
 <div class="check19"><b>Worked example</b><p>If the entire $20,000 arrives at the start, losing $3,000 on $120,000 is a 2.5% loss. If it arrives just before the final statement and earns nothing, the loss on the original $100,000 is 3%. The same closing balance can tell either story.</p><b>Challenge the assumption</b><p>At $650,000, 35 years of $24,000 withdrawals at zero real growth leave a $190,000 funding gap. Cutting spending by $500 monthly from day one lowers the need to $630,000. Waiting five years before cutting adds $30,000 and leaves a $10,000 shortfall.</p></div><a class="diveReturn" href="#q25">← Back to lesson · Q50</a></div></details><section class="planLine"><h3>My plan · Part 8 of 8</h3><p class="prompt">Every ___ I will compare my results with ___. If I cannot act, ___ knows where to find the plan.</p><p class="readerAside"><a href="#plan19-review">Record this in my workbook</a></p></section><div class="trail"><a href="#top">↑ Introduction</a><a href="#exam18">Next · Practical exam →</a></div></article><section id="exam18" class="lab"><h2>Could you run this household’s portfolio?</h2><aside class="risk22">All figures and orders in this exercise are fictional. The marking guide tests reasoning under those assumptions. <a href="#legal">Important disclosures</a></aside><p>Allow 30 minutes. Write a decision and a calculation for each question before opening the model answer. Use the workbook or paper. There are 20 points. A well-supported alternative can earn full credit.</p><h3>Noah and Lea, a different household</h3><p>Their $96,000 bank balance covers everything. They owe $6,000 at 14%, have $10,000 of bills and want six months of $5,000 essentials protected. After regular spending they can save $800 each month for 20 years. They want $300,000 in today’s money, can reduce future travel spending and would struggle with a loss above 30%. They currently own no securities.</p><div class="wide" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th>Fictional choice</th><th>Annual charge</th><th>Other terms</th></tr></thead><tbody><tr><td>A · unhedged global shares</td><td>0.12%</td><td>$45 first purchase</td></tr><tr><td>B · same index and income policy</td><td>0.22%</td><td>$5 first purchase</td></tr><tr><td>C · single industry</td><td>0.40%</td><td>Influencer promises 15% every year</td></tr><tr><td>D · USD savings</td><td>No account charge</td><td>Accessible, assume zero nominal interest in crash</td></tr></tbody></table></div><ol><li>Separate spending, debt and reserves. How much can they invest?</li><li>Test their goal at zero real growth. What can they change?</li><li>Compare A and B on a flat $18,000 purchase. What would you verify about C?</li><li>Design a mix. Assume all shares have foreign exposure. Shares lose 60% and their currency falls 15%. Show the combined result and why another shock matters.</li><li>Write a first order for A with $18,000 including costs, ask $80 and whole units. If 40 units fill, what should you check?</li><li>At review, a separate $50,000 account received $9,600 and ends at $58,000. Did the investments make money? How will you judge performance?</li><li>Explain your response to a crash, job loss and a caller demanding a release fee.</li></ol><details class="answer18"><summary>Open the worked answer and marking guide</summary><b>1 · Three points.</b> Repay $6,000, set aside $10,000 and protect $30,000. The remaining $50,000 can support the long-term plan. Keep the reserve accessible.<b>2 · Three points.</b> At zero real return, 240 payments of $800 plus $50,000 reach $242,000. The shortfall is $58,000. About $1,042 monthly would reach the target at that return. Check if the budget can support it. Delay, reduce spending or consider a range of uncertain returns.<b>3 · Three points.</b> The extra $40 to buy A saves $18 a year. Break-even takes about 2.22 years before other differences. Confirm ISIN, tax, tracking and future order costs. Reject the promise. Verify the provider and payment destination independently.<b>4 · Four points.</b> One possible split is 36% shares and 64% USD cash. Each $1 of shares becomes 0.40 × 0.85 = $0.34. $18,000 becomes $6,120. Add $32,000 and the loss is $11,880 or 23.76%. If shares lose 75% and the currency falls 20%, the overall loss is 28.8%. No maximum is guaranteed. Any alternative should protect spending and show its arithmetic.<b>5 · Two points.</b> With the $45 fee, 224 units at $80 cost $17,965 including fees. A buy limit at $80 caps the unit price but may not fill. Check whether 184 units remain open, whether fees change and when settlement occurs before placing another order.<b>6 · Two points.</b> The investment result is negative $1,600. Obtain dated contributions and values around them, then compare a time-weighted return in USD against the same target mix and review fees.<b>7 · Three points.</b> Rebalance only under the written rule after checking liquidity. During job loss, pause contributions and update the reserve. Refuse the caller and contact the provider independently. Report unexpected activity immediately.<p>If you missed a reserve, borrowed unintentionally or would pay an unverified caller, revisit those decisions even with a high score. Redo the exercise with a 20% loss limit. Under the combined 80% loss on shares in dollars (0.25 × 0.80 leaves 20%), the share weight must be no more than 25% to stay within that scenario.</p></details></section><section class="lab" id="workbook">
 <h2>My investment workbook · Edition 22</h2>
+<div id="uxWork"><div><select id="uxJump" aria-label="Jump to workbook step"><option value="">Jump to step</option><option value="1">1 · Inventory</option><option value="2">2 · Future spending</option><option value="3">3 · Drawdown</option><option value="4">4 · Fund costs</option><option value="5">5 · Written policy</option><option value="6">6 · Performance</option><option value="7">Exam answers</option></select><button type="button" id="uxSave" title="Download answers as JSON">Save</button><button type="button" id="uxLoad" title="Reopen a saved JSON file">Reopen</button></div><small id="uxStatus" role="status">Example figures · Save downloads a private, unencrypted file.</small></div>
 <aside class="risk22"><b>USD practice workbook.</b> Results depend entirely on your inputs. These hypothetical calculations provide no personal advice or guarantee against loss. The workbook cannot judge suitability or verify what you can afford. Review any saved answers before using them. <a href="#legal">Important disclosures</a></aside><p>Start with Mara’s figures or replace them with your own. Enter all amounts in US dollars. Do not reload answers recorded in another currency without converting them first. Use today’s buying power for retirement planning. In step 6 use actual statement values and cash flows in one currency. The calculator assumes end-of-month contributions that rise with inflation. Use a whole-portfolio return after tax, fees and inflation for step 2. The shock in step 3 is a separate, immediate change in market value. Steps 4 and 6 are independent examples.</p>
 <p class="readerAside">Use approximate amounts only. The workbook processes entries in this browser with no automatic saving or submission. The host receives normal page requests. Save a copy before closing. “Save my answers” downloads an unencrypted JSON text file. Use “Reopen answers” to restore it in this workbook. Keep it private. Leave out account numbers, passwords and identifying information.</p>
-<form id="ledger18" autocomplete="off"><div class="commands"><button type="button" onclick="document.getElementById('save18').click()">Save my answers</button></div>
+<form id="ledger18" autocomplete="off">
 <h3>1 · Financial inventory</h3>
 <div class="inputs">
 <label>Accessible cash, excluding credit<input name="bank" value="134000"></label><label>Costly debt to clear<input name="debt" value="4000"></label><label>Known bills already due soon<input name="bills" value="6000"></label><label>Monthly essentials<input name="needs" value="4000"></label><label>Months to protect<input name="months" value="6"></label><label>Existing long-term holdings outside cash<input name="invested" value="0"></label>
@@ -1450,7 +1517,7 @@ tspan.bookCurrent{fill:white;stroke:#993500}
 <p>Check the period, benchmark, currency, reinvestment, cash yield and execution assumptions beside each test and in the <a href="#sources">research notes</a>. Taxes, fees, spreads, market impact, liquidity and timing may differ from the model or be omitted. An average annual return can conceal large losses and years without recovery.</p>
 <h3>Workbook and diagrams</h3>
 <p>All $ amounts use US dollars unless another currency is explicitly named. Enter amounts in USD on a consistent date and inflation basis. The workbook performs arithmetic on the values supplied. It cannot establish suitability, a safe withdrawal rate, a sustainable retirement date or a maximum possible loss. Real-world returns vary over time. Verify critical calculations independently and test less favourable assumptions.</p>
-<p>The workbook processes entries in your browser. Its save button downloads an unencrypted file. Protect downloads and printouts, especially on shared devices. Leave out credentials, account numbers and identifying details. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages logs visitor IP addresses for security</a>. External sites have their own privacy practices.</p>
+<p>The workbook processes entries in your browser. If you choose to bookmark a question, this site stores its identifier in this browser until you remove it or clear site data. Its save button downloads an unencrypted file. Protect downloads and printouts, especially on shared devices. Leave out credentials, account numbers and identifying details. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages logs visitor IP addresses for security</a>. External sites have their own privacy practices.</p>
 <h3>Accuracy and independent checks</h3>
 <p>AI assisted the writing, research and calculations. Errors, omissions, outdated figures and differences between data providers are possible. No assurance is given that the content is complete, current, accurate or suitable for a particular use. The edition date does not mean every data series runs to that date. There is no live price feed or monitoring service.</p>
 <p>Before committing money, compare the examples with current issuer documents, audited reports, broker terms and official regulatory information. You are responsible for your decisions. Seek qualified independent advice appropriate to your circumstances and jurisdiction.</p>
@@ -1577,9 +1644,18 @@ const aliases={
 const textOf=node=>node.textContent.replace(/\s+/g,' ').trim();
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%]+/g,' ').trim();
 const chapters=[...data,{id:'sources',short:'Evidence and assumptions',title:'How to check the examples',part:'Sources',n:0},{id:'legal',short:'Important disclosures',title:'Risk, legal disclaimer, conflicts and liability',part:'Disclosures',n:0}];
+const uxToggle=el('uxToggle');
+function showOutline(on){
+ const active=!!field.value.trim();
+ panel.hidden=on;outline.hidden=!on;el('uxTools').hidden=!on;
+ uxToggle.hidden=!active;uxToggle.textContent=on?'Show search results':'Show contents';
+ el('found').hidden=on;el('matchStrip').hidden=on||!occurrences.length;
+ if(on)paintCurrent(true);
+}
+uxToggle.onclick=()=>showOutline(outline.hidden);
 const indexed=[{id:'top',short:'Introduction',title:'The retail investor’s guide',n:0},...chapters].map(c=>{
  const article=el(c.id);
- const blocks=Array.from(article.querySelectorAll('h2,h3,h4,p:not(.calc18),li,tr,dt,dd,summary,figcaption,.vtitle,.cue,.murow,figure svg text,label,.risk22')).filter(n=>!n.closest('.printContents')).map((n,i)=>{
+ const blocks=Array.from(article.querySelectorAll('h2,h3,h4,p:not(.calc18),li,tr,dt,dd,summary,figcaption,.vtitle,.cue,.murow,figure svg text,label,.risk22')).filter(n=>!n.closest('.printContents,#uxWork')).map((n,i)=>{
   const text=n.tagName==='TR'?Array.from(n.cells).map(textOf).join(' · '):n.tagName==='H4'&&n.children.length?Array.from(n.children).map(textOf).join(' · '):textOf(n);
   const target=n.closest('svg')?.closest('figure')||n;
   if(!target.id)target.id='search-hit-'+c.id+'-'+i;
@@ -1693,10 +1769,26 @@ const rail=el('contents'),outline=el('outline'),field=el('find'),panel=el('match
 const small=window.matchMedia('(max-width:880px)');
 function openMenu(focus){
  document.body.classList.add('opened');
+ showOutline(!focus||!field.value.trim());
+ syncDrawer();
  if(focus){field.focus({preventScroll:true});field.select();}
  else{const a=query('#outline [aria-current]')||el('introNav');if(a&&!outline.hidden)a.focus({preventScroll:true});else field.focus({preventScroll:true});}
 }
-function closeMenu(){document.body.classList.remove('opened');}
+function syncDrawer(){
+ const opened=small.matches&&document.body.classList.contains('opened');
+ query('.reading').inert=opened;
+ el('menubtn').setAttribute('aria-expanded',String(opened));
+}
+small.addEventListener('change',()=>closeMenu());
+function closeMenu(){document.body.classList.remove('opened');syncDrawer();}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||!small.matches||!document.body.classList.contains('opened'))return;
+ const items=Array.from(rail.querySelectorAll('button,a,input,select')).filter(x=>x.getClientRects().length&&!x.disabled);
+ const end=items.at(-1),start=items[0];
+ if((document.activeElement===start&&e.shiftKey)||(document.activeElement===end&&!e.shiftKey)){
+  e.preventDefault();(e.shiftKey?end:start).focus();
+ }
+});
 // Index the displayed book, including text inside closed disclosure panels.
 // A logical match can span several inline links, bold elements or lines.
 const matchDock=el('matchDock'),matchStrip=el('matchStrip'),bookRoot=query('main');
@@ -1756,7 +1848,7 @@ function findInBook(term,info){
  }
  for(let node;node=walker.nextNode();){
   const e=node.parentElement;
-  if(!e||e.closest('script,style,textarea,option,button,[hidden],.printContents,.printanswer,.trail,.diveReturn,.oldnav,.back,.calc18,svg title,svg desc'))continue;
+  if(!e||e.closest('.uxHint,.uxFast,#uxWork,#uxResume,script,style,textarea,option,button,[hidden],.printContents,.printanswer,.trail,.diveReturn,.oldnav,.back,.calc18,svg title,svg desc'))continue;
   if(words.length>1&&!exact&&!sections.has(e.closest('article,main>section')?.id))continue;
   const block=e.closest('p,h1,h2,h3,h4,li,dt,dd,summary,label,td,th,figcaption,div,aside,svg text,section,article,figure');
   if(block!==group){flush();group=block;}
@@ -1809,7 +1901,9 @@ function selectOccurrence(i,move){
   }
  }
  const rect=target.getClientRects()[0]||parent.getBoundingClientRect();
- window.scrollBy({top:rect.top+rect.height/2-window.innerHeight*.46,behavior:'instant'});
+ const page=parent.closest('article,main>section');
+ const limit=page?page.getBoundingClientRect().top-query('.bar').offsetHeight-12:-Infinity;
+ window.scrollBy({top:Math.max(limit,rect.top+rect.height/2-window.innerHeight*.46),behavior:'instant'});
  paintCurrent(true);
 }
 function stepOccurrence(direction){
@@ -1842,6 +1936,7 @@ function renderSearch(waitForTyping=false){
  const term=field.value.trim(),active=!!term;
  el('clear').hidden=!active;el('slash').hidden=active;
  panel.hidden=!active;outline.hidden=active;el('found').hidden=!active;
+ el('uxTools').hidden=active;uxToggle.hidden=!active;uxToggle.textContent='Show contents';
  panel.textContent='';
  if(!active){findInBook("",null);paintCurrent(true);return;}
  const info=searchIndex(term);findInBook(term,waitForTyping?null:info);
@@ -1896,6 +1991,8 @@ function setReturnPoint(point){
  returnButton.title=point.number?'Return to Question '+point.number+' where you left off':name;
 }
 function originFor(link,target){
+ if(link.closest('.uxFast,#uxTools,.bar')||link.id==='uxResume'||link.closest('#contents')&&target.matches('article,main>section'))return null;
+ if(link.closest('#workbook')&&target.closest('#workbook'))return null;
  const source=link.closest('article');
  if(link.classList.contains('diveSwitch'))return {element:link,number:source.dataset.number,fold:link.parentElement};
  if(link.closest('.topiclinks'))return null;
@@ -1914,7 +2011,7 @@ function jumpToNote(ev,link,target){
  const from=originFor(link,target);
  if(!from){if(!link.closest('.topiclinks'))setReturnPoint(null);return false;}
  ev.preventDefault();
- const record={...from,y:window.scrollY,sourceTop:from.element.getBoundingClientRect().top,
+ const record={...from,destination:target.closest('article,main>section'),y:window.scrollY,sourceTop:from.element.getBoundingClientRect().top,
   previous:readingPoint,token:'guide-'+(++jumpNumber),hash:location.hash,native:false};
  try{
   window.history.pushState({guideNote:record.token},'','#'+target.id);
@@ -1991,6 +2088,7 @@ document.addEventListener('click',ev=>{
  closeMenu();
  if(a.classList.contains('diveReturn')){ev.preventDefault();leaveFold(a.closest('details.deep'));return;}
  if(a.closest('.topiclinks')){
+  setReturnPoint(null);
   ev.preventDefault();reveal(node);node.scrollIntoView({block:'start'});
   node.setAttribute('tabindex','-1');node.focus({preventScroll:true});return;
  }
@@ -2001,7 +2099,7 @@ document.addEventListener('click',ev=>{
  if(location.hash===a.getAttribute('href')){ev.preventDefault();node.scrollIntoView();}
 });
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.target.closest("#ledger18"))return;
+ if(e.defaultPrevented||e.target.closest("#ledger18,#uxWork"))return;
  const inField=e.target.matches('input,textarea,select');
  if((e.key==='/'&&!inField&&!e.metaKey&&!e.ctrlKey)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){
   e.preventDefault();openMenu(true);return;
@@ -2011,8 +2109,8 @@ document.addEventListener('keydown',e=>{
    else{field.blur();closeMenu();if(small.matches)el('menubtn').focus({preventScroll:true});}return;
  }
  if(occurrences.length&&e.key==='F3'){e.preventDefault();stepOccurrence(e.shiftKey?-1:1);return;}
- if(e.target===field&&e.key==='Enter'){if(!occurrences.length&&field.value.length===1)renderSearch();const first=query('.result');if(first){e.preventDefault();first.click();}return;}
- if(e.key==='ArrowDown'&&e.target===field&&query('.result')){e.preventDefault();query('.result').focus();}
+ if(e.target===field&&e.key==='Enter'){if(panel.hidden&&field.value.trim())showOutline(false);if(!occurrences.length&&field.value.length===1)renderSearch();const first=query('.result');if(first){e.preventDefault();first.click();}return;}
+ if(e.key==='ArrowDown'&&e.target===field&&!panel.hidden&&query('.result')){e.preventDefault();query('.result').focus();}
  if(e.target.classList.contains('result')&&['ArrowDown','ArrowUp'].includes(e.key)){
   e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling||e.target:e.target.previousElementSibling||field).focus();
  }
@@ -2025,11 +2123,16 @@ function paintCurrent(force=false){
  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)current=sections.length-1;
  const denom=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
  query('.progress').style.setProperty('--pos',(100*window.scrollY/denom)+'%');
+ const at=sections[current];
+ const expected=readingPoint?.destination||readingPoint?.fold?.closest('article');
+ if(expected&&at!==expected&&(expected.getBoundingClientRect().bottom<65||expected.getBoundingClientRect().top>window.innerHeight))setReturnPoint(null);
  if(last===current&&!force)return;
  last=current;
  const c=chapters[current],prev=chapters[current-1],next=chapters[current+1];
  write('where',c?(c.n?'Q'+String(c.n).padStart(2,'0')+' · ':'')+c.short:'Introduction');
  el('prev').href='#'+(prev?prev.id:'top');el('next').href='#'+(next?next.id:'top');
+ el('prev').setAttribute('aria-label',prev?'Previous · '+prev.short:'Introduction');
+ el('next').setAttribute('aria-label',next?'Next · '+next.short:'Introduction');
  el('prev').title=prev?prev.short:'Introduction';el('next').title=next?next.short:'Introduction';
  links.forEach(a=>a.removeAttribute('aria-current'));
  const introLink=el('introNav');
@@ -2051,6 +2154,57 @@ let folded=[];
 window.addEventListener('beforeprint',()=>{folded=all('details:not([open])');folded.forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>folded.forEach(d=>d.open=false));
 el('print').addEventListener('click',()=>window.print());
+const saveKey='markets-unfiltered.bookmark';
+let savedQuestion='';
+try{savedQuestion=localStorage.getItem(saveKey)||'';}catch{}
+function displaySaved(){
+ const chapter=data.find(c=>c.n&&c.id===savedQuestion);
+ for(const a of [el('uxResume'),el('uxSaved')]){
+  a.hidden=!chapter;
+  if(chapter){a.href='#'+chapter.id;a.textContent=a.id==='uxResume'?'Resume Q'+chapter.n+' · '+chapter.short+' →':'Q'+chapter.n+' ↗';a.title='Resume '+chapter.short;}
+ }
+ for(const btn of all('.uxPin')){
+  const saved=btn.dataset.for===savedQuestion;
+  btn.setAttribute('aria-pressed',String(saved));
+  btn.title=saved?'Remove saved question':'Bookmark this question on this device';
+  btn.setAttribute('aria-label',btn.title);
+  btn.querySelector('span').textContent=saved?'Saved':'Bookmark';
+ }
+}
+for(const article of all('main article')){
+ const button=document.createElement('button');
+ button.type='button';button.className='uxPin';button.dataset.for=article.id;
+ button.innerHTML='<svg viewBox="0 0 18 22" width="13" height="16" aria-hidden="true"><path d="M2 2H16V20L9 15L2 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bookmark</span>';
+ article.querySelector('.qLabel').append(button);
+ button.onclick=()=>{
+  savedQuestion=savedQuestion===article.id?'':article.id;
+  let message=savedQuestion?'Question saved on this device. Resume from the introduction or contents.':'Bookmark removed.';
+  try{if(savedQuestion)localStorage.setItem(saveKey,savedQuestion);else localStorage.removeItem(saveKey);}
+  catch{message='Local storage unavailable. This bookmark lasts for this visit only.';}
+  displaySaved();
+  const info=el('uxAction');info.textContent=message;info.hidden=false;
+  clearTimeout(info.timer);info.timer=setTimeout(()=>info.hidden=true,3200);
+ };
+}
+const action=document.createElement('div');action.id='uxAction';action.hidden=true;action.setAttribute('role','status');document.body.append(action);
+displaySaved();
+for(const table of all('.wide table,.tableScroll table,.tableBox table')){
+ const box=table.parentElement;
+ if(table.rows[0]?.cells.length<=3)box.classList.add('uxFit');
+ const hint=document.createElement('div');hint.className='uxHint';hint.textContent='↔ Scroll sideways for more columns';hint.hidden=true;
+ box.before(hint);
+ const check=()=>{
+  const wide=box.clientWidth>0&&box.scrollWidth>box.clientWidth+2;
+  if(wide===!hint.hidden)return;
+  hint.hidden=!wide;
+  if(wide){box.tabIndex=0;box.setAttribute('role','region');box.setAttribute('aria-label','Scrollable table · '+table.rows[0].innerText.split('\n')[0]);}
+  else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
+ };
+ if(window.ResizeObserver){const observer=new ResizeObserver(check);observer.observe(box);observer.observe(table);}
+ else{window.addEventListener('resize',check);document.addEventListener('toggle',check,true);}
+ check();
+}
+
 document.documentElement.classList.add('enhanced');
 paintCurrent(true);
 const dest=el(location.hash.slice(1));
@@ -2094,9 +2248,25 @@ else s+='Time-weighted period return '+pct((prior/start*last/(prior+flow)-1)*100
 out('review',s);
 }
 }
-form.oninput=e=>{if(['first','added','taken','last'].includes(e.target.name))form.elements.prior.value='';refresh()};form.onsubmit=e=>e.preventDefault();form.onreset=e=>{if(!confirm('Replace your entries with the example?'))e.preventDefault();else setTimeout(refresh,0)};
-$('save18').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({edition:22,currency:"USD",answers:Object.fromEntries(fields.map(f=>[f.name,f.value]))},null,2)],{type:'application/json'}));a.download='My_investment_plan_USD.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('open18').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>1000000)throw Error();let d=JSON.parse(await f.text());if(d.edition===18&&d.answers){d.answers.bridge='0';d.answers.prior='';for(let i=1;i<=7;i++)d.answers['exam'+i]=''}if(![18,19,20,21,22].includes(d.edition)||(d.edition===22&&d.currency!=="USD")||!fields.every(k=>typeof d.answers[k.name]==='string'))throw Error();if(!confirm(d.edition<22?'This older file has no reliable currency label. Load only if all amounts are already in US dollars. No conversion will occur. Replace the current entries?':'Replace the displayed entries with this USD plan?'))return;fields.forEach(k=>k.value=d.answers[k.name]);refresh();$('notice18').textContent='Answers loaded.'}catch{$('notice18').textContent='Use a valid USD workbook JSON file. No currency conversion is provided.'}finally{e.target.value=''}};
+const status=$('uxStatus');
+let dirty=false;
+function confirmExit(e){e.preventDefault();e.returnValue='';}
+function updateStatus(changed,message){
+ if(changed!==dirty){dirty=changed;if(dirty)window.addEventListener('beforeunload',confirmExit);else window.removeEventListener('beforeunload',confirmExit);}
+ status.textContent=message;status.classList.toggle('unsaved',dirty);
+}
+$('uxSave').onclick=()=>$('save18').click();
+$('uxLoad').onclick=()=>$('open18').click();
+$('uxJump').onchange=e=>{
+ const step=Number(e.target.value);if(!step)return;
+ const heading=step===7?form.querySelector('details summary'):form.querySelectorAll(':scope>h3')[step-1];
+ if(step===7)heading.parentElement.open=true;
+ heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});e.target.value='';
+};
+form.oninput=e=>{if(!fields.includes(e.target))return;
+ if(!dirty||!status.textContent.startsWith('Unsaved'))updateStatus(true,'Unsaved changes · Save a copy before leaving.');if(['first','added','taken','last'].includes(e.target.name))form.elements.prior.value='';refresh()};form.onsubmit=e=>e.preventDefault();form.onreset=e=>{if(!confirm('Replace your entries with the example?'))e.preventDefault();else setTimeout(()=>{refresh();updateStatus(false,"Example figures restored.");},0)};
+$('save18').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({edition:22,currency:"USD",answers:Object.fromEntries(fields.map(f=>[f.name,f.value]))},null,2)],{type:'application/json'}));a.download='My_investment_plan_USD.json';a.click();updateStatus(false,'Download requested · Check your downloads for the file.');setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('open18').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>1000000)throw Error();let d=JSON.parse(await f.text());if(d.edition===18&&d.answers){d.answers.bridge='0';d.answers.prior='';for(let i=1;i<=7;i++)d.answers['exam'+i]=''}if(![18,19,20,21,22].includes(d.edition)||(d.edition===22&&d.currency!=="USD")||!fields.every(k=>typeof d.answers[k.name]==='string'))throw Error();if(!confirm(d.edition<22?'This older file has no reliable currency label. Load only if all amounts are already in US dollars. No conversion will occur. Replace the current entries?':'Replace the displayed entries with this USD plan?'))return;fields.forEach(k=>k.value=d.answers[k.name]);refresh();updateStatus(false,'USD answers loaded.');$('notice18').textContent='Answers loaded.'}catch{updateStatus(dirty,'Could not open file. Use a saved USD workbook JSON file.'+(dirty?' Unsaved edits kept.':''));$('notice18').textContent='Use a valid USD workbook JSON file. No currency conversion is provided.'}finally{e.target.value=''}};
 $('print18').onclick=()=>{document.body.classList.add('onlybook');window.print()};
 let exam=form.querySelector('details'),wasOpen=false;
 window.addEventListener('beforeprint',()=>{wasOpen=exam.open;exam.open=true;for(let f of fields){let p=document.createElement('p');p.className='printanswer';p.textContent=f.value||'_____________________________';f.after(p)}});
