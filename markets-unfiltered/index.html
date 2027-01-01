@@ -6,15 +6,15 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,-apple-system,'Segoe UI',sans-serif}
 main{max-width:795px;margin:auto;padding:0 clamp(20px,5vw,52px) 3rem}
 .oldheader{border-top:5px solid var(--green);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 1.2em;padding:1.3rem 0 1.15rem;border-bottom:1px solid var(--rule)}
-.brand{font:bold 1.32rem/1.2 Georgia,serif;letter-spacing:-.035em}
-.label{font-size:.71rem;font-weight:750;color:var(--green);letter-spacing:.12em;text-transform:uppercase}
+.brand{font:bold calc(1.32rem * var(--rs,1))/1.2 Georgia,serif;letter-spacing:-.035em}
+.label{font-size:calc(.71rem * var(--rs,1));font-weight:750;color:var(--green);letter-spacing:.12em;text-transform:uppercase}
 .profile{margin:1.45rem 0 0;padding:0 0 1.35rem;border-bottom:1px solid var(--rule)}
 .profile p{margin:.35em 0 0;font-size:.95em}
 article{margin-top:2.35rem}
 h1,h2,h3{break-after:avoid;text-wrap:balance}
 h1,h2{font-family:Georgia,serif;letter-spacing:-.023em}
-h1{font-size:clamp(1.84rem,5vw,2.7rem);line-height:1.1;margin:.52rem 0 1rem}
-h2{font-size:1.5rem;line-height:1.18;margin:1.75rem 0 .55rem}
+h1{font-size:clamp(calc(1.84rem * var(--rs,1)),5vw,calc(2.7rem * var(--rs,1)));line-height:1.1;margin:.52rem 0 1rem}
+h2{font-size:calc(1.5rem * var(--rs,1));line-height:1.18;margin:1.75rem 0 .55rem}
 h3{margin:1.22rem 0 .25rem;font-size:1.07em;line-height:1.32}
 p{margin:0 0 .8em;text-wrap:pretty;orphans:2;widows:2}
 .lead{font-weight:650;color:var(--green);margin-bottom:1.6rem;font-size:1.08em}
@@ -22,7 +22,7 @@ a{color:var(--green);text-underline-offset:.18em}
 sup{font-size:.7em;line-height:0}sup a{text-decoration:none;font-weight:700}
 aside{padding:1rem 1.18rem;margin-top:1.45rem;background:var(--faint);border-left:3px solid var(--green);break-inside:avoid}
 aside p{margin:.3rem 0 0}
-footer{font-size:.83rem;line-height:1.45;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);break-inside:avoid}
+footer{font-size:calc(.83rem * var(--rs,1));line-height:1.45;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);break-inside:avoid}
 ol{margin:.5em 0;padding-left:1.3em}
 li{margin-bottom:.4rem;padding-left:.15em}
 @media print{
@@ -51,7 +51,7 @@ tbody th{font-weight:500}
 main{max-width:835px}
 body{font-size:17px}
 h1{margin-top:0}
-h2{font-size:clamp(1.78rem,5vw,2.4rem);line-height:1.12;margin:.65rem 0 1rem}
+h2{font-size:clamp(calc(1.78rem * var(--rs,1)),5vw,calc(2.4rem * var(--rs,1)));line-height:1.12;margin:.65rem 0 1rem}
 h3{font-size:1.16em;margin-top:1.45em;margin-bottom:.4em}
 h4{font-size:1.03em}
 section.profile{margin:2rem 0 0}
@@ -61,7 +61,7 @@ section.profile{margin:2rem 0 0}
 .oldnav a:hover,.oldnav a:focus-visible{text-decoration:underline}
 article{scroll-margin:1rem}
 .eyebrow{display:flex;align-items:center;gap:.4rem;justify-content:space-between}
-.eyebrow a,.back{font-size:.8rem;white-space:nowrap}
+.eyebrow a,.back{font-size:calc(.8rem * var(--rs,1));white-space:nowrap}
 .lead{margin-bottom:1rem;font-size:1.04em}
 .impact{font:700 1.32em/1.26 Georgia,serif;letter-spacing:-.01em;color:var(--green)}
 figure{margin:1.15rem 0 1.4rem;break-inside:avoid}
@@ -76,7 +76,7 @@ aside p+p{margin-top:.8em}
 .demo p:last-child{margin-bottom:0}
 .demo .values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.9em 0}
 .demo .values span{font-size:.85em}
-.demo .values b{display:block;font-size:clamp(1rem,4vw,1.45rem);color:var(--green);font-variant-numeric:tabular-nums}
+.demo .values b{display:block;font-size:clamp(calc(1rem * var(--rs,1)),4vw,calc(1.45rem * var(--rs,1)));color:var(--green);font-variant-numeric:tabular-nums}
 .demo label{display:grid;grid-template-columns:1fr auto;font-size:.94em;gap:.2em .6em;margin:.5rem 0}
 .demo output{font-weight:700;color:#006750}
 .demo input{grid-column:1/-1;width:100%;margin:.15em 0;height:1.5rem;accent-color:var(--green);cursor:pointer}
@@ -92,7 +92,7 @@ dd{margin:0}dt{color:#465f65;font-size:.85em;font-weight:700;padding-top:.14em}
 .narrative td:last-child{white-space:nowrap;text-align:right;color:var(--green);font-weight:650}
 .narrative th:last-child{text-align:right}
 .ref{border-top:2px solid var(--green);margin-top:2.2rem;padding-top:1.3rem;scroll-margin:1rem}
-.ref h2{font-size:1.6rem}.ref h3{font-size:1rem}
+.ref h2{font-size:calc(1.6rem * var(--rs,1))}.ref h3{font-size:calc(1rem * var(--rs,1))}
 .ref p{font-size:.87em}
 .negative{color:#893f24}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #185ab1;outline-offset:2px}
@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #185a
  .narrative{font-size:.84em}
  .narrative td,.narrative th{padding:.5em .25em;overflow-wrap:anywhere}
  .numeric thead th{white-space:normal!important}
- .eyebrow .label{font-size:.65rem}
+ .eyebrow .label{font-size:calc(.65rem * var(--rs,1))}
  .demo .values span{line-height:1.32}
  dl{gap:.5em .65em}
  svg{font-size:18px}
@@ -128,7 +128,7 @@ body{font:17px/1.61 var(--font);color:var(--ink);overflow-wrap:break-word}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2577a5;outline-offset:2px}
 .rail{position:fixed;z-index:10;inset:0 auto 0 0;width:var(--rail);background:var(--side);border-right:1px solid var(--rule);display:flex;flex-direction:column}
 .identity{padding:23px 21px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.identity a:first-child{color:var(--ink);display:flex;align-items:center;gap:10px;font:bold 1.33rem/1 Georgia,serif;letter-spacing:-.035em;text-decoration:none}
+.identity a:first-child{color:var(--ink);display:flex;align-items:center;gap:10px;font:bold calc(1.33rem * var(--rs,1))/1 Georgia,serif;letter-spacing:-.035em;text-decoration:none}
 .logo{width:35px;height:35px;flex:none}
 .closeMenu,.shade,.menuBtn,#msearch,#lookup,#print,#prev,#next{display:none}
 #lookup{padding:0 18px 14px;border-bottom:1px solid var(--rule)}
@@ -138,60 +138,60 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-vis
 .searchbox svg,.bar svg{flex:none;width:18px;height:18px;color:var(--green)}
 #find{min-width:0;width:100%;border:none;color:var(--ink);padding:.63rem 0;font:16px var(--font);background:none;outline:none;line-height:1.33}
 #find::-webkit-search-cancel-button{-webkit-appearance:none}
-kbd{padding:.08em .45em;border:1px solid #dfe7e3;font:.8rem/1.35 var(--font);color:#59726c;border-radius:4px}
+kbd{padding:.08em .45em;border:1px solid #dfe7e3;font:calc(.8rem * var(--rs,1))/1.35 var(--font);color:#59726c;border-radius:4px}
 #clear{font-size:1.43em;color:#355e58;background:none;border:0;padding:0 .05em}
 #found{font-size:13px;color:#3b615a;margin-top:12px}
 #outline,#matches{overflow-y:auto;min-height:0;flex:1;padding:0 13px 25px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bccfc7 transparent}
 #matches{padding:0 16px 2em}
-.partLabel{display:flex;align-items:baseline;gap:9px;padding:1.36rem .4rem .48rem;font-size:.77rem;color:#2c6158;font-weight:730;line-height:1.25}
-.partLabel span{font:700 .84rem Georgia,serif;min-width:1.47em;color:#94601e;text-align:center}
-.navitem,.result{display:flex;align-items:baseline;border-radius:6px;gap:10px;padding:.55em .55em;font-size:.89rem;font-weight:490;line-height:1.35;color:#223d43;text-decoration:none}
-.navitem small{font-size:.73rem;color:#526b67;font-variant-numeric:tabular-nums;min-width:1.44em;text-align:center}
+.partLabel{display:flex;align-items:baseline;gap:9px;padding:1.36rem .4rem .48rem;font-size:calc(.77rem * var(--rs,1));color:#2c6158;font-weight:730;line-height:1.25}
+.partLabel span{font:700 calc(.84rem * var(--rs,1)) Georgia,serif;min-width:1.47em;color:#94601e;text-align:center}
+.navitem,.result{display:flex;align-items:baseline;border-radius:6px;gap:10px;padding:.55em .55em;font-size:calc(.89rem * var(--rs,1));font-weight:490;line-height:1.35;color:#223d43;text-decoration:none}
+.navitem small{font-size:calc(.73rem * var(--rs,1));color:#526b67;font-variant-numeric:tabular-nums;min-width:1.44em;text-align:center}
 .navitem:hover,.result:hover{background:#e1ede5}
 .navitem[aria-current]{background:#075e50;color:white;font-weight:600}
 .navitem[aria-current] small{color:#e0f5ef}
 .navitem.refs{margin-top:1rem}
 .result{display:block;border-radius:0;border-bottom:1px solid var(--rule);padding:1em .25em;cursor:pointer}
 .result b{font-weight:690;display:block;line-height:1.34}
-.result small{line-height:1.42;color:#49615d;display:block;margin-top:.32em;font-size:.82rem}
-#matches p{font-size:.9rem;margin:1.4rem .25em}
+.result small{line-height:1.42;color:#49615d;display:block;margin-top:.32em;font-size:calc(.82rem * var(--rs,1))}
+#matches p{font-size:calc(.9rem * var(--rs,1));margin:1.4rem .25em}
 mark{background:#ffe4a4;color:inherit;border-radius:.18em}
 .reading{margin-left:var(--rail);min-width:0}
 .bar{height:var(--sticky);position:sticky;top:0;z-index:4;background:rgba(255,254,250,.98);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:0 clamp(17px,3.1vw,52px);gap:12px}
 .progress{position:absolute;bottom:-1px;left:0;background:var(--green);width:var(--pos,0%);height:2px}
-#where,.menuBtn{font-size:.84rem;color:#3e615e;line-height:1.25;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:630}
+#where,.menuBtn{font-size:calc(.84rem * var(--rs,1));color:#3e615e;line-height:1.25;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:630}
 .barRight{display:flex;align-items:center;gap:.43rem;flex-shrink:0}
-.barRight button,.barRight a,.closeMenu{font-size:1.1rem;background:transparent;text-align:center;border-radius:.42rem;border:1px solid var(--rule);min-width:34px;line-height:32px;height:34px;padding:0 6px;color:var(--green);text-decoration:none}
+.barRight button,.barRight a,.closeMenu{font-size:calc(1.1rem * var(--rs,1));background:transparent;text-align:center;border-radius:.42rem;border:1px solid var(--rule);min-width:34px;line-height:32px;height:34px;padding:0 6px;color:var(--green);text-decoration:none}
 .barRight button:hover,.barRight a:hover{background:var(--faint)}
 .enhanced #prev,.enhanced #next{display:block}
-.barRight #print{font-size:.85rem;padding:0 .78em;font-weight:560}
+.barRight #print{font-size:calc(.85rem * var(--rs,1));padding:0 .78em;font-weight:560}
 main{width:100%;max-width:864px;margin:0 auto;padding:0 clamp(28px,5vw,68px) 4rem}
 .cover{padding-top:clamp(32px,4.4vw,74px);padding-bottom:2.1rem}
-.caps{font-size:.72rem;font-weight:700;letter-spacing:.11em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:.65rem}
+.caps{font-size:calc(.72rem * var(--rs,1));font-weight:700;letter-spacing:.11em;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:.65rem}
 .caps span{display:block;width:29px;height:3px;background:var(--accent)}
-h1{margin:1.15rem 0 .95rem;font-size:clamp(2.5rem,4.85vw,4.3rem);font-weight:600;line-height:1.02;letter-spacing:-.052em;max-width:14em}
-.intro{font-size:clamp(1.12rem,2vw,1.36rem);color:#415d64;line-height:1.47;margin-bottom:1.5rem;max-width:34em}
+h1{margin:1.15rem 0 .95rem;font-size:clamp(calc(2.5rem * var(--rs,1)),4.85vw,calc(4.3rem * var(--rs,1)));font-weight:600;line-height:1.02;letter-spacing:-.052em;max-width:14em}
+.intro{font-size:clamp(calc(1.12rem * var(--rs,1)),2vw,calc(1.36rem * var(--rs,1)));color:#415d64;line-height:1.47;margin-bottom:1.5rem;max-width:34em}
 .persona{padding:1rem 1.28rem 1.14rem;background:var(--faint);border-radius:0 7px 7px 0;border-left:3px solid var(--green)}
-.persona p{font-size:.96rem;line-height:1.53;margin:.27em 0 0}
+.persona p{font-size:calc(.96rem * var(--rs,1));line-height:1.53;margin:.27em 0 0}
 .begin{display:flex;gap:1.3rem;align-items:center;margin:1.4rem 0 2.6rem;flex-wrap:wrap}
-.begin a{font-size:.93rem;font-weight:620}
+.begin a{font-size:calc(.93rem * var(--rs,1));font-weight:620}
 #start{padding:.64rem 1.15rem;border-radius:.45rem;background:var(--green);color:white;text-decoration:none;display:inline-flex;gap:1em}
 #start:hover{background:#123c38}
 .tocCaption,.jump,.partStart,.trail{display:flex;align-items:center;gap:1em}
-.tocCaption{justify-content:space-between;border-bottom:1px solid #97b7ab;font-size:.78rem;color:var(--muted);padding-bottom:.65rem}
+.tocCaption{justify-content:space-between;border-bottom:1px solid #97b7ab;font-size:calc(.78rem * var(--rs,1));color:var(--muted);padding-bottom:.65rem}
 .map{margin-bottom:1.45rem}
-.jump{padding:.95em .25em .95em 0;font-size:1.01rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);line-height:1.42}
-.jump b{font-weight:700}.jump>span{width:2.05em;text-align:center;color:#926329;font:700 1.05rem Georgia,serif;flex:none}
-.jump small{display:block;font-size:.88rem;color:var(--muted);margin-top:.11em}
-.jump i{font:1.32rem var(--font);color:var(--green);margin-left:auto}
+.jump{padding:.95em .25em .95em 0;font-size:calc(1.01rem * var(--rs,1));color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);line-height:1.42}
+.jump b{font-weight:700}.jump>span{width:2.05em;text-align:center;color:#926329;font:700 calc(1.05rem * var(--rs,1)) Georgia,serif;flex:none}
+.jump small{display:block;font-size:calc(.88rem * var(--rs,1));color:var(--muted);margin-top:.11em}
+.jump i{font:calc(1.32rem * var(--rs,1)) var(--font);color:var(--green);margin-left:auto}
 .jump:hover{background:#f4f8f5}
 .partStart{border-top:2px solid var(--green);padding-top:1rem;margin-bottom:2rem;line-height:1.25}
-.partStart b{font-size:.72rem;background:var(--green);border-radius:4px;padding:.45rem .65rem;color:#fff;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
-.partStart span{font:700 1.28rem Georgia,serif;letter-spacing:-.015em}
+.partStart b{font-size:calc(.72rem * var(--rs,1));background:var(--green);border-radius:4px;padding:.45rem .65rem;color:#fff;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.partStart span{font:700 calc(1.28rem * var(--rs,1)) Georgia,serif;letter-spacing:-.015em}
 .qLabel{letter-spacing:.09em}
 article{margin:0;padding:1rem 0 .5rem;scroll-margin:0}
 article+article{break-before:page;border:0;padding-top:1rem}
-article h2.question{margin:.66rem 0 1.3rem;font-size:clamp(1.85rem,3.27vw,2.58rem);line-height:1.12;letter-spacing:-.035em}
+article h2.question{margin:.66rem 0 1.3rem;font-size:clamp(calc(1.85rem * var(--rs,1)),3.27vw,calc(2.58rem * var(--rs,1)));line-height:1.12;letter-spacing:-.035em}
 h3,h3.subtitle{font-size:1.19em;line-height:1.25;margin:1.45em 0 .58em;letter-spacing:-.012em}
 h4{line-height:1.35}
 ul,ol{padding-left:1.35rem}
@@ -206,7 +206,7 @@ table.plain tbody th{width:27%;color:#214c47;font-weight:650}
 tbody tr:nth-child(even){background:#f9faf7}
 footer ol{padding-left:1.1rem}
 article .src{font-size:.81em}
-.trail{justify-content:space-between;border-top:1px solid var(--rule);margin-top:1.8rem;padding:.85em 0 2.1em;font-size:.89rem;line-height:1.4}
+.trail{justify-content:space-between;border-top:1px solid var(--rule);margin-top:1.8rem;padding:.85em 0 2.1em;font-size:calc(.89rem * var(--rs,1));line-height:1.4}
 .trail a{text-decoration:none}.trail a:hover{text-decoration:underline}
 .trail a:last-child{text-align:right;font-weight:640}
 .trail a:first-child{flex:none}
@@ -216,7 +216,7 @@ details[open] p{margin:.65em 0 .2em}
 .end{margin-top:2rem;border-top:2px solid var(--green);padding-top:1.3rem;color:#4a6069;font-size:.85em}
 .hit{background-color:#fff1ca!important;box-shadow:0 0 0 4px #fff1ca;border-radius:1px}
 @media(min-width:1600px){:root{--rail:344px}main{max-width:925px}body{font-size:18px}}
-@media(max-width:1070px){:root{--rail:270px}.navitem{font-size:.845rem}.identity{padding:21px 16px 17px}.identity a:first-child{font-size:1.23rem}main{padding-left:34px;padding-right:34px}}
+@media(max-width:1070px){:root{--rail:270px}.navitem{font-size:calc(.845rem * var(--rs,1))}.identity{padding:21px 16px 17px}.identity a:first-child{font-size:calc(1.23rem * var(--rs,1))}main{padding-left:34px;padding-right:34px}}
 @media(max-width:880px){
 :root{--rail:min(350px,91vw);--sticky:52px}
 .rail{visibility:hidden;transform:translateX(-107%);box-shadow:7px 0 30px #152f302b}
@@ -224,10 +224,10 @@ details[open] p{margin:.65em 0 .2em}
 .rail:target+.shade,.opened .shade{display:block;position:fixed;inset:0;background:rgba(14,32,32,.42);z-index:9}
 .reading{margin:0}
 .closeMenu{display:block;font-size:1.44em}
-.menuBtn{display:inline-flex;gap:.5em;align-items:center;flex:none;min-height:40px;font-size:.93rem}
+.menuBtn{display:inline-flex;gap:.5em;align-items:center;flex:none;min-height:40px;font-size:calc(.93rem * var(--rs,1))}
 .enhanced #msearch{display:flex;align-items:center}
-#where{margin-right:auto;font-size:.8rem}.enhanced #print{display:none}
-.bar{gap:1.1rem}.navitem{font-size:.96rem;padding:.68em .58em}
+#where{margin-right:auto;font-size:calc(.8rem * var(--rs,1))}.enhanced #print{display:none}
+.bar{gap:1.1rem}.navitem{font-size:calc(.96rem * var(--rs,1));padding:.68em .58em}
 #outline{padding-bottom:6em}
 main{max-width:786px}
 }
@@ -235,26 +235,26 @@ main{max-width:786px}
 body{font-size:16px}
 main{padding:0 19px 3.5rem}
 .bar{gap:.67rem;padding:0 12px}
-#where{font-size:.76rem}
+#where{font-size:calc(.76rem * var(--rs,1))}
 .barRight{gap:5px}.barRight button,.barRight a{height:35px;line-height:33px;width:35px}
-.caps{font-size:.65rem;letter-spacing:.08em}.caps span{width:17px}
-.cover{padding-top:1.7rem}.intro{font-size:1.09rem}
-h1{font-size:2.53rem}
-.persona{padding:.9rem 1rem}.persona p{font-size:.92rem}
-.begin{gap:1rem;margin:1.25em 0 2em}.begin a{font-size:.88rem}#start{padding:.65rem .9rem;gap:.65em}
-.jump{gap:.58em}.jump small{font-size:.84rem}.jump span{width:1.7em}
-.tocCaption,.tocCaption .label{font-size:.69rem}
-.qLabel{font-size:.65rem;letter-spacing:.06em}
-.partStart{gap:.72rem}.partStart span{font-size:1.13rem}
-article h2.question{font-size:1.85rem}
+.caps{font-size:calc(.65rem * var(--rs,1));letter-spacing:.08em}.caps span{width:17px}
+.cover{padding-top:1.7rem}.intro{font-size:calc(1.09rem * var(--rs,1))}
+h1{font-size:calc(2.53rem * var(--rs,1))}
+.persona{padding:.9rem 1rem}.persona p{font-size:calc(.92rem * var(--rs,1))}
+.begin{gap:1rem;margin:1.25em 0 2em}.begin a{font-size:calc(.88rem * var(--rs,1))}#start{padding:.65rem .9rem;gap:.65em}
+.jump{gap:.58em}.jump small{font-size:calc(.84rem * var(--rs,1))}.jump span{width:1.7em}
+.tocCaption,.tocCaption .label{font-size:calc(.69rem * var(--rs,1))}
+.qLabel{font-size:calc(.65rem * var(--rs,1));letter-spacing:.06em}
+.partStart{gap:.72rem}.partStart span{font-size:calc(1.13rem * var(--rs,1))}
+article h2.question{font-size:calc(1.85rem * var(--rs,1))}
 .tableBox table{font-size:.82em}.tableBox th,.tableBox td{padding:.62em .34em;overflow-wrap:anywhere}
 .tableBox table.plain{font-size:.88em}.tableBox table.plain th{width:30%}
 .tableBox .numeric td{white-space:normal}.tableBox .numeric td:not(:first-child){overflow-wrap:normal}
 .impact{font-size:1.18em}
-.demo .values{grid-template-columns:1fr 1fr;min-width:0}.demo .values b{font-size:1.06rem}
-.trail{font-size:.83rem}
+.demo .values{grid-template-columns:1fr 1fr;min-width:0}.demo .values b{font-size:calc(1.06rem * var(--rs,1))}
+.trail{font-size:calc(.83rem * var(--rs,1))}
 }
-@media(max-width:385px){.menuBtn span{display:none}.menuBtn{padding:0 7px}.begin a{font-size:.82rem}.tocCaption .label{letter-spacing:.04em}}
+@media(max-width:385px){.menuBtn span{display:none}.menuBtn{padding:0 7px}.begin a{font-size:calc(.82rem * var(--rs,1))}.tocCaption .label{letter-spacing:.04em}}
 @media print{
 :root{--sticky:0px}
 body{font:10.7pt/1.38 Arial,sans-serif}html{scroll-padding-top:0}
@@ -269,27 +269,27 @@ table th,table td{padding:4pt!important}tr,.demo,details{break-inside:avoid}thea
 details>*{display:block!important}.partStart b{color:var(--green);padding:0}article .src{font-size:9pt}
 }
 .topiclinks{display:flex;flex-wrap:wrap;gap:.35rem .52rem;padding:.15em 0 .75em;line-height:1.4}
-.topiclinks a{text-decoration:none;font-size:.84rem;font-weight:610;background:#f1f6f1;border:1px solid #d6e4da;border-radius:.35em;padding:.34em .6em}
+.topiclinks a{text-decoration:none;font-size:calc(.84rem * var(--rs,1));font-weight:610;background:#f1f6f1;border:1px solid #d6e4da;border-radius:.35em;padding:.34em .6em}
 .topiclinks a:hover{background:var(--green);color:white}
 #definitions{border-bottom:1px solid var(--rule);padding-bottom:.7rem}
 @media print{.topiclinks{display:none}}
-#returnToLesson{display:inline-flex;align-items:center;padding:.43rem .78rem;min-height:36px;font:650 .88rem/1.25 var(--font);white-space:nowrap;color:#fff;background:var(--green);border:1px solid var(--green);border-radius:7px}
+#returnToLesson{display:inline-flex;align-items:center;padding:.43rem .78rem;min-height:36px;font:650 calc(.88rem * var(--rs,1))/1.25 var(--font);white-space:nowrap;color:#fff;background:var(--green);border:1px solid var(--green);border-radius:7px}
 #returnToLesson:hover{background:#133f38}
 #returnToLesson:not([hidden])~#where{display:none}
 #returnToLesson:not([hidden])~.barRight{margin-left:auto}
 main a[href^="https://"]::after{content:"\00a0↗";font-size:.78em;display:inline-block;vertical-align:.06em;line-height:1;text-decoration:none}
-.src[data-kind]::before{display:block;content:attr(data-kind);font:700 .67rem/1.4 var(--font);text-transform:uppercase;color:var(--green);letter-spacing:.095em;margin-bottom:.28rem}
+.src[data-kind]::before{display:block;content:attr(data-kind);font:700 calc(.67rem * var(--rs,1))/1.4 var(--font);text-transform:uppercase;color:var(--green);letter-spacing:.095em;margin-bottom:.28rem}
 p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
-.noteGuide{margin:.8em 0 1.3em;padding:.82rem 1rem;background:var(--faint);border-left:3px solid var(--green);font-size:.89rem;line-height:1.48}
+.noteGuide{margin:.8em 0 1.3em;padding:.82rem 1rem;background:var(--faint);border-left:3px solid var(--green);font-size:calc(.89rem * var(--rs,1));line-height:1.48}
 @media(max-width:640px){
- #returnToLesson{padding:.46rem .6rem;min-height:37px;font-size:.84rem}
+ #returnToLesson{padding:.46rem .6rem;min-height:37px;font-size:calc(.84rem * var(--rs,1))}
  #returnToLesson:not([hidden])~.barRight :is(#prev,#next){display:none}
 }
-@media(max-width:370px){#returnToLesson{font-size:.8rem;padding:.42rem .48rem}}
+@media(max-width:370px){#returnToLesson{font-size:calc(.8rem * var(--rs,1));padding:.42rem .48rem}}
 @media print{#returnToLesson,.noteGuide{display:none!important}main a[href^="https://"]::after{content:none}}
 
 /* Optional examples and visual explanations */
-.viz{margin:1.15em 0;border:1px solid #d1e0d9;border-radius:.68em;background:#f8faf7;padding:1.05em 1.12em;break-inside:avoid;line-height:1.38;color:#1f3b44;font-size:1rem;font-variant-numeric:tabular-nums}
+.viz{margin:1.15em 0;border:1px solid #d1e0d9;border-radius:.68em;background:#f8faf7;padding:1.05em 1.12em;break-inside:avoid;line-height:1.38;color:#1f3b44;font-size:calc(1rem * var(--rs,1));font-variant-numeric:tabular-nums}
 .vtitle{font-size:1.02em;font-weight:680;letter-spacing:-.015em;margin-bottom:.86rem;text-wrap:balance}
 .viz figcaption{font-size:.86em;line-height:1.48;color:#415960;margin-top:.95rem}
 .viz svg,.curve svg{display:block;width:100%;height:auto;overflow:visible;max-width:600px;margin:0 auto}
@@ -315,7 +315,7 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 .Path span,.curveaxis{color:#435c60;font-size:.83em}
 .Path b{font-size:1.16em;color:var(--green)}
 .linekey,.curveaxis{display:flex;gap:.4em 1.28em;flex-wrap:wrap;line-height:1.38}
-.linekey{font-size:.86em}.linekey b{font-size:1.16rem}
+.linekey{font-size:.86em}.linekey b{font-size:calc(1.16rem * var(--rs,1))}
 .curveaxis{justify-content:space-between;margin-bottom:.45em}
 .chartlive{margin-top:1em;padding-top:.72em;border-top:1px solid var(--rule)}
 .chartlive .barRow{grid-template-columns:minmax(5.3em,max-content) 1fr 5.5em}
@@ -323,9 +323,9 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 .deep{border:1px solid #afcfc1;border-radius:.62rem;margin:1.35rem 0;padding:0;background:#fffefb;scroll-margin-top:4px}
 .deep>summary{list-style:none;padding:.95rem 1.12em;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;color:var(--green);line-height:1.32;background:#eef6f1;border-radius:.6rem}
 .deep>summary::-webkit-details-marker{display:none}
-.deep>summary .diveName{color:var(--ink);font-size:.93rem;font-weight:600}
-.deep>summary b{font-size:.89rem}
-.deep>summary::after{content:"+";font-size:1.33rem;font-weight:500;grid-area:1/3/2/4}
+.deep>summary .diveName{color:var(--ink);font-size:calc(.93rem * var(--rs,1));font-weight:600}
+.deep>summary b{font-size:calc(.89rem * var(--rs,1))}
+.deep>summary::after{content:"+";font-size:calc(1.33rem * var(--rs,1));font-weight:500;grid-area:1/3/2/4}
 .deep[open]>summary::after{content:"−"}
 .deep[open]>summary{border-radius:.6rem .6rem 0 0;border-bottom:1px solid var(--rule)}
 .deep>summary:hover{background:#e4f1ea}
@@ -334,18 +334,18 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 .divePanel .walk>li{margin:1.06em 0;counter-increment:walk;position:relative;padding-left:2.4em;line-height:1.5;break-inside:avoid}
 .divePanel .walk>li:before{position:absolute;left:0;top:.1em;content:counter(walk);display:grid;place-items:center;line-height:1;background:#e7f0e9;color:#0a5d4f;border-radius:50%;height:1.8em;width:1.8em;font-size:.86em;font-weight:700}
 .walk strong{display:block;margin-bottom:.25em;font-size:.98em}
-.divePanel h3.caseTitle{font:700 1.46rem/1.25 Georgia,serif;margin:.55em 0 .45em;letter-spacing:-.02em;color:var(--ink)}
+.divePanel h3.caseTitle{font:700 calc(1.46rem * var(--rs,1))/1.25 Georgia,serif;margin:.55em 0 .45em;letter-spacing:-.02em;color:var(--ink)}
 .divePanel .further{border-top:1px solid var(--rule);padding-top:1.3rem;margin:1.7rem 0 .8rem}
-.diveReturn{display:inline-block;background:#095e50;color:white;text-decoration:none;font-weight:650;font-size:.91rem;padding:.62em .95em;border-radius:.44rem;margin:.95rem 0 1rem}
+.diveReturn{display:inline-block;background:#095e50;color:white;text-decoration:none;font-weight:650;font-size:calc(.91rem * var(--rs,1));padding:.62em .95em;border-radius:.44rem;margin:.95rem 0 1rem}
 .diveReturn:hover{background:#173e3a}
-.walk b{font-weight:670}.deep .summaryline{font-size:.8rem}
+.walk b{font-weight:670}.deep .summaryline{font-size:calc(.8rem * var(--rs,1))}
 .divePanel .topiclinks{margin:.35rem 0}
 .divePanel .chartlive{padding:1.05em 0 0}
 .divePanel .callout{font-size:.92em;font-weight:580;color:var(--green);margin:.65em 0}
 .deep[open] .divePanel p{margin:.5em 0 .88em}
 .divePanel details{font-size:.95em}
 @media(max-width:620px){
- .viz{font-size:.91rem;padding:.93em .83em}
+ .viz{font-size:calc(.91rem * var(--rs,1));padding:.93em .83em}
  .viz .vtitle{font-size:1.07em}
  .barRow{grid-template-columns:7.05em minmax(20px,1fr) 4.45em;gap:.36em}
  .barRow b{min-width:0}
@@ -360,9 +360,9 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
  .divePanel .walk>li{padding-left:1.85em}
  .divePanel .walk>li:before{width:1.55em;height:1.55em}
  .deep .demo{padding:.85rem .65rem}
- .deep .demo label{font-size:.84rem}
- .deep .stackkey{font-size:.84rem}
- .deep .demo .values b{font-size:.95rem}
+ .deep .demo label{font-size:calc(.84rem * var(--rs,1))}
+ .deep .stackkey{font-size:calc(.84rem * var(--rs,1))}
+ .deep .demo .values b{font-size:calc(.95rem * var(--rs,1))}
  .chartlive .barRow{grid-template-columns:5.25em 1fr 4.85em;gap:.4em}
  .linekey{font-size:.88em}
 }
@@ -382,7 +382,7 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 #value .chartlive .barRow{grid-template-columns:4.6em 1fr 6.3em}
 #value .chartlive .barRow b{font-size:.9em}
 .deep[open]>.divePanel>.walk{margin-bottom:1.3em}
-.quickroute{font-size:.9rem;line-height:1.55;margin:-1rem 0 1.8rem;color:#37575b}
+.quickroute{font-size:calc(.9rem * var(--rs,1));line-height:1.55;margin:-1rem 0 1.8rem;color:#37575b}
 .quickroute strong{color:var(--ink)}
 .tip{padding:.88rem 1rem;border-radius:6px;background:#f1f5f1;line-height:1.5;font-size:.94em;margin:1.2em 0}
 .tip strong{color:var(--green)}
@@ -391,43 +391,43 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 @media(max-width:550px){.roles .barRow{grid-template-columns:7.35em 1fr 4.5em}.tip{padding:.8em}.demo .chartlive{padding-top:.75em}}
 
 /* Introduction, part openings and the six lines of a personal plan */
-.introNav{display:block;padding:.6rem .7rem;margin:.9rem 0 -.2rem;border-radius:6px;color:var(--ink);font-size:.91rem;font-weight:630;text-decoration:none}
+.introNav{display:block;padding:.6rem .7rem;margin:.9rem 0 -.2rem;border-radius:6px;color:var(--ink);font-size:calc(.91rem * var(--rs,1));font-weight:630;text-decoration:none}
 .introNav:hover{background:#e1ede5}
 .introNav[aria-current]{background:var(--green);color:white}
 #glossaryNav{margin-top:.8rem}
 #glossaryNav+.refs{margin-top:0}
 .bar.atStart #prev,.bar.atStart #next,.printContents{display:none}
 .cover{padding-top:clamp(1.75rem,3vw,3.25rem);padding-bottom:1.55rem}
-.cover h1{font-size:clamp(2.4rem,4.08vw,3.55rem);margin:1rem 0 1.25rem;line-height:1.06;letter-spacing:-.043em}
+.cover h1{font-size:clamp(calc(2.4rem * var(--rs,1)),4.08vw,calc(3.55rem * var(--rs,1)));margin:1rem 0 1.25rem;line-height:1.06;letter-spacing:-.043em}
 .cover>p{margin:0 0 .9rem;max-width:43em}
-.cover .intro,.cover .turn{font:normal clamp(1.2rem,1.65vw,1.4rem)/1.4 Georgia,serif;color:var(--ink);letter-spacing:-.009em}
+.cover .intro,.cover .turn{font:normal clamp(calc(1.2rem * var(--rs,1)),1.65vw,calc(1.4rem * var(--rs,1)))/1.4 Georgia,serif;color:var(--ink);letter-spacing:-.009em}
 .cover .turn{color:var(--green);font-weight:700;margin-bottom:1.03rem}
 .howto{padding-top:1.18rem;margin-top:1.35rem;border-top:1px solid var(--rule)}
-.howto h2{font-size:1.52rem;line-height:1.14;margin:0 0 .61rem;letter-spacing:-.019em}
+.howto h2{font-size:calc(1.52rem * var(--rs,1));line-height:1.14;margin:0 0 .61rem;letter-spacing:-.019em}
 .howto p{margin:0 0 .72rem}
 .howto strong{font-weight:670}
-.readingHint,.readerAside{color:#3e5c60;font-size:.92rem;line-height:1.52}
+.readingHint,.readerAside{color:#3e5c60;font-size:calc(.92rem * var(--rs,1));line-height:1.52}
 .cover .begin{margin:1.1rem 0 0}
 #start{align-items:center;line-height:1.3;min-height:46px}
-#start span{font-size:1.2rem;line-height:1}
+#start span{font-size:calc(1.2rem * var(--rs,1));line-height:1}
 .opening .partStart{margin-bottom:.61rem}
-.partBridge{margin:0 0 1.8rem;font:normal 1.12rem/1.45 Georgia,serif;color:#3d5b60;max-width:39em}
+.partBridge{margin:0 0 1.8rem;font:normal calc(1.12rem * var(--rs,1))/1.45 Georgia,serif;color:#3d5b60;max-width:39em}
 .planLine{margin:1.5rem 0 0;background:#eff5ef;border-radius:0 7px 7px 0;border-left:3px solid var(--green);padding:1.04rem 1.15rem;break-inside:avoid}
-.planLine h3{margin:0 0 .49rem;font:700 .74rem/1.42 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
-.planLine .prompt{font:normal 1.19rem/1.45 Georgia,serif;letter-spacing:-.005em;margin:0}
+.planLine h3{margin:0 0 .49rem;font:700 calc(.74rem * var(--rs,1))/1.42 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.planLine .prompt{font:normal calc(1.19rem * var(--rs,1))/1.45 Georgia,serif;letter-spacing:-.005em;margin:0}
 .planLine .readerAside{margin:.7rem 0 0}
 .planLine+.trail{margin-top:1.15rem}
 .readerAside a{font-weight:580}
 @media(max-width:600px){
  .cover{padding-top:1.4rem;padding-bottom:1.17rem}
- .cover h1{font-size:clamp(2.04rem,9.8vw,2.56rem);margin:.8rem 0 1.1rem;max-width:12em}
+ .cover h1{font-size:clamp(calc(2.04rem * var(--rs,1)),9.8vw,calc(2.56rem * var(--rs,1)));margin:.8rem 0 1.1rem;max-width:12em}
  .cover>p{line-height:1.52}
- .cover .intro,.cover .turn{font-size:1.19rem}
- .howto h2{font-size:1.36rem}
- .partBridge{font-size:1.06rem;margin-bottom:1.5rem}
+ .cover .intro,.cover .turn{font-size:calc(1.19rem * var(--rs,1))}
+ .howto h2{font-size:calc(1.36rem * var(--rs,1))}
+ .partBridge{font-size:calc(1.06rem * var(--rs,1));margin-bottom:1.5rem}
  .planLine{padding:.95rem}
- .planLine .prompt{font-size:1.13rem}
- .introNav{font-size:.98rem;padding:.69rem .62rem}
+ .planLine .prompt{font-size:calc(1.13rem * var(--rs,1))}
+ .introNav{font-size:calc(.98rem * var(--rs,1));padding:.69rem .62rem}
  .cover .caps{letter-spacing:.067em}
 }
 @media print{
@@ -451,22 +451,22 @@ p.src{padding:.62rem 0 .15rem;border-top:1px solid var(--rule)}
 /* Give the decision and evidence priority over the worked example. */
 article > .brief{margin-bottom:.9em}
 article > .lessonExample{margin:1.3em 0 .65em;border-left:3px solid #b78c4c;padding:.12em 0 .12em .94em;break-inside:avoid;break-after:avoid}
-article > .lessonExample b{display:block;letter-spacing:.09em;font:700 .71rem/1.35 var(--font);text-transform:uppercase;color:#815726;margin-bottom:.34rem}
+article > .lessonExample b{display:block;letter-spacing:.09em;font:700 calc(.71rem * var(--rs,1))/1.35 var(--font);text-transform:uppercase;color:#815726;margin-bottom:.34rem}
 article > .lessonExample p{font-size:.97em;line-height:1.52;margin:0}
 article > .lessonExample+.viz{margin-top:.87rem}
 article > .lessonExample.marketData{border-color:#6d9294}
 article > .lessonExample.marketData b{color:#315f63}
-div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;font:700 1.36rem/1.23 Georgia,serif}
+div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;font:700 calc(1.36rem * var(--rs,1))/1.23 Georgia,serif}
 .divePanel>.applied{border-top:1px solid #bfcfc8;display:block;padding-top:1.2rem;margin:1.7rem 0 .4rem;break-after:avoid}
 .divePanel p.corePoint{font-size:1em;line-height:1.55;margin:.6rem 0 1.1rem}
 .divePanel p.corePoint strong{color:var(--green)}
-#q1>h3{font:700 clamp(1.32rem,2.5vw,1.55rem)/1.18 Georgia,serif;margin:1.15em 0 .46em}
+#q1>h3{font:700 clamp(calc(1.32rem * var(--rs,1)),2.5vw,calc(1.55rem * var(--rs,1)))/1.18 Georgia,serif;margin:1.15em 0 .46em}
 .returnGrid{display:grid;grid-template-columns:repeat(3,1fr);margin:1.1em 0;text-align:center}
 .returnGrid div+div{border-left:1px solid #afc8bf}
 .returnGrid b,.returnGrid small,.returnGrid strong{display:block;line-height:1.25}
 .returnGrid b{font-weight:600;font-size:.94em}
 .returnGrid small{color:var(--muted);font-size:.84em}
-.returnGrid strong{color:var(--green);font:700 clamp(1.34rem,4vw,2.14rem)/1.24 Georgia,serif;margin:.08em 0}
+.returnGrid strong{color:var(--green);font:700 clamp(calc(1.34rem * var(--rs,1)),4vw,calc(2.14rem * var(--rs,1)))/1.24 Georgia,serif;margin:.08em 0}
 .durationKey,.durationRow,.windowRow{display:grid;align-items:center;gap:.65em;font-size:.91em;line-height:1.35;font-variant-numeric:tabular-nums}
 .durationKey,.durationRow{grid-template-columns:10.5em 4.5em minmax(0,1fr)}
 .durationKey{font-size:.91em;color:var(--muted);border-bottom:1px solid #bed3cd;padding:.7em 0 .5em}
@@ -488,7 +488,7 @@ div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;fon
  .durationRow>div{grid-column:1/-1;height:1.45em;display:flex;align-items:center}
  .durationRow>span:nth-child(2){text-align:right}
  .durationRow{margin:.76em 0}
- .returnGrid strong{font-size:clamp(1.13rem,5.3vw,1.4rem)}
+ .returnGrid strong{font-size:clamp(calc(1.13rem * var(--rs,1)),5.3vw,calc(1.4rem * var(--rs,1)))}
  .returnGrid small{font-size:.78em}
  .windowRow{gap:.26rem;grid-template-columns:4.1em 1fr max-content}
  .windowRow b{font-size:.94em}
@@ -500,21 +500,21 @@ div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;fon
  #q1 > h3{font-size:14pt}
 }
 
-#q1 #horizonCheck{padding:.77em 1em;border-left:3px solid var(--green);background:var(--faint);font:700 1.19rem/1.4 Georgia,serif;margin:1em 0;break-inside:avoid}
+#q1 #horizonCheck{padding:.77em 1em;border-left:3px solid var(--green);background:var(--faint);font:700 calc(1.19rem * var(--rs,1))/1.4 Georgia,serif;margin:1em 0;break-inside:avoid}
 #q1 #guideRule{break-after:avoid}
 #rollingExample .rollRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8em;align-items:center;margin:.9rem 0;font-size:.94em;font-weight:650;font-variant-numeric:tabular-nums}
 .rollRow>div{text-align:center;color:var(--green)}
 .rollRow b{font-size:.85em;font-weight:550}
 .rollRow i{position:relative;border-top:2px solid currentColor;display:block;margin:.3em 0 .4em}
 .rollRow i:after{content:"";position:absolute;right:0;top:-.32em;width:.48em;height:.48em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
-@media(max-width:500px){#rollingExample .rollRow{gap:.5em;font-size:.9em}#q1 #horizonCheck{font-size:1.08rem}.rollRow b{display:none}}
+@media(max-width:500px){#rollingExample .rollRow{gap:.5em;font-size:.9em}#q1 #horizonCheck{font-size:calc(1.08rem * var(--rs,1))}.rollRow b{display:none}}
 
 /* Make business reasoning as readable as the short lessons. */
-#courseCurrency{font-size:.92rem;line-height:1.55;color:var(--muted)}
+#courseCurrency{font-size:calc(.92rem * var(--rs,1));line-height:1.55;color:var(--muted)}
 .simpleList li{line-height:1.52;margin:.55rem 0}
 .payChoice{display:flex;justify-content:space-between;align-items:center;gap:.8rem;border-top:1px solid var(--rule);padding:.63em 0;line-height:1.4}
 .payChoice small{display:block;color:var(--muted);margin:.17rem 0}
-.payChoice b{color:var(--green);font:700 1.42rem Georgia,serif}
+.payChoice b{color:var(--green);font:700 calc(1.42rem * var(--rs,1)) Georgia,serif}
 .lessonDecision{padding:.25rem 0 .35rem;margin:1rem 0 1.35rem;line-height:1.51;font-size:.98em}
 .lessonDecision strong{color:var(--green)}
 #walk-12 .metric{padding:0;margin:1.55rem 0 1.9rem}
@@ -522,16 +522,16 @@ div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;fon
 #walk-12 .metric p,#walk-13 .macroItem p{line-height:1.54;margin:.66em 0}
 #walk-12 .metric p:last-child,.macroItem .readThrough{padding-left:.85rem;border-left:2px solid #be904d;color:#274842}
 .macroItem{border-top:1px solid #b8cfc6;margin-top:1.65rem;padding-top:1.25rem}
-.macroItem h4{margin:.2em 0 .55em;font:700 1.31rem/1.2 Georgia,serif;letter-spacing:-.012em}
-.macroItem h4 span{display:block;text-transform:uppercase;font:700 .76rem/1.4 var(--font);letter-spacing:.07em;color:var(--green);margin-bottom:.48rem}
-#walk-13 .macroItem p.src{font-size:.81rem;margin:.45rem 0}
+.macroItem h4{margin:.2em 0 .55em;font:700 calc(1.31rem * var(--rs,1))/1.2 Georgia,serif;letter-spacing:-.012em}
+.macroItem h4 span{display:block;text-transform:uppercase;font:700 calc(.76rem * var(--rs,1))/1.4 var(--font);letter-spacing:.07em;color:var(--green);margin-bottom:.48rem}
+#walk-13 .macroItem p.src{font-size:calc(.81rem * var(--rs,1));margin:.45rem 0}
 #walk-13 .macroItem p.src a{color:var(--muted)}
 #walk-13 .topiclinks{margin-bottom:.45rem}
 #walk-12 .metric h4 b{white-space:normal}
 @media print{#walk-12 .metric,.macroItem{break-inside:auto}.metric h4,.macroItem h4{break-after:avoid}.lessonDecision{margin:6pt 0}}
 
 /* Plain-language revision */
-.optionalHeading{font-size:1.1rem;margin-top:.4rem;} #realGrowth1 svg text{font-size:12px} #realGrowth1 .stackkey{margin-top:.15rem} .lessonDecision:before{content:"Use it: ";font-weight:750;}
+.optionalHeading{font-size:calc(1.1rem * var(--rs,1));margin-top:.4rem;} #realGrowth1 svg text{font-size:12px} #realGrowth1 .stackkey{margin-top:.15rem} .lessonDecision:before{content:"Use it: ";font-weight:750;}
 
 .review-note{border-left:3px solid var(--green);background:var(--faint);padding:.85rem 1rem;margin:1.2rem 0;border-radius:0 6px 6px 0}.review-note h4{margin:0 0 .5rem;color:var(--green);font-size:1.02em}.review-note p:last-child{margin-bottom:0}.review-note p{font-size:.94em}.review-note a{overflow-wrap:anywhere}@media print{.review-note{background:transparent;border:1px solid var(--rule);break-inside:auto}}
 
@@ -539,15 +539,15 @@ div.divePanel h3.further:first-child{margin:0 0 .7rem;padding-top:0;border:0;fon
 
 /* Edition 9: compact decision-first reading path. */
 article h2.question{margin:.55rem 0 .8rem;line-height:1.13}
-article>.quick-answer{font:700 clamp(1.18rem,2.55vw,1.52rem)/1.32 Georgia,serif;color:var(--green);margin:0 0 .85rem;max-width:37em}
-article>.quick-evidence{font-size:1rem;line-height:1.5;margin:0 0 .8rem;max-width:46em}
-article>.quick-action{font-size:1rem;line-height:1.47;border-left:3px solid var(--green);padding:.32rem .8rem;margin:.85rem 0 1.2rem;background:var(--faint)}
+article>.quick-answer{font:700 clamp(calc(1.18rem * var(--rs,1)),2.55vw,calc(1.52rem * var(--rs,1)))/1.32 Georgia,serif;color:var(--green);margin:0 0 .85rem;max-width:37em}
+article>.quick-evidence{font-size:calc(1rem * var(--rs,1));line-height:1.5;margin:0 0 .8rem;max-width:46em}
+article>.quick-action{font-size:calc(1rem * var(--rs,1));line-height:1.47;border-left:3px solid var(--green);padding:.32rem .8rem;margin:.85rem 0 1.2rem;background:var(--faint)}
 article>.quick-action strong{color:var(--green)}
 article>.deep{margin-top:1rem}
 .full-lesson{margin:1rem 0 1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
 .full-lesson>.lead{font-size:1.08em;line-height:1.45}
 .full-lesson>.lessonExample{border-left:3px solid #b78c4c;padding:.12em 0 .12em .94em;margin:1.2rem 0 .65rem}
-.full-lesson>.lessonExample b{display:block;color:#815726;font-size:.78rem;margin-bottom:.3rem}
+.full-lesson>.lessonExample b{display:block;color:#815726;font-size:calc(.78rem * var(--rs,1));margin-bottom:.3rem}
 .full-lesson>.lessonExample p{margin:0}
 .full-lesson>.lessonExample.marketData{border-color:#6d9294}
 .full-lesson>.lessonDecision{font-weight:600;color:var(--green);padding:.6rem .8rem;background:var(--faint)}
@@ -556,7 +556,7 @@ article>.deep{margin-top:1rem}
 .cover-help>.intro{font:inherit;margin-top:1rem}
 .cover-help>.turn{font:inherit}
 .partStart{margin-bottom:.65rem}
-@media(max-width:550px){article>.quick-answer{font-size:1.28rem}article>.quick-evidence,article>.quick-action{font-size:.97rem}}
+@media(max-width:550px){article>.quick-answer{font-size:calc(1.28rem * var(--rs,1))}article>.quick-evidence,article>.quick-action{font-size:calc(.97rem * var(--rs,1))}}
 @media print{article>.quick-answer{font-size:13pt}article>.quick-evidence,article>.quick-action{font-size:10.7pt}.cover-help{border:0;padding:0}}
 
 /* Glossary layout */
@@ -566,9 +566,9 @@ article>.deep{margin-top:1rem}
 @media screen and (max-width:680px){.linked-glossary{display:block}.linked-glossary dt{padding-bottom:.2em}.linked-glossary dd{border:0;padding-top:0}}
 @media print{.linked-glossary{display:block}.linked-glossary dt{padding-bottom:0}.linked-glossary dd{padding-top:.25em;border:0;break-inside:avoid}}
 /* edition 14 */
-.learner-context{padding:.7rem .9rem;background:#f0f5f2;border-radius:6px;margin:.1rem 0 1rem;font-size:.94em;color:#294338}.newbars .newbar{display:grid;grid-template-columns:minmax(115px,1.2fr) minmax(70px,1fr) auto;gap:10px;align-items:center;margin:.7em 0;font-size:.9em}.bartrack{height:13px;background:#e7efea;border-radius:3px}.bartrack i{display:block;height:100%;min-width:1px;border-radius:3px}.newbar b{font-variant-numeric:tabular-nums}.newbar span{overflow-wrap:anywhere}.newbars{min-width:0}.tableScroll{min-width:0}.money-buckets>div{min-width:0}.lost-decade svg{font:12px system-ui;fill:#162a3c;width:100%;height:auto}.lost-decade svg text{font:12px system-ui}.money-split{text-align:center;margin:1rem auto}.money-split>div:first-child{padding:1rem;background:#e4f1e9;border-radius:8px}.money-split b,.money-split small,.money-split strong{display:block}.money-arrow{display:block;font-size:1.6rem;color:#086856}.money-buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}.money-buckets>div{padding:1rem .75rem;border:1px solid #cbd9d3;border-radius:8px;background:#fff}.money-buckets b{font-size:1.1em}.bucket-icon{display:block;font-size:2rem;color:#086856}.money-buckets small{font-size:.83em;line-height:1.4}.linked-glossary dt{scroll-margin-top:90px}.tableScroll{overflow-x:auto;max-width:100%;margin:1rem 0}.tableScroll caption{font-size:.82em;text-align:left;color:#4b635c;padding:.4rem}.tableScroll table{width:100%;border-collapse:collapse}.tableScroll th,.tableScroll td{padding:.5rem .55rem;font-size:.87em;text-align:left;border-bottom:1px solid #d8e1dc;vertical-align:top}.tableScroll thead th{background:#e7f2eb;color:#23483b}.tableScroll tbody th{font-weight:600}.gloss-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.18em}.gloss-link:hover{color:#006750}.viz [id],dt[id]{scroll-margin-top:90px}@media(max-width:510px){.newbars .newbar{grid-template-columns:minmax(100px,1fr) minmax(48px,.65fr) auto;gap:6px;font-size:.8em}.money-buckets{grid-template-columns:1fr}.tableScroll th,.tableScroll td{font-size:.81em;min-width:65px}.lost-decade svg text{font-size:13px}}
+.learner-context{padding:.7rem .9rem;background:#f0f5f2;border-radius:6px;margin:.1rem 0 1rem;font-size:.94em;color:#294338}.newbars .newbar{display:grid;grid-template-columns:minmax(115px,1.2fr) minmax(70px,1fr) auto;gap:10px;align-items:center;margin:.7em 0;font-size:.9em}.bartrack{height:13px;background:#e7efea;border-radius:3px}.bartrack i{display:block;height:100%;min-width:1px;border-radius:3px}.newbar b{font-variant-numeric:tabular-nums}.newbar span{overflow-wrap:anywhere}.newbars{min-width:0}.tableScroll{min-width:0}.money-buckets>div{min-width:0}.lost-decade svg{font:12px system-ui;fill:#162a3c;width:100%;height:auto}.lost-decade svg text{font:12px system-ui}.money-split{text-align:center;margin:1rem auto}.money-split>div:first-child{padding:1rem;background:#e4f1e9;border-radius:8px}.money-split b,.money-split small,.money-split strong{display:block}.money-arrow{display:block;font-size:calc(1.6rem * var(--rs,1));color:#086856}.money-buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}.money-buckets>div{padding:1rem .75rem;border:1px solid #cbd9d3;border-radius:8px;background:#fff}.money-buckets b{font-size:1.1em}.bucket-icon{display:block;font-size:calc(2rem * var(--rs,1));color:#086856}.money-buckets small{font-size:.83em;line-height:1.4}.linked-glossary dt{scroll-margin-top:90px}.tableScroll{overflow-x:auto;max-width:100%;margin:1rem 0}.tableScroll caption{font-size:.82em;text-align:left;color:#4b635c;padding:.4rem}.tableScroll table{width:100%;border-collapse:collapse}.tableScroll th,.tableScroll td{padding:.5rem .55rem;font-size:.87em;text-align:left;border-bottom:1px solid #d8e1dc;vertical-align:top}.tableScroll thead th{background:#e7f2eb;color:#23483b}.tableScroll tbody th{font-weight:600}.gloss-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.18em}.gloss-link:hover{color:#006750}.viz [id],dt[id]{scroll-margin-top:90px}@media(max-width:510px){.newbars .newbar{grid-template-columns:minmax(100px,1fr) minmax(48px,.65fr) auto;gap:6px;font-size:.8em}.money-buckets{grid-template-columns:1fr}.tableScroll th,.tableScroll td{font-size:.81em;min-width:65px}.lost-decade svg text{font-size:13px}}
 
-.viz.learnvis{font-size:1rem;line-height:1.45;clear:both}
+.viz.learnvis{font-size:calc(1rem * var(--rs,1));line-height:1.45;clear:both}
 .learnvis .vtitle{margin:0 0 .9em;font-weight:700}
 .learnvis .measure{margin:.72em 0}
 .learnvis .mname{display:flex;flex-wrap:wrap;gap:0 .65em;justify-content:space-between;margin-bottom:.3em;font-size:.94em}
@@ -588,9 +588,9 @@ article>.deep{margin-top:1rem}
 .timeline span.blank{background:none}
 .learnvis .flowline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3em;background:#e1eee8;padding:.65em .85em;border-left:4px solid #136956;margin:.4em 0}
 .learnvis .flowline + .flowline{background:#f5e7dc;border-color:#995025}
-@media screen and (max-width:540px){.viz.learnvis{font-size:.91rem}.learnvis .timeline{font-size:.78em}.learnvis .flowline{flex-direction:column;align-items:flex-start}.learnvis .arr{transform:rotate(90deg)}}
+@media screen and (max-width:540px){.viz.learnvis{font-size:calc(.91rem * var(--rs,1))}.learnvis .timeline{font-size:.78em}.learnvis .flowline{flex-direction:column;align-items:flex-start}.learnvis .arr{transform:rotate(90deg)}}
 figure[data-plot]{font-variant-numeric:tabular-nums}
-figure[data-plot] .plotnum{font:700 .72rem/1.5 system-ui;color:#136956;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.35rem}
+figure[data-plot] .plotnum{font:700 calc(.72rem * var(--rs,1))/1.5 system-ui;color:#136956;text-transform:uppercase;letter-spacing:.09em;margin-bottom:.35rem}
 figure[data-plot] .vtitle{margin:0 0 .45em;line-height:1.27}
 .cue{font-size:.91em;line-height:1.48;color:#344f55;margin-bottom:1em}
 figure[data-plot] figcaption{border-top:1px solid #ccdad5;padding-top:.72em;font-size:.9em;line-height:1.5}
@@ -628,7 +628,7 @@ figure[data-plot="36"] svg text{font-size:18px!important}
 figure[data-plot] .mname{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4em}
 }
 @media print{figure[data-plot]{break-inside:avoid;print-color-adjust:exact}}
-@media(max-width:500px){#currencyReplay table{table-layout:auto;font-size:.79rem}#currencyReplay table th,#currencyReplay table td{width:auto;padding:.45em .22em;overflow-wrap:normal;word-break:normal}} #testAudit pre{white-space:pre;overflow-wrap:normal;word-break:normal}#cashTerms table,#timingUSD table{min-width:0;width:100%;table-layout:auto}#cashTerms th,#cashTerms td,#timingUSD td,#timingUSD th{width:auto;white-space:normal;overflow-wrap:normal;word-break:normal;padding:.5em .32em}#cashTerms td,#timingUSD td{white-space:nowrap}@media(max-width:520px){#cashTerms table,#timingUSD table{font-size:.8rem}#cashTerms th,#cashTerms td,#timingUSD td,#timingUSD th{padding:.46em .18em}} </style><style>
+@media(max-width:500px){#currencyReplay table{table-layout:auto;font-size:calc(.79rem * var(--rs,1))}#currencyReplay table th,#currencyReplay table td{width:auto;padding:.45em .22em;overflow-wrap:normal;word-break:normal}} #testAudit pre{white-space:pre;overflow-wrap:normal;word-break:normal}#cashTerms table,#timingUSD table{min-width:0;width:100%;table-layout:auto}#cashTerms th,#cashTerms td,#timingUSD td,#timingUSD th{width:auto;white-space:normal;overflow-wrap:normal;word-break:normal;padding:.5em .32em}#cashTerms td,#timingUSD td{white-space:nowrap}@media(max-width:520px){#cashTerms table,#timingUSD table{font-size:calc(.8rem * var(--rs,1))}#cashTerms th,#cashTerms td,#timingUSD td,#timingUSD th{padding:.46em .18em}} </style><style>
 #ledger18 .calc18{white-space:pre-line;line-height:1.75;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #ledger18 input[aria-invalid=true]{border:2px solid #a23c1d;background:#fff2ea}
 #ledger18 h3{border-top:1px solid #c9d9d1;padding-top:1em}
@@ -637,43 +637,43 @@ figure[data-plot] .mname{display:grid;grid-template-columns:1fr auto;align-items
 .murow{grid-template-columns:31% minmax(0,1fr) 10ch!important;font-variant-numeric:tabular-nums}
 .murow b{text-align:right}.murow span{overflow-wrap:anywhere}
 .check19{margin:1.7rem 0;border-top:2px solid #186956;padding:.9rem 0;background:transparent}
-.check19 p{margin:.45rem 0 1rem}.check19 b,.fig19{display:block;font:700 .78rem/1.5 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#146453}
+.check19 p{margin:.45rem 0 1rem}.check19 b,.fig19{display:block;font:700 calc(.78rem * var(--rs,1))/1.5 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#146453}
 .fig19{margin-bottom:.55em}
 @media(max-width:510px){.murow{grid-template-columns:1fr auto!important;gap:4px}.murow>div{grid-column:1/-1;grid-row:2}.murow b{grid-column:2;grid-row:1}}
 @media print{#ledger18 label:has(input){display:block}#ledger18 input[name]{display:none!important}.check19,#ledger18 .calc18{break-inside:avoid}#ledger18 .commands{display:none!important}}
 </style><style>
 .lab{margin:2em 0;padding:clamp(12px,3vw,30px);background:#f7f8f1;border:1px solid #dce4d9;border-radius:12px;color:#203f39;scroll-margin-top:80px}
-.lab h2{font:normal clamp(1.7rem,4vw,2.35rem)/1.12 Georgia,serif;letter-spacing:-.03em;color:#113e35;margin:.3rem 0 1rem}
+.lab h2{font:normal clamp(calc(1.7rem * var(--rs,1)),4vw,calc(2.35rem * var(--rs,1)))/1.12 Georgia,serif;letter-spacing:-.03em;color:#113e35;margin:.3rem 0 1rem}
 .lab h3,.lab h4{margin:1.4rem 0 .6rem}
-.lab p,.lab li{font-size:1rem;line-height:1.58}
+.lab p,.lab li{font-size:calc(1rem * var(--rs,1));line-height:1.58}
 .wide{display:block;max-width:100%;overflow:auto;margin:1rem 0}
 .wide table{display:table;width:100%;min-width:460px;margin:0;border-collapse:collapse;table-layout:auto}
-.wide th,.wide td{font-size:.91rem!important;text-align:left!important;white-space:normal;vertical-align:top;line-height:1.45;padding:.52rem .64rem;overflow-wrap:normal;word-break:normal}
+.wide th,.wide td{font-size:calc(.91rem * var(--rs,1))!important;text-align:left!important;white-space:normal;vertical-align:top;line-height:1.45;padding:.52rem .64rem;overflow-wrap:normal;word-break:normal}
 .wide th{background:#143e37;color:#fff}.wide tr:nth-child(even){background:#edf3ef}.wide tr>*:first-child{min-width:100px;font-weight:600}
 .inputs,.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:1em 0}
-#ledger18 label{display:block;font:600 .9rem/1.4 system-ui;color:#254841;margin:.6rem 0;min-width:0}
-#ledger18 input,#ledger18 textarea,.commands button{display:block;width:100%;font:normal 1rem/1.4 system-ui;padding:.6em;border:1px solid #91aba1;border-radius:5px;color:#123a31;background:#fff;margin-top:.35rem;box-sizing:border-box}
-#ledger18 textarea{min-height:5.8rem;resize:vertical}.commands button{background:#154f44;color:white;width:auto;cursor:pointer;font-size:.92rem}.commands{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ledger18 label{display:block;font:600 calc(.9rem * var(--rs,1))/1.4 system-ui;color:#254841;margin:.6rem 0;min-width:0}
+#ledger18 input,#ledger18 textarea,.commands button{display:block;width:100%;font:normal calc(1rem * var(--rs,1))/1.4 system-ui;padding:.6em;border:1px solid #91aba1;border-radius:5px;color:#123a31;background:#fff;margin-top:.35rem;box-sizing:border-box}
+#ledger18 textarea{min-height:5.8rem;resize:vertical}.commands button{background:#154f44;color:white;width:auto;cursor:pointer;font-size:calc(.92rem * var(--rs,1))}.commands{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .calc18,.mara,.answer18,.checkpoint{padding:1rem 1.15rem;background:#e5f1e9;border-left:3px solid #146857;margin:1.15rem 0;border-radius:0 6px 6px 0}
-.mara{background:#faf2e0;border-color:#b88530}.mara p,.checkpoint p{margin:.28rem 0;font-size:.98rem}.mara b,.checkpoint b{font:700 .78rem system-ui;letter-spacing:.08em;text-transform:uppercase}
-.mufig{display:block!important;margin:1.5rem 0!important;padding:1rem!important;background:#f4f7f5;border:1px solid #d1e4da;border-radius:9px}.mufig h4{margin:0 0 1em}.murow{display:grid;grid-template-columns:31% minmax(0,1fr) auto;gap:9px;align-items:center;font:500 .88rem/1.3 system-ui;margin:.8rem 0}.murow>div{height:14px;background:#dfe8e4}.murow i{display:block;height:100%}.mufig figcaption{display:block!important;font-size:.94rem!important;line-height:1.5;margin:.9rem 0 0;color:#34524a}
-.route a{background:#eef4ed;padding:.75rem;display:block;border-radius:7px;font-size:.96rem;color:#164e45;text-decoration:none;border:1px solid #d8e5dd}.route b{display:block;font-size:.76rem;letter-spacing:.05em}.route a:hover{background:#dfeadd}
+.mara{background:#faf2e0;border-color:#b88530}.mara p,.checkpoint p{margin:.28rem 0;font-size:calc(.98rem * var(--rs,1))}.mara b,.checkpoint b{font:700 calc(.78rem * var(--rs,1)) system-ui;letter-spacing:.08em;text-transform:uppercase}
+.mufig{display:block!important;margin:1.5rem 0!important;padding:1rem!important;background:#f4f7f5;border:1px solid #d1e4da;border-radius:9px}.mufig h4{margin:0 0 1em}.murow{display:grid;grid-template-columns:31% minmax(0,1fr) auto;gap:9px;align-items:center;font:500 calc(.88rem * var(--rs,1))/1.3 system-ui;margin:.8rem 0}.murow>div{height:14px;background:#dfe8e4}.murow i{display:block;height:100%}.mufig figcaption{display:block!important;font-size:calc(.94rem * var(--rs,1))!important;line-height:1.5;margin:.9rem 0 0;color:#34524a}
+.route a{background:#eef4ed;padding:.75rem;display:block;border-radius:7px;font-size:calc(.96rem * var(--rs,1));color:#164e45;text-decoration:none;border:1px solid #d8e5dd}.route b{display:block;font-size:calc(.76rem * var(--rs,1));letter-spacing:.05em}.route a:hover{background:#dfeadd}
 #printOnly,.printanswer{display:none}
-@media(max-width:570px){.inputs,.route{grid-template-columns:1fr}.inputs{gap:0}.wide table{min-width:390px}.murow{font-size:.78rem}.lab{padding:12px}.wide th,.wide td{font-size:.82rem!important}}
+@media(max-width:570px){.inputs,.route{grid-template-columns:1fr}.inputs{gap:0}.wide table{min-width:390px}.murow{font-size:calc(.78rem * var(--rs,1))}.lab{padding:12px}.wide th,.wide td{font-size:calc(.82rem * var(--rs,1))!important}}
 @media print{.lab{break-before:page;margin:0;padding:0;border:0;background:white}.lab p,.lab li{font-size:10.5pt}.wide{overflow:visible}.wide table{min-width:0!important;width:100%!important}.wide th,.wide td{font-size:8pt!important;min-width:0!important;padding:3pt}.wide th{color:black}.mufig,.mara,.checkpoint,.calc18,.murow{break-inside:avoid;print-color-adjust:exact}.commands,#ledger18 textarea{display:none}.printanswer{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#ledger18 label{break-inside:avoid}.onlybook main>*:not(#workbook),.onlybook .bar,.onlybook .rail{display:none!important}.onlybook #workbook{break-before:auto}.route{display:none}}
 
 </style><style>
 .notice22,.risk22{border-left:4px solid #967322;background:#fff8e6;color:#362f21;padding:1em 1.2em;margin:1.1rem 0;border-radius:0 .5rem .5rem 0;line-height:1.55;overflow-wrap:anywhere}
-.notice22 p,.risk22,.notice22{font-size:1rem}.notice22 p{margin:.55rem 0}
-.risk22{font-size:.93rem;padding:.75rem 1rem;border-color:#357c71;background:#eef7f3;color:#183730}
+.notice22 p,.risk22,.notice22{font-size:calc(1rem * var(--rs,1))}.notice22 p{margin:.55rem 0}
+.risk22{font-size:calc(.93rem * var(--rs,1));padding:.75rem 1rem;border-color:#357c71;background:#eef7f3;color:#183730}
 .notice22 a,.risk22 a,#legal a{color:#065d52;text-decoration:underline;text-underline-offset:3px}
 #legal{scroll-margin-top:8px}#legal h3{margin:1.5em 0 .4em}#legal p{margin:.7em 0;line-height:1.65}
 @media print{.risk22,.notice22{break-inside:avoid;color:#111;border:1pt solid #555}#legal{break-before:page}}
 </style><style>
-.searchOptions{display:flex;align-items:center;gap:.65rem;margin-top:9px;color:#284d44;font-size:.86rem;font-weight:600}
+.searchOptions{display:flex;align-items:center;gap:.65rem;margin-top:9px;color:#284d44;font-size:calc(.86rem * var(--rs,1));font-weight:600}
 #searchMode{flex:1;min-width:0;max-width:100%;font:inherit;color:#095844;background:white;border:1px solid #bccfc6;border-radius:7px;padding:6px 7px;cursor:pointer}
 #searchMode:focus-visible{outline:2px solid #006750;outline-offset:2px}
-#modeHelp,#found{margin-top:6px;font-size:.8rem;line-height:1.36;overflow-wrap:anywhere;color:#395c53}
+#modeHelp,#found{margin-top:6px;font-size:calc(.8rem * var(--rs,1));line-height:1.36;overflow-wrap:anywhere;color:#395c53}
 #found{font-weight:600;color:#005842}.result mark{background:#ffecac;color:#283831;border-radius:2px}
 #matches .result,#matches p{overflow-wrap:anywhere}main [id^="search-hit-"]{scroll-margin-top:8px}
 @media(max-height:500px){#modeHelp{display:none}#lookup{padding-bottom:5px}.searchOptions{margin-top:4px}.rail .identity{padding-block:5px}}
@@ -684,7 +684,7 @@ mark.bookMatch{background:#ffe28a;color:#24200f;padding:0}
 mark.bookCurrent{background:#993500;color:white;text-decoration:underline}
 tspan.bookMatch{fill:#21240f;stroke:#ffe28a;stroke-width:4px;paint-order:stroke fill}
 tspan.bookCurrent{fill:white;stroke:#993500}
-@media screen{main.hasMatches{padding-bottom:84px}}.matchTools{display:flex;gap:5px;align-items:center;font:600 .86rem/1.2 var(--font);font-variant-numeric:tabular-nums}
+@media screen{main.hasMatches{padding-bottom:84px}}.matchTools{display:flex;gap:5px;align-items:center;font:600 calc(.86rem * var(--rs,1))/1.2 var(--font);font-variant-numeric:tabular-nums}
 .matchTools button{display:grid;place-items:center;border:0;background:transparent;color:inherit;font-size:21px;cursor:pointer;width:38px;height:38px;border-radius:8px;padding:0}
 .matchTools button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .matchTools span{min-width:6em;text-align:center}
@@ -700,29 +700,29 @@ tspan.bookCurrent{fill:white;stroke:#993500}
 </style><style>@media screen{
 .uxFast,#uxTools,#uxWork>div{display:flex;align-items:center;gap:8px}
 .uxFast{margin:0 0 1.1rem;flex-wrap:wrap}
-.uxFast a,#uxWork button,#uxJump,#uxToggle{font:650 .92rem/1.25 var(--font);border-radius:7px;min-height:42px;cursor:pointer;border:1px solid #aec8bc;background:#fff;color:#075e50;padding:.55rem .95rem;text-decoration:none}
+.uxFast a,#uxWork button,#uxJump,#uxToggle{font:650 calc(.92rem * var(--rs,1))/1.25 var(--font);border-radius:7px;min-height:42px;cursor:pointer;border:1px solid #aec8bc;background:#fff;color:#075e50;padding:.55rem .95rem;text-decoration:none}
 .uxFast a{display:flex;align-items:center;justify-content:center}
 .uxFast a:first-child,#uxSave{background:#075e50;border-color:#075e50;color:#fff}
 .uxFast a:hover,#uxWork button:hover,#uxToggle:hover{background:#163f39;color:white}
-#uxResume{display:inline-block;font-size:.97rem;font-weight:650;margin:0 0 .5em}
+#uxResume{display:inline-block;font-size:calc(.97rem * var(--rs,1));font-weight:650;margin:0 0 .5em}
 #uxTools{padding:0 18px;justify-content:space-between;border-bottom:1px solid #d2e1da}
-#uxTools a{font-size:.85rem;font-weight:650;padding:12px 0;text-underline-offset:3px}
-#uxToggle{width:100%;margin-top:8px;min-height:34px;font-size:.85rem;padding:.3rem}
+#uxTools a{font-size:calc(.85rem * var(--rs,1));font-weight:650;padding:12px 0;text-underline-offset:3px}
+#uxToggle{width:100%;margin-top:8px;min-height:34px;font-size:calc(.85rem * var(--rs,1));padding:.3rem}
 #uxToggle:not([hidden])+#modeHelp{display:none}
 .lab,#definitions,.linked-glossary dt,main article,#sources{scroll-margin-top:7px}
 #uxWork{position:sticky;top:var(--sticky);z-index:3;padding:.5rem 0;background:#f7f8f1;border-bottom:1px solid #c0d5cc;box-shadow:0 4px 0 #f7f8f1}
 #uxJump{flex:1;min-width:0;max-width:100%;padding-inline:.45rem}
-#uxStatus{display:block;font:500 .8rem/1.32 var(--font);color:#385951;margin-top:.38rem}
+#uxStatus{display:block;font:500 calc(.8rem * var(--rs,1))/1.32 var(--font);color:#385951;margin-top:.38rem}
 #uxStatus.unsaved{color:#913c13;font-weight:650}
 #ledger18 :is(h3,summary,label,input,textarea),#workbook ~ * [id^=plan19],#workbook #ledger18 [id]{scroll-margin-top:115px!important}
 #workbook .commands{margin-top:1.2rem}
 #workbook h2{font-weight:650}
 .opening .qLabel{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.uxPin{display:inline-flex;align-items:center;gap:5px;min-height:38px;cursor:pointer;border:0;background:transparent;color:#286355;font:600 .82rem/1.2 var(--font);padding:0 .25rem;flex:none}
+.uxPin{display:inline-flex;align-items:center;gap:5px;min-height:38px;cursor:pointer;border:0;background:transparent;color:#286355;font:600 calc(.82rem * var(--rs,1))/1.2 var(--font);padding:0 .25rem;flex:none}
 .uxPin svg{fill:none}.uxPin[aria-pressed=true] svg{fill:currentColor}
 .uxPin:hover{text-decoration:underline}
-#uxAction{position:fixed;bottom:78px;right:16px;max-width:min(340px,90vw);z-index:7;border-radius:10px;padding:1rem;background:#153e36;color:#fff;font:500 .93rem/1.45 var(--font)}
-.uxHint{margin-top:1rem;font:600 .85rem/1.4 var(--font);color:#176051}
+#uxAction{position:fixed;bottom:78px;right:16px;max-width:min(340px,90vw);z-index:7;border-radius:10px;padding:1rem;background:#153e36;color:#fff;font:500 calc(.93rem * var(--rs,1))/1.45 var(--font)}
+.uxHint{margin-top:1rem;font:600 calc(.85rem * var(--rs,1))/1.4 var(--font);color:#176051}
 .uxFit table{min-width:0;width:100%}
 .wide.uxFit tr>*:first-child{min-width:0}
 #outline .navitem.refs{margin-top:.2rem}
@@ -742,20 +742,20 @@ body.opened{overflow:hidden}
 }
 @media screen and (max-width:510px){
 .uxFast{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.uxFast a,#uxWork button{font-size:.86rem;padding:.55rem .45rem}
+.uxFast a,#uxWork button{font-size:calc(.86rem * var(--rs,1));padding:.55rem .45rem}
 #uxWork>div{gap:6px}
 .notice22{padding:.8rem .95rem}
-.notice22,.notice22 p{font-size:.94rem;line-height:1.48}
+.notice22,.notice22 p{font-size:calc(.94rem * var(--rs,1));line-height:1.48}
 .uxFit td,.uxFit th{padding:.48rem .33rem}
 .uxPin{min-width:38px;min-height:40px;justify-content:center;border-radius:6px;background:#edf5ef}
 .uxPin span{display:none}
 }
 @media screen and (max-width:355px){
-.uxFast a{font-size:.79rem;padding:.45rem .25rem}
+.uxFast a{font-size:calc(.79rem * var(--rs,1));padding:.45rem .25rem}
 #uxTools{padding:0 12px}
 #uxWork button{padding-inline:.33rem}
 #uxJump{padding-inline:2px}
-#uxTools a{font-size:.78rem}
+#uxTools a{font-size:calc(.78rem * var(--rs,1))}
 }
 @media screen and (max-height:530px){
 .rail .identity{padding:4px 15px}.rail .identity svg{height:26px}
@@ -960,131 +960,131 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 body{font-family:var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 .bar{background:var(--paper);border-color:#dde3df}
 .barRight #print{display:flex;align-items:center;gap:7px;padding:0 .8rem;font-weight:700;color:#244a44}
-#where{font-size:.9rem;letter-spacing:.01em;color:#345954}
+#where{font-size:calc(.9rem * var(--rs,1));letter-spacing:.01em;color:#345954}
 .logo{height:38px;width:38px;flex:none}
 .identity{padding:23px 21px 22px}
-.identity a:first-child{font:400 1.38rem var(--display);letter-spacing:-.055em;color:#0c3834}
+.identity a:first-child{font:400 calc(1.38rem * var(--rs,1)) var(--display);letter-spacing:-.055em;color:#0c3834}
 .searchbox,#searchMode{border-color:#c6d4cd;border-radius:7px}
-.searchOptions{font-size:.87rem}
+.searchOptions{font-size:calc(.87rem * var(--rs,1))}
 #searchMode{background-color:transparent;color:var(--head);font-weight:700}
-#modeHelp{font-size:.81rem}
+#modeHelp{font-size:calc(.81rem * var(--rs,1))}
 #uxTools{justify-content:flex-start;gap:22px}
-#uxTools a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:#14564f;font-size:.89rem}
+#uxTools a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:#14564f;font-size:calc(.89rem * var(--rs,1))}
 #uxTools a:hover{text-decoration:underline}
 #uxSaved{margin-left:auto}
-.partLabel{font-size:.76rem;letter-spacing:.035em;padding-top:1.65rem;color:#26534e}
-.partLabel span{font:400 .95rem var(--display);color:#8a5926}
-.navitem,.result{font-size:.91rem;line-height:1.35;padding-block:.57rem}
-.navitem small{font:500 .78rem var(--font);font-variant-numeric:tabular-nums}
+.partLabel{font-size:calc(.76rem * var(--rs,1));letter-spacing:.035em;padding-top:1.65rem;color:#26534e}
+.partLabel span{font:400 calc(.95rem * var(--rs,1)) var(--display);color:#8a5926}
+.navitem,.result{font-size:calc(.91rem * var(--rs,1));line-height:1.35;padding-block:.57rem}
+.navitem small{font:500 calc(.78rem * var(--rs,1)) var(--font);font-variant-numeric:tabular-nums}
 .navitem[aria-current],.introNav[aria-current]{background:var(--head)}
 .navitem[aria-current] small{color:#ffda97}
-.introNav{font-size:.94rem}
+.introNav{font-size:calc(.94rem * var(--rs,1))}
 main{--edge:clamp(32px,5.55vw,88px);max-width:calc(750px + var(--edge)*2);padding-inline:var(--edge)}
 .cover{padding-top:clamp(24px,2.6vw,44px)}
 .front{margin:0 calc(-1 * var(--edge) + 12px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 86% 47%,#1b5a50,#0b3737 54%,#082f31 90%);overflow:hidden;border-radius:15px;color:#fffcf2;padding:clamp(35px,4.2vw,65px) clamp(32px,4.4vw,68px);container-type:inline-size}
 .horizon{display:block;position:absolute;height:100%;width:auto;max-width:none;right:-2%;bottom:0;z-index:-2;pointer-events:none}
 .front:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a3334 13%,rgba(10,51,52,.96) 31%,rgba(10,51,52,.68) 50%,transparent 75%);pointer-events:none}
-.front .caps{color:#f5d290;font:700 .71rem/1.4 var(--font);letter-spacing:.155em;text-transform:uppercase;gap:.9rem}
+.front .caps{color:#f5d290;font:700 calc(.71rem * var(--rs,1))/1.4 var(--font);letter-spacing:.155em;text-transform:uppercase;gap:.9rem}
 .front .caps i{width:29px;height:1px;background:#d7b77d}
-.front #bookTitle{color:#fffdf5;font:400 clamp(3.05rem,8.4cqw,4.6rem)/1.01 var(--display);letter-spacing:-.052em;margin:1.3rem 0 1.15rem}
+.front #bookTitle{color:#fffdf5;font:400 clamp(calc(3.05rem * var(--rs,1)),8.4cqw,calc(4.6rem * var(--rs,1)))/1.01 var(--display);letter-spacing:-.052em;margin:1.3rem 0 1.15rem}
 #bookTitle em{color:#f8d18e;font-weight:400}
-.front .intro{font:400 clamp(1rem,2.3cqw,1.16rem)/1.5 var(--font);color:#e0ede7;max-width:min(24em,57%);letter-spacing:0;margin:0;text-wrap:pretty}
+.front .intro{font:400 clamp(calc(1rem * var(--rs,1)),2.3cqw,calc(1.16rem * var(--rs,1)))/1.5 var(--font);color:#e0ede7;max-width:min(24em,57%);letter-spacing:0;margin:0;text-wrap:pretty}
 .front .uxFast{margin:1.85rem 0 0;gap:10px}
-.front .uxFast a{display:inline-flex;gap:7px;background:#0e3939;color:white;border:1px solid #86a29c;padding:.7rem .95rem;line-height:1.25;font-size:.93rem;min-height:46px;font-weight:700}
+.front .uxFast a{display:inline-flex;gap:7px;background:#0e3939;color:white;border:1px solid #86a29c;padding:.7rem .95rem;line-height:1.25;font-size:calc(.93rem * var(--rs,1));min-height:46px;font-weight:700}
 .front .uxFast a:first-child{background:#f6d391;color:#103834;border-color:#f6d391;gap:13px}
 .uxFast a:first-child span{font-size:1.25em;line-height:1}
 .front .uxFast a:hover,.front .uxFast a:focus-visible{background:#fff9e9;color:#0a3937;outline-color:#efc98a}
 #uxResume{margin:1.5rem 0 0}
-.cover .notice22{border:0;border-block:1px solid #dedacf;background:none;margin:1.85rem 0 2.5rem;padding:1.1rem 0 1.15rem;border-radius:0;color:#384949;font-size:.93rem}
-.notice22 strong,.metaD{font:700 .76rem/1.4 var(--font);text-transform:uppercase;letter-spacing:.095em;color:var(--ochre)}
+.cover .notice22{border:0;border-block:1px solid #dedacf;background:none;margin:1.85rem 0 2.5rem;padding:1.1rem 0 1.15rem;border-radius:0;color:#384949;font-size:calc(.93rem * var(--rs,1))}
+.notice22 strong,.metaD{font:700 calc(.76rem * var(--rs,1))/1.4 var(--font);text-transform:uppercase;letter-spacing:.095em;color:var(--ochre)}
 .metaD{float:right;color:#45625c;letter-spacing:.08em}
-.cover .notice22 p{font-size:.94rem;line-height:1.52;margin:.45rem 0}
+.cover .notice22 p{font-size:calc(.94rem * var(--rs,1));line-height:1.52;margin:.45rem 0}
 .notice22 b{color:#753d19}
 .notice22 a,.risk22 a{font-weight:700;text-underline-offset:3px}
-.cover .turn{font:400 clamp(1.55rem,2.2vw,2rem)/1.29 var(--display);letter-spacing:-.035em;color:var(--head);text-wrap:pretty}
-.cover>p:not(.turn,.readerAside){font-size:1.12rem;line-height:1.65}
-.cover .readerAside{max-width:none;border-left:2px solid #c5a56a;padding-left:1rem;margin-top:1.5rem;font-size:1rem}
-.cover h3,.lab h2,#workbook h2,.ref h2,.divePanel h3,.divePanel h3.caseTitle{font:400 clamp(1.6rem,2.15vw,2.2rem)/1.18 var(--display);letter-spacing:-.035em;color:var(--head);text-wrap:pretty}
-.route a{background:#f3f6f3;border-radius:6px;border-color:#d7e1dc;padding:1rem;font-size:1rem;font-weight:700}
-.route b{color:var(--ochre);font-size:.71rem;letter-spacing:.1em;margin-bottom:.3rem}
+.cover .turn{font:400 clamp(calc(1.55rem * var(--rs,1)),2.2vw,calc(2rem * var(--rs,1)))/1.29 var(--display);letter-spacing:-.035em;color:var(--head);text-wrap:pretty}
+.cover>p:not(.turn,.readerAside){font-size:calc(1.12rem * var(--rs,1));line-height:1.65}
+.cover .readerAside{max-width:none;border-left:2px solid #c5a56a;padding-left:1rem;margin-top:1.5rem;font-size:calc(1rem * var(--rs,1))}
+.cover h3,.lab h2,#workbook h2,.ref h2,.divePanel h3,.divePanel h3.caseTitle{font:400 clamp(calc(1.6rem * var(--rs,1)),2.15vw,calc(2.2rem * var(--rs,1)))/1.18 var(--display);letter-spacing:-.035em;color:var(--head);text-wrap:pretty}
+.route a{background:#f3f6f3;border-radius:6px;border-color:#d7e1dc;padding:1rem;font-size:calc(1rem * var(--rs,1));font-weight:700}
+.route b{color:var(--ochre);font-size:calc(.71rem * var(--rs,1));letter-spacing:.1em;margin-bottom:.3rem}
 .route a:hover{background:#e7f1eb}
-.opening .qLabel,.fig19,.viz .label{font:700 .75rem/1.45 var(--font);letter-spacing:.105em;color:#126658}
+.opening .qLabel,.fig19,.viz .label{font:700 calc(.75rem * var(--rs,1))/1.45 var(--font);letter-spacing:.105em;color:#126658}
 .opening .partStart{border-color:#b58c4e;padding-block:1.2rem .5rem}
 .opening .partStart b{background:var(--head);color:#fffaf0}
-.opening .partStart span{font:400 1.55rem/1.22 var(--display);letter-spacing:-.035em}
-article h2.question{font:400 clamp(2.2rem,3.45vw,3.15rem)/1.1 var(--display);color:#102f32;letter-spacing:-.047em;text-wrap:balance;margin:.9rem 0 1.45rem}
-article>.quick-answer{font:400 clamp(1.32rem,1.85vw,1.62rem)/1.39 var(--display);color:#085b4b;letter-spacing:-.021em;margin-bottom:1.1rem;text-wrap:pretty}
-article>.quick-evidence{font-size:1.105rem;line-height:1.62;max-width:100%;margin-bottom:1.45rem}
-article>.quick-action{border:0;border-block:1px solid #d3e0d9;border-radius:0;background:none;padding:1.05rem 0;margin:1.3rem 0 1.4rem;line-height:1.55;font-size:1.025rem}
+.opening .partStart span{font:400 calc(1.55rem * var(--rs,1))/1.22 var(--display);letter-spacing:-.035em}
+article h2.question{font:400 clamp(calc(2.2rem * var(--rs,1)),3.45vw,calc(3.15rem * var(--rs,1)))/1.1 var(--display);color:#102f32;letter-spacing:-.047em;text-wrap:balance;margin:.9rem 0 1.45rem}
+article>.quick-answer{font:400 clamp(calc(1.32rem * var(--rs,1)),1.85vw,calc(1.62rem * var(--rs,1)))/1.39 var(--display);color:#085b4b;letter-spacing:-.021em;margin-bottom:1.1rem;text-wrap:pretty}
+article>.quick-evidence{font-size:calc(1.105rem * var(--rs,1));line-height:1.62;max-width:100%;margin-bottom:1.45rem}
+article>.quick-action{border:0;border-block:1px solid #d3e0d9;border-radius:0;background:none;padding:1.05rem 0;margin:1.3rem 0 1.4rem;line-height:1.55;font-size:calc(1.025rem * var(--rs,1))}
 article>.quick-action strong{color:#075b4f;margin-right:.2em}
 .mara,.checkpoint{padding:.25rem 0 .25rem 1.12rem;border-radius:0;border-left:2px solid #bf8f42;background:none;margin:1.4rem 0}
-.mara b,.checkpoint b{display:block;font:700 .74rem/1.35 var(--font);color:var(--ochre);letter-spacing:.11em}
-.mara p,.checkpoint p{font-size:1.02rem;line-height:1.55;margin:.32rem 0 0}
+.mara b,.checkpoint b{display:block;font:700 calc(.74rem * var(--rs,1))/1.35 var(--font);color:var(--ochre);letter-spacing:.11em}
+.mara p,.checkpoint p{font-size:calc(1.02rem * var(--rs,1));line-height:1.55;margin:.32rem 0 0}
 .checkpoint{border-left-color:#388374}.checkpoint b{color:#195c54}
 article>.deep{border:none;background:none;margin:1.55rem 0 0}
 article>.deep>summary,article>.deep[open]>summary{border-radius:9px;background:#0e403e;color:white;border:none;padding:1.2rem 1.32rem;gap:1rem}
 article>.deep>summary:hover{background:#16554d}
-.deep>summary b{color:#f8d796;font-size:.95rem}
-article>.deep>summary .diveName{color:#fffdf4;font:400 1.04rem/1.35 var(--font)}
-.deep>summary::after{color:#ffdb98;font-size:1.5rem;line-height:1}
+.deep>summary b{color:#f8d796;font-size:calc(.95rem * var(--rs,1))}
+article>.deep>summary .diveName{color:#fffdf4;font:400 calc(1.04rem * var(--rs,1))/1.35 var(--font)}
+.deep>summary::after{color:#ffdb98;font-size:calc(1.5rem * var(--rs,1));line-height:1}
 .deep .divePanel{padding:1rem 0}
 .divePanel p,.divePanel li{line-height:1.62}
-.risk22{background:#faf6eb;border:0;border-left:2px solid #b18444;color:#51452e;border-radius:0;padding:.86rem 1.1rem;font-size:.94rem}
+.risk22{background:#faf6eb;border:0;border-left:2px solid #b18444;color:#51452e;border-radius:0;padding:.86rem 1.1rem;font-size:calc(.94rem * var(--rs,1))}
 .risk22 a{color:#594423}
 .viz,.mufig{background:white;border-color:#cedad3;border-radius:9px;box-shadow:0 3px 8px #1d473909}
-.viz .vtitle,.mufig h4{font-weight:700;color:var(--head);font-size:1.1rem;line-height:1.35}
+.viz .vtitle,.mufig h4{font-weight:700;color:var(--head);font-size:calc(1.1rem * var(--rs,1));line-height:1.35}
 .viz figcaption,.mufig figcaption{border-top:1px solid var(--rule);padding-top:.86rem;color:#415b58;line-height:1.55}
-.trail{font-size:.95rem;padding-top:1.1rem}
+.trail{font-size:calc(.95rem * var(--rs,1));padding-top:1.1rem}
 .lab{background:#f7f8f4;border-radius:10px;padding:clamp(16px,3vw,34px)}
-.lab h3{font-size:1.65rem}
-#ledger18 label{font-family:var(--font);font-size:.95rem}
+.lab h3{font-size:calc(1.65rem * var(--rs,1))}
+#ledger18 label{font-family:var(--font);font-size:calc(.95rem * var(--rs,1))}
 #ledger18 input,#ledger18 textarea{font-family:var(--font);font-variant-numeric:tabular-nums;border-radius:6px}
 #ledger18 input:focus,#ledger18 textarea:focus{outline:2px solid #116353;outline-offset:2px}
-#ledger18 .calc18{border:0;padding:1.1rem 1.3rem;background:#103f3e;color:#f9faf2;font-size:1.03rem;line-height:1.7;border-radius:8px;font-weight:500}
+#ledger18 .calc18{border:0;padding:1.1rem 1.3rem;background:#103f3e;color:#f9faf2;font-size:calc(1.03rem * var(--rs,1));line-height:1.7;border-radius:8px;font-weight:500}
 #uxWork{background:#f7f8f4;box-shadow:0 4px #f7f8f4}
 :focus-visible{outline-offset:3px}
 }
 @media screen and (max-width:1170px) and (min-width:881px),screen and (max-width:800px){
 .front{padding:36px 32px;margin-inline:-16px}
-.front #bookTitle{font-size:clamp(2.45rem,8.4cqw,3.5rem)}
+.front #bookTitle{font-size:clamp(calc(2.45rem * var(--rs,1)),8.4cqw,calc(3.5rem * var(--rs,1)))}
 .horizon{right:-3%;max-width:82%;height:auto;bottom:0}
 .front:before{background:linear-gradient(90deg,#0a3334 18%,rgba(10,51,52,.9) 38%,transparent 81%)}
 .front .intro{max-width:61%}
-.front .uxFast a{font-size:.875rem;padding:.6rem .72rem;min-height:43px}
+.front .uxFast a{font-size:calc(.875rem * var(--rs,1));padding:.6rem .72rem;min-height:43px}
 }
 @media screen and (max-width:880px){
 :root{--rail:min(350px,91vw)}
 main{--edge:clamp(19px,5.2vw,46px)}
 .barRight #print{display:none}
 .identity{padding:14px 18px}
-#where{font-size:.8rem}
+#where{font-size:calc(.8rem * var(--rs,1))}
 }
 @media screen and (max-width:600px){
 .cover{padding-top:12px}
 .front{padding:26px 19px 20px;margin-inline:calc(-1 * var(--edge) + 10px);border-radius:12px}
-.front #bookTitle{font-size:clamp(2.05rem,11cqw,3rem);margin:.92rem 0 .85rem;line-height:1.04}
-.front .caps{font-size:.63rem;letter-spacing:.1em;gap:9px}
+.front #bookTitle{font-size:clamp(calc(2.05rem * var(--rs,1)),11cqw,calc(3rem * var(--rs,1)));margin:.92rem 0 .85rem;line-height:1.04}
+.front .caps{font-size:calc(.63rem * var(--rs,1));letter-spacing:.1em;gap:9px}
 .front .caps i{width:18px}
-.front .intro{font-size:.97rem;max-width:75%;line-height:1.46}
+.front .intro{font-size:calc(.97rem * var(--rs,1));max-width:75%;line-height:1.46}
 .front .uxFast{display:flex;gap:6px;flex-wrap:nowrap;margin-top:1.5rem}
-.front .uxFast a{padding:.55rem .42rem;min-height:42px;font-size:clamp(.76rem,3.45vw,.93rem);white-space:nowrap;flex:auto}
+.front .uxFast a{padding:.55rem .42rem;min-height:42px;font-size:clamp(calc(.76rem * var(--rs,1)),3.45vw,calc(.93rem * var(--rs,1)));white-space:nowrap;flex:auto}
 .front .uxFast a:first-child{gap:6px}
 .front .uxFast svg{display:none}
 .front:before{background:linear-gradient(90deg,#0a3334 2%,rgba(10,51,52,.93) 29%,rgba(10,51,52,.5) 63%,transparent 85%)}
 .horizon{height:86%;right:-15%;max-width:none;width:auto;bottom:5%}
-.notice22 strong,.metaD{font-size:.68rem;letter-spacing:.055em}
+.notice22 strong,.metaD{font-size:calc(.68rem * var(--rs,1));letter-spacing:.055em}
 .metaD{display:none}
 .cover .notice22{margin:1.25rem 0 1.7rem;padding:.85rem 0}
-.cover .notice22 p,.cover .notice22 a{font-size:.9rem}
-.cover>p:not(.turn,.readerAside){font-size:1.04rem}
-article h2.question{font-size:clamp(1.9rem,7.8vw,2.28rem);margin:.6rem 0 1rem}
-.opening .qLabel{font-size:.7rem}
+.cover .notice22 p,.cover .notice22 a{font-size:calc(.9rem * var(--rs,1))}
+.cover>p:not(.turn,.readerAside){font-size:calc(1.04rem * var(--rs,1))}
+article h2.question{font-size:clamp(calc(1.9rem * var(--rs,1)),7.8vw,calc(2.28rem * var(--rs,1)));margin:.6rem 0 1rem}
+.opening .qLabel{font-size:calc(.7rem * var(--rs,1))}
 article>.deep>summary,article>.deep[open]>summary{padding:.97rem;gap:.4rem}
-article>.deep>summary .diveName{font-size:.95rem}
-article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p{font-size:1rem}
+article>.deep>summary .diveName{font-size:calc(.95rem * var(--rs,1))}
+article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p{font-size:calc(1rem * var(--rs,1))}
 .viz,.mufig{padding:1rem 0!important;border-inline:0;border-radius:0;box-shadow:none;background:transparent}
 .lab{padding:13px}
-#ledger18 .calc18{font-size:.96rem;padding:.88rem}
+#ledger18 .calc18{font-size:calc(.96rem * var(--rs,1));padding:.88rem}
 }
 @media screen and (max-width:360px){.front{padding:20px 12px 15px}.front .uxFast a:first-child span{display:none}.front .intro{max-width:82%}}
 @media print{.horizon,.lineD,.metaD,.front .caps i,#bookTitle br{display:none!important}.front .intro{color:#222}.front #bookTitle em{color:inherit}}
@@ -1097,7 +1097,7 @@ article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p
 #uxTools{gap:6px 14px;flex-wrap:wrap;justify-content:space-between}
 #uxTools a{white-space:nowrap}
 #uxTools #uxSaved{margin-left:0}
-.divePanel h3.further,.divePanel h3:not(.caseTitle){font:400 clamp(1.54rem,2.12vw,1.95rem)/1.2 var(--display);letter-spacing:-.035em}
+.divePanel h3.further,.divePanel h3:not(.caseTitle){font:400 clamp(calc(1.54rem * var(--rs,1)),2.12vw,calc(1.95rem * var(--rs,1)))/1.2 var(--display);letter-spacing:-.035em}
 #top .front .intro{color:#eef8f1}
 }
 @media screen and (max-width:600px){
@@ -1117,7 +1117,7 @@ article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p
 .front:before{background:linear-gradient(90deg,#0a3334 5%,rgba(10,51,52,.94) 40%,rgba(10,51,52,.63) 62%,transparent 78%)}
 }
 @media screen{
-#ledger18>h3{font:400 clamp(1.52rem,2.12vw,2rem)/1.2 var(--display);letter-spacing:-.035em;color:var(--head)}
+#ledger18>h3{font:400 clamp(calc(1.52rem * var(--rs,1)),2.12vw,calc(2rem * var(--rs,1)))/1.2 var(--display);letter-spacing:-.035em;color:var(--head)}
 #ledger18 .calc18{font-variant-numeric:tabular-nums}
 #workbook #uxWork #uxJump{color:#134e46}
 #uxTools a:hover,.uxFast a:focus-visible{text-decoration:underline}
@@ -1134,23 +1134,23 @@ article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p
 .fband>div:first-child,.flegend,.fcompare,.fpair>div,.flimit>div{display:flex;justify-content:space-between;align-items:baseline;gap:.45em}
 .fband>div:first-child{margin-bottom:.36em}
 .fband b,.fcompare b,.flimit b,.fpair b{color:#103d39;font-weight:700;white-space:nowrap}
-.flegend{flex-wrap:wrap;justify-content:flex-start;gap:.55rem 1.35rem;font-size:.93rem}
+.flegend{flex-wrap:wrap;justify-content:flex-start;gap:.55rem 1.35rem;font-size:calc(.93rem * var(--rs,1))}
 .flegend span{display:flex;align-items:center;gap:.48em}
 .flegend i{height:.84em;width:.84em;border-radius:2px;flex:none}
 .fcompare{align-items:stretch;display:grid;grid-template-columns:1fr 1fr;margin-top:.95rem;gap:.75rem}
 .fcompare>div{background:#edf4f0;border-radius:6px;padding:.75rem 1rem;display:flex;flex-direction:column;justify-content:space-between;gap:.35rem}
-.fcompare span{font-size:.9rem;color:#325450}
-.fcompare b{font-size:1.15rem}
+.fcompare span{font-size:calc(.9rem * var(--rs,1));color:#325450}
+.fcompare b{font-size:calc(1.15rem * var(--rs,1))}
 [data-diagram="48"] .fcompare>div+div b,[data-diagram="41"] .fcompare>div+div b{color:var(--clay)}
 .ftime,.ftest{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:.52rem 0}
-.ftime b{font-size:.89rem;grid-column:1/3;color:var(--clay)}
+.ftime b{font-size:calc(.89rem * var(--rs,1));grid-column:1/3;color:var(--clay)}
 .ftime b+b{grid-column:3/10;text-align:center;color:var(--pine)}
 .ftime b:last-child{grid-column:10/12;color:var(--clay);text-align:right}
 .ftest i{border-radius:2px}.ftest .none{border:1px dashed #b9cac3}
-.fdivider{border-top:1px solid var(--fline);margin:1rem 0 .35rem;padding-top:.8rem;font-size:.9rem;font-weight:700}
+.fdivider{border-top:1px solid var(--fline);margin:1rem 0 .35rem;padding-top:.8rem;font-size:calc(.9rem * var(--rs,1));font-weight:700}
 .fpair{margin:1.15rem 0 1.6rem}
-.fpair>div{display:grid;grid-template-columns:19% 1fr 1fr;gap:6%;font-size:1rem;margin:.8em 0}
-.fpair>div:first-child{border-bottom:1px solid var(--fline);padding-bottom:.45em;font-size:.93rem;font-weight:700}
+.fpair>div{display:grid;grid-template-columns:19% 1fr 1fr;gap:6%;font-size:calc(1rem * var(--rs,1));margin:.8em 0}
+.fpair>div:first-child{border-bottom:1px solid var(--fline);padding-bottom:.45em;font-size:calc(.93rem * var(--rs,1));font-weight:700}
 .fpair span{position:relative;font-weight:700}
 .fpair strong{font-weight:500}
 .fpair>div:not(:first-child) span{color:var(--clay);padding-bottom:14px}
@@ -1164,7 +1164,7 @@ article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p
 .flimit strong{grid-column:1/-1;color:var(--pine);text-align:right}
 .flimit>div+div i{left:5%;width:45%;background:var(--clay)}
 .flimit>div+div strong{text-align:left;color:var(--clay)}
-.faxis{display:flex;position:relative;justify-content:space-between;font-size:.85rem;border-bottom:1px solid var(--fline);padding:.15rem 0 .3rem}
+.faxis{display:flex;position:relative;justify-content:space-between;font-size:calc(.85rem * var(--rs,1));border-bottom:1px solid var(--fline);padding:.15rem 0 .3rem}
 .faxis b{position:absolute;left:47.826%;transform:translateX(-50%)}
 .mufig[data-diagram="47"] .murow>div{position:relative;overflow:visible}
 .mufig[data-diagram="47"] .murow>div:after{left:60%}
@@ -1176,24 +1176,24 @@ article>.quick-evidence,article>.quick-action,.divePanel p,.mara p,.checkpoint p
 [data-diagram="38"] .meter{background:transparent!important}
 [data-diagram="38"] .meter i{flex:none}
 @media screen{
-main figure[data-diagram]{padding:clamp(17px,3.2vw,32px)!important;background:#fff;border:1px solid #cbdad3;border-radius:10px;margin:1.75rem 0!important;color:#17383a;font:400 1rem/1.5 var(--font);font-variant-numeric:tabular-nums;box-shadow:0 3px 10px #183c3408}
-main figure[data-diagram] :is(.plotnum,.fig19){display:flex;align-items:center;gap:.64em;letter-spacing:.11em;font:700 .75rem/1.3 var(--font);color:var(--pine);text-transform:uppercase;margin:0 0 .68rem}
+main figure[data-diagram]{padding:clamp(17px,3.2vw,32px)!important;background:#fff;border:1px solid #cbdad3;border-radius:10px;margin:1.75rem 0!important;color:#17383a;font:400 calc(1rem * var(--rs,1))/1.5 var(--font);font-variant-numeric:tabular-nums;box-shadow:0 3px 10px #183c3408}
+main figure[data-diagram] :is(.plotnum,.fig19){display:flex;align-items:center;gap:.64em;letter-spacing:.11em;font:700 calc(.75rem * var(--rs,1))/1.3 var(--font);color:var(--pine);text-transform:uppercase;margin:0 0 .68rem}
 main figure[data-diagram] :is(.plotnum,.fig19):before{content:'';width:19px;height:2px;background:#b58641}
-main figure[data-diagram] :is(.vtitle,h4){font:400 clamp(1.35rem,2vw,1.72rem)/1.18 var(--display);text-wrap:pretty;letter-spacing:-.028em;color:#113937;margin:0 0 .7rem}
-main figure[data-diagram] :is(.cue,p){font:400 1rem/1.5 var(--font);margin:0 0 1.25rem;color:#355253}
-main figure[data-diagram] :is(.murow,.plotrow){display:grid;grid-template-columns:minmax(0,1fr) auto!important;align-items:baseline;gap:.4rem .65rem;font:400 1rem/1.35 var(--font);margin:1rem 0}
+main figure[data-diagram] :is(.vtitle,h4){font:400 clamp(calc(1.35rem * var(--rs,1)),2vw,calc(1.72rem * var(--rs,1)))/1.18 var(--display);text-wrap:pretty;letter-spacing:-.028em;color:#113937;margin:0 0 .7rem}
+main figure[data-diagram] :is(.cue,p){font:400 calc(1rem * var(--rs,1))/1.5 var(--font);margin:0 0 1.25rem;color:#355253}
+main figure[data-diagram] :is(.murow,.plotrow){display:grid;grid-template-columns:minmax(0,1fr) auto!important;align-items:baseline;gap:.4rem .65rem;font:400 calc(1rem * var(--rs,1))/1.35 var(--font);margin:1rem 0}
 main figure[data-diagram] .murow>div{grid-column:1/-1;grid-row:2;background:#e6eee9}
 main figure[data-diagram] .murow>b{grid-column:2;grid-row:1}
-main figure[data-diagram] :is(.murow>b,.plotrow>b,.mname b,.stackkey b){color:#0b4741;font:700 1.03rem/1.3 var(--font);font-variant-numeric:tabular-nums}
+main figure[data-diagram] :is(.murow>b,.plotrow>b,.mname b,.stackkey b){color:#0b4741;font:700 calc(1.03rem * var(--rs,1))/1.3 var(--font);font-variant-numeric:tabular-nums}
 main figure.floss :is(.murow>b,.plotrow>b){color:var(--clay)}
 main figure[data-diagram] :is(.strip,.murow>div){height:13px;border-radius:3px}
 main figure[data-diagram] .murow i{height:100%;border-radius:3px}
-main figure[data-diagram] :is(.mname,.stackkey,.legendline,.linekey,.durationRow,.steps,.payChoice){font-size:.96rem;line-height:1.42}
+main figure[data-diagram] :is(.mname,.stackkey,.legendline,.linekey,.durationRow,.steps,.payChoice){font-size:calc(.96rem * var(--rs,1));line-height:1.42}
 main figure[data-diagram] .stackkey{display:grid;grid-template-columns:1fr;gap:.53em}
 main figure[data-diagram] .stackkey>div{display:flex;gap:.6em;align-items:baseline}
 main figure[data-diagram] .stackkey b{margin-left:auto;text-align:right}
 main figure[data-diagram] .stackkey s{flex:none}
-main figure[data-diagram] figcaption{display:block;margin:1.3rem 0 0;padding:1rem 0 0;border-top:1px solid var(--fline);font:400 .96rem/1.53 var(--font);color:#304d4a}
+main figure[data-diagram] figcaption{display:block;margin:1.3rem 0 0;padding:1rem 0 0;border-top:1px solid var(--fline);font:400 calc(.96rem * var(--rs,1))/1.53 var(--font);color:#304d4a}
 main figure[data-diagram] .fsvg{max-width:610px;margin:1rem auto .6rem;display:block;overflow:visible}
 main figure[data-diagram] svg.fsvg text{font:500 17px var(--font);font-variant-numeric:tabular-nums}
 main figure[data-diagram="25"] svg.fsvg{max-width:465px}
@@ -1206,24 +1206,50 @@ main figure[data-diagram] .legendline{flex-wrap:wrap}
 }
 @media screen and (max-width:620px){
 main figure[data-diagram]{padding:1.35rem 0!important;border-inline:0;border-radius:0;background:none;box-shadow:none}
-main figure[data-diagram] :is(.cue,p,.plotrow,.murow){font-size:.97rem}
-main figure[data-diagram] :is(.plotrow>b,.murow>b,.mname b,.stackkey b){font-size:.96rem}
+main figure[data-diagram] :is(.cue,p,.plotrow,.murow){font-size:calc(.97rem * var(--rs,1))}
+main figure[data-diagram] :is(.plotrow>b,.murow>b,.mname b,.stackkey b){font-size:calc(.96rem * var(--rs,1))}
 main figure[data-diagram] .stackkey b{white-space:normal}
-.fpair>div,.fpair>div:first-child{grid-template-columns:19% 1fr 1fr;gap:4%;font-size:.88rem}
-.fcompare>div{padding:.68rem}.fcompare b{font-size:1rem}
+.fpair>div,.fpair>div:first-child{grid-template-columns:19% 1fr 1fr;gap:4%;font-size:calc(.88rem * var(--rs,1))}
+.fcompare>div{padding:.68rem}.fcompare b{font-size:calc(1rem * var(--rs,1))}
 main figure[data-diagram] svg.fsvg text{font-size:21px}
 main figure[data-diagram="18"] svg.fsvg text{font-size:28px}
 main figure[data-diagram="25"] svg.fsvg text{font-size:14px}
 main figure[data-diagram="45"] svg.fsvg text{font-size:16px}
 }
 @media print{figure[data-diagram] *{print-color-adjust:exact}figure[data-diagram]{break-inside:avoid}}
+</style><!-- Before each publication run python3 _tools/stamp_edition.py once in markets-unfiltered. -->
+<meta name="guide-edition" content="23"><style>@media screen{
+main{--rs:var(--reading,1);font-size:calc(1em * var(--rs));overflow-wrap:anywhere}
+.front{--rs:1}
+.barRight #fontBtn{font:650 17px var(--display);letter-spacing:-.06em;padding:0 7px;min-width:40px}
+#fontBtn[aria-expanded=true]{background:#103936;color:white}
+#typeBox{position:absolute;top:calc(100% + 6px);right:12px;width:min(280px,100% - 24px);background:#fffefa;border:1px solid #cbd9d4;box-shadow:0 10px 32px #0a333423;border-radius:12px;padding:16px;color:#103936;font:600 16px/1.4 var(--font);z-index:10}
+#typeBox>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#typeBox button{cursor:pointer;background:#edf4f0;color:#10534a;border:1px solid #b7ccc4;border-radius:7px;min-height:44px;font:600 16px var(--font);flex:1}
+#typeBox button:disabled{opacity:.45;cursor:default}
+#typeBox button:hover:enabled{background:#d9ebe3}
+#typeBox #resetSize{font-size:14px;background:white}
+#typeBox output{font-variant-numeric:tabular-nums}
+#typeBox>div+div{margin-top:12px}
+#typeBox small{display:block;margin-top:12px;font:500 13px/1.5 var(--font);color:#49655e}
+.revised{white-space:normal}
+.revline{display:block;font:500 14px/1.45 var(--font);color:#49655e;margin:12px 0}
+@media(max-width:430px){.barRight{gap:3px}.bar{padding-inline:8px;gap:3px}#menubtn span{display:none}}
+}
+@media print{#typeBox,#fontBtn{display:none!important}}
+@media screen and (max-width:520px){
+html[data-large] main .fcompare{grid-template-columns:minmax(0,1fr)}
+html[data-large] main .fpair>div{grid-template-columns:22% 1fr 1fr;gap:3%;font-size:min(calc(.88rem * var(--rs)),4.7vw)}
+html[data-large] main .fcompare b{white-space:normal}
+}
+@media screen and (max-width:430px){#menubtn{min-width:30px;text-align:center}#where{min-width:0}}
 </style></head><body>
 <a href="#top" class="skip">Skip to guide</a><div class="book">
 <div id="contents" class="rail"><div class="identity"><a href="#top"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#0c3938"/><circle cx="26" cy="13" r="6" fill="#f5c878"/><path d="M5 22Q13 13 21 22T36 18M5 26Q13 17 21 26T36 22M5 30Q13 21 21 30T36 26" stroke="#8ad4be" stroke-width="1.6"/></svg><span>Markets Unfiltered</span></a><a class="closeMenu" href="#top" aria-label="Close contents">×</a></div>
 <div id="lookup"><div class="searchbox"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg><input type="search" autocomplete="off" aria-label="Search all 50 questions and glossary" id="find" placeholder="Search the guide" spellcheck="false"><button type="button" aria-label="Clear search" id="clear" hidden>×</button><kbd id="slash">/</kbd></div><div class="searchOptions"><label for="searchMode">Match</label><select id="searchMode" aria-describedby="modeHelp"><option value="partial">Partial words</option><option value="whole">Whole words</option><option value="phrase">Exact phrase</option></select></div><button id="uxToggle" type="button" hidden>Show contents</button><div id="modeHelp">Use quotes for a phrase or Q25 for a question.</div><div id="found" role="status" aria-live="polite" hidden></div><div class="matchTools" id="matchStrip" role="group" aria-label="Search occurrences" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="railPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button></div></div>
 <nav id="uxTools" aria-label="Quick links"><a href="#workbook"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h3"/></svg>Workbook</a><a href="#definitions"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14Q7 17 12 20Q17 17 22 19V5Q17 3 12 6v14"/></svg>Glossary</a><a id="uxSaved" hidden></a></nav><nav class="chapters" aria-label="Reading order" id="outline"><a class="introNav" id="introNav" href="#top" aria-current="location">Introduction</a><div class="partLabel"><span>I</span>Before you invest</div><a class="navitem" href="#q35" title="How much of my savings can I safely invest?"><small>01</small><span>Before investing</span></a><a class="navitem" href="#q36" title="How much should I invest from each pay cheque?"><small>02</small><span>The monthly saving habit</span></a><a class="navitem" href="#q37" title="How much wealth would make work optional?"><small>03</small><span>The amount I need</span></a><a class="navitem" href="#q38" title="Should I repay my mortgage before buying investments?"><small>04</small><span>Mortgage or investments</span></a><div class="partLabel"><span>II</span>How wealth grows</div><a class="navitem" href="#q27" title="Which type of investment offers the best long-term wealth-building potential?"><small>05</small><span>What can I invest in?</span></a><a class="navitem" href="#q28" title="Why should shares earn attractive returns in the future?"><small>06</small><span>Why might shares earn money?</span></a><a class="navitem" href="#q1" title="How long must I be able to leave my money invested in shares?"><small>07</small><span>When will I need the money?</span></a><a class="navitem" href="#q2" title="Why is money today worth more than the same amount later?"><small>08</small><span>Money today versus later</span></a><a class="navitem" href="#q3" title="Why does reinvesting my gains make such a difference?"><small>09</small><span>Compounding</span></a><a class="navitem" href="#q4" title="Does investing for longer make my final wealth more predictable?"><small>10</small><span>Uncertainty over time</span></a><div class="partLabel"><span>III</span>Risk and behaviour</div><a class="navitem" href="#q6" title="Can a fund holding many companies protect me in a crash?"><small>11</small><span>Surviving a crash</span></a><a class="navitem" href="#q5" title="How often should I check my investments?"><small>12</small><span>Checking prices</span></a><a class="navitem" href="#q7" title="Should I always choose the investment with the highest return?"><small>13</small><span>Return versus risk</span></a><a class="navitem" href="#q39" title="Why do I break my own rules when markets move?"><small>14</small><span>Behaviour under pressure</span></a><div class="partLabel"><span>IV</span>Know your investments</div><a class="navitem" href="#q40" title="Where should I keep money I cannot afford to lose?"><small>15</small><span>Where to park cash</span></a><a class="navitem" href="#q41" title="How can I lose money lending to a government?"><small>16</small><span>Bonds and interest rates</span></a><a class="navitem" href="#q42" title="Why own something that pays no income?"><small>17</small><span>Gold</span></a><a class="navitem" href="#q43" title="Is a property fund like owning a flat?"><small>18</small><span>Property and REITs</span></a><a class="navitem" href="#q44" title="Why look outside the country that has done best?"><small>19</small><span>International shares</span></a><a class="navitem" href="#q45" title="Should I choose the currency-hedged version?"><small>20</small><span>Currency hedging</span></a><a class="navitem" href="#q46" title="Can two volatile assets make a steadier portfolio?"><small>21</small><span>Correlation and risk</span></a><div class="partLabel"><span>V</span>Build your portfolio</div><a class="navitem" href="#q9" title="Should I buy a fund or pick individual companies?"><small>22</small><span>Index funds or individual shares</span></a><a class="navitem" href="#q17" title="How much of my wealth should be in shares, bonds and cash?"><small>23</small><span>Choosing the portfolio mix</span></a><a class="navitem" href="#q19" title="Do I really own a wide variety of investments?"><small>24</small><span>Overlap and diversification</span></a><a class="navitem" href="#q20" title="Which fund should I choose once I know what to invest in?"><small>25</small><span>Fund selection and costs</span></a><a class="navitem" href="#q47" title="How do I check the fund I am about to buy?"><small>26</small><span>Read a fund factsheet</span></a><a class="navitem" href="#q18" title="Should I invest my available money now or in stages?"><small>27</small><span>How much and when to invest</span></a><a class="navitem" href="#q48" title="Which portfolio can I fund, understand and keep?"><small>28</small><span>Build a complete portfolio</span></a><div class="partLabel"><span>VI</span>Understand companies</div><a class="navitem" href="#q11" title="What determines what a company is worth?"><small>29</small><span>Company value</span></a><a class="navitem" href="#q12" title="What should I check before buying an individual share?"><small>30</small><span>Reading company information</span></a><a class="navitem" href="#q10" title="How much should I pay for a fund that invests in shares?"><small>31</small><span>Is the fund fairly priced?</span></a><a class="navitem" href="#q29" title="Are dividend-paying shares a better investment?"><small>32</small><span>Dividends</span></a><a class="navitem" href="#q30" title="What are share buybacks, and how do they affect me?"><small>33</small><span>Share buybacks</span></a><a class="navitem" href="#q31" title="What happens to my investment when a company issues new shares?"><small>34</small><span>New shares and dilution</span></a><a class="navitem" href="#q32" title="How do mergers and acquisitions affect the shares I own?"><small>35</small><span>Mergers and acquisitions</span></a><a class="navitem" href="#q33" title="Does a stock split make a share cheaper or create an opportunity?"><small>36</small><span>Stock splits</span></a><a class="navitem" href="#q34" title="Why can a company report rising profits and its shares still fall?"><small>37</small><span>Earnings announcements</span></a><div class="partLabel"><span>VII</span>Test active strategies</div><a class="navitem" href="#q8" title="Is trying to beat the market worth my time?"><small>38</small><span>Beating the market</span></a><a class="navitem" href="#q13" title="Should I buy or sell shares when economic news is released?"><small>39</small><span>Economic news and expectations</span></a><a class="navitem" href="#q14" title="Should I stay invested or try to avoid market downturns?"><small>40</small><span>Timing the market with two averages</span></a><a class="navitem" href="#q15" title="Should I buy investments that have performed well recently?"><small>41</small><span>Momentum</span></a><a class="navitem" href="#q16" title="When can I trust a strategy tested on past market data?"><small>42</small><span>Testing a strategy</span></a><a class="navitem" href="#q26" title="Can I trust stock-picking services that claim to beat the market?"><small>43</small><span>Stock-picking services</span></a><div class="partLabel"><span>VIII</span>Manage your investments</div><a class="navitem" href="#q21" title="Could I lose my investments if my broker fails?"><small>44</small><span>Broker protection</span></a><a class="navitem" href="#q49" title="How can I tell a legitimate investment from a convincing scam?"><small>45</small><span>Fraud and paid promotion</span></a><a class="navitem" href="#q22" title="How do I buy and sell investments without expensive mistakes?"><small>46</small><span>Placing orders</span></a><a class="navitem" href="#q23" title="When should I buy more, sell or restore my original investment mix?"><small>47</small><span>Rebalancing and selling</span></a><a class="navitem" href="#q24" title="How do I invest when I start living off my savings?"><small>48</small><span>Retirement withdrawals</span></a><a class="navitem" href="#q50" title="Could someone else find and understand my investments?"><small>49</small><span>Statements and family access</span></a><a class="navitem" href="#q25" title="How do I know if my investment plan is actually working?"><small>50</small><span>Review and investment plan</span></a><div class="partLabel"><span>+</span>Apply what you learned</div><a class="navitem refs" href="#exam18"><small>✓</small><span>Practical exam</span></a><a class="navitem refs" href="#workbook"><small>W</small><span>Investment workbook</span></a><a class="navitem refs" href="#international"><small>INT</small><span>International checklist</span></a><a class="navitem refs" id="glossaryNav" href="#definitions"><small>Ab</small><span>Glossary</span></a><a class="navitem refs" href="#sources"><small>§</small><span>Evidence and assumptions</span></a><a class="navitem refs" href="#legal"><small>!</small><span>Important disclosures</span></a></nav><div id="matches" aria-label="Search results" hidden></div></div>
 <a href="#top" class="shade" tabindex="-1" aria-label="Return to reading"></a>
-<div class="reading"><div id="matchDock" class="matchTools" role="group" aria-label="Find in guide" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="matchPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button><button type="button" id="endMatches" title="Clear search (Esc)" aria-label="Clear search and highlights">×</button></div><div class="bar atStart"><a id="menubtn" class="menuBtn" href="#contents" aria-label="Contents and search">☰ <span>Contents</span></a><button type="button" id="returnToLesson" hidden>← Back to lesson</button><a id="where" href="#top" title="Return to the introduction">Introduction</a><div class="barRight"><button type="button" id="msearch" aria-label="Open search"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg></button><a id="prev" href="#top" aria-label="Previous question">←</a><a id="next" href="#q27" aria-label="Next question">→</a><button type="button" id="print" aria-label="Print guide"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print</button></div><div class="progress" aria-hidden="true"></div></div><main><section id="top" class="cover" aria-labelledby="bookTitle">
+<div class="reading"><div id="matchDock" class="matchTools" role="group" aria-label="Find in guide" hidden><button type="button" data-match-step="-1" title="Previous occurrence (Shift + F3)" aria-label="Previous occurrence">↑</button><span id="matchPosition" role="status" aria-live="polite"></span><button type="button" data-match-step="1" title="Next occurrence (F3)" aria-label="Next occurrence">↓</button><button type="button" id="endMatches" title="Clear search (Esc)" aria-label="Clear search and highlights">×</button></div><div class="bar atStart"><a id="menubtn" class="menuBtn" href="#contents" aria-label="Contents and search">☰ <span>Contents</span></a><button type="button" id="returnToLesson" hidden>← Back to lesson</button><a id="where" href="#top" title="Return to the introduction">Introduction</a><div class="barRight"><button type="button" id="fontBtn" aria-expanded="false" aria-controls="typeBox" aria-label="Reading size">Aa</button><button type="button" id="msearch" aria-label="Open search"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="2" fill="none"></circle><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"></path></svg></button><a id="prev" href="#top" aria-label="Previous question">←</a><a id="next" href="#q27" aria-label="Next question">→</a><button type="button" id="print" aria-label="Print guide"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print</button></div><div id="typeBox" hidden role="group" aria-label="Reading size"><div>Reading size <output id="readValue" aria-live="polite">100%</output></div><div><button id="smaller" type="button" aria-label="Decrease reading size">A−</button><button id="resetSize" type="button">Reset</button><button id="larger" type="button" aria-label="Increase reading size">A+</button></div></div><div class="progress" aria-hidden="true"></div></div><main><section id="top" class="cover" aria-labelledby="bookTitle">
 <div class="front"><svg class="horizon" viewBox="0 0 640 420" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="rays" x2="0" y2="1"><stop stop-color="#ffdf9b"/><stop offset="1" stop-color="#df9348"/></linearGradient>
@@ -1237,8 +1263,8 @@ main figure[data-diagram="45"] svg.fsvg text{font-size:16px}
 <circle cx="471" cy="148" r="72" fill="url(#rays)"/><circle cx="471" cy="148" r="72" fill="url(#etch)"/>
 <path d="M64 316C202 272 219 130 358 204S555 319 694 123" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 320C202 278 219 137 358 209S555 321 694 126" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 324C202 284 219 144 358 214S555 323 694 129" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 328C202 290 219 151 358 219S555 325 694 132" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 332C202 296 219 158 358 224S555 327 694 135" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 336C202 302 219 165 358 229S555 329 694 138" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 340C202 308 219 172 358 234S555 331 694 141" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 344C202 314 219 179 358 239S555 333 694 144" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 348C202 320 219 186 358 244S555 335 694 147" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 352C202 326 219 193 358 249S555 337 694 150" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 356C202 332 219 200 358 254S555 339 694 153" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 360C202 338 219 207 358 259S555 341 694 156" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 364C202 344 219 214 358 264S555 343 694 159" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 368C202 350 219 221 358 269S555 345 694 162" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 372C202 356 219 228 358 274S555 347 694 165" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 376C202 362 219 235 358 279S555 349 694 168" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 380C202 368 219 242 358 284S555 351 694 171" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 384C202 374 219 249 358 289S555 353 694 174" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 388C202 380 219 256 358 294S555 355 694 177" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 392C202 386 219 263 358 299S555 357 694 180" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 396C202 392 219 270 358 304S555 359 694 183" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 400C202 398 219 277 358 309S555 361 694 186" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 404C202 404 219 284 358 314S555 363 694 189" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 408C202 410 219 291 358 319S555 365 694 192" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 412C202 416 219 298 358 324S555 367 694 195" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 416C202 422 219 305 358 329S555 369 694 198" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 420C202 428 219 312 358 334S555 371 694 201" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 424C202 434 219 319 358 339S555 373 694 204" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 428C202 440 219 326 358 344S555 375 694 207" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 432C202 446 219 333 358 349S555 377 694 210" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 436C202 452 219 340 358 354S555 379 694 213" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 440C202 458 219 347 358 359S555 381 694 216" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M64 444C202 464 219 354 358 364S555 383 694 219" stroke="url(#sea)" stroke-width=".84" opacity=".52"/><path d="M0 386C202 337 251 406 383 277S551 221 685 98V440H0Z" fill="#0a3838"/><path d="M0 386C202 337 251 406 383 277S551 221 685 98" stroke="url(#sea)" stroke-width="1" opacity="0.76"/><path d="M0 388C202 341 251 405 383 281S551 225 685 104" stroke="url(#sea)" stroke-width="1" opacity="0.75"/><path d="M0 390C202 345 251 404 383 285S551 229 685 110" stroke="url(#sea)" stroke-width="1" opacity="0.74"/><path d="M0 392C202 349 251 403 383 289S551 233 685 116" stroke="url(#sea)" stroke-width="1" opacity="0.74"/><path d="M0 394C202 353 251 402 383 293S551 237 685 122" stroke="url(#sea)" stroke-width="1" opacity="0.73"/><path d="M0 396C202 357 251 401 383 297S551 241 685 128" stroke="url(#sea)" stroke-width="1" opacity="0.72"/><path d="M0 398C202 361 251 400 383 301S551 245 685 134" stroke="url(#sea)" stroke-width="1" opacity="0.71"/><path d="M0 400C202 365 251 399 383 305S551 249 685 140" stroke="url(#sea)" stroke-width="1" opacity="0.70"/><path d="M0 402C202 369 251 398 383 309S551 253 685 146" stroke="url(#sea)" stroke-width="1" opacity="0.70"/><path d="M0 404C202 373 251 397 383 313S551 257 685 152" stroke="url(#sea)" stroke-width="1" opacity="0.69"/><path d="M0 406C202 377 251 396 383 317S551 261 685 158" stroke="url(#sea)" stroke-width="1" opacity="0.68"/><path d="M0 408C202 381 251 395 383 321S551 265 685 164" stroke="url(#sea)" stroke-width="1" opacity="0.67"/><path d="M0 410C202 385 251 394 383 325S551 269 685 170" stroke="url(#sea)" stroke-width="1" opacity="0.66"/><path d="M0 412C202 389 251 393 383 329S551 273 685 176" stroke="url(#sea)" stroke-width="1" opacity="0.66"/><path d="M0 414C202 393 251 392 383 333S551 277 685 182" stroke="url(#sea)" stroke-width="1" opacity="0.65"/><path d="M0 416C202 397 251 391 383 337S551 281 685 188" stroke="url(#sea)" stroke-width="1" opacity="0.64"/><path d="M0 418C202 401 251 390 383 341S551 285 685 194" stroke="url(#sea)" stroke-width="1" opacity="0.63"/><path d="M0 420C202 405 251 389 383 345S551 289 685 200" stroke="url(#sea)" stroke-width="1" opacity="0.62"/><path d="M0 422C202 409 251 388 383 349S551 293 685 206" stroke="url(#sea)" stroke-width="1" opacity="0.62"/><path d="M0 424C202 413 251 387 383 353S551 297 685 212" stroke="url(#sea)" stroke-width="1" opacity="0.61"/><path d="M0 426C202 417 251 386 383 357S551 301 685 218" stroke="url(#sea)" stroke-width="1" opacity="0.60"/><path d="M0 428C202 421 251 385 383 361S551 305 685 224" stroke="url(#sea)" stroke-width="1" opacity="0.59"/><path d="M0 430C202 425 251 384 383 365S551 309 685 230" stroke="url(#sea)" stroke-width="1" opacity="0.58"/><path d="M0 432C202 429 251 383 383 369S551 313 685 236" stroke="url(#sea)" stroke-width="1" opacity="0.58"/><path d="M0 434C202 433 251 382 383 373S551 317 685 242" stroke="url(#sea)" stroke-width="1" opacity="0.57"/><path d="M0 436C202 437 251 381 383 377S551 321 685 248" stroke="url(#sea)" stroke-width="1" opacity="0.56"/><path d="M0 438C202 441 251 380 383 381S551 325 685 254" stroke="url(#sea)" stroke-width="1" opacity="0.55"/><path d="M0 440C202 445 251 379 383 385S551 329 685 260" stroke="url(#sea)" stroke-width="1" opacity="0.54"/><path d="M0 442C202 449 251 378 383 389S551 333 685 266" stroke="url(#sea)" stroke-width="1" opacity="0.54"/><path d="M0 444C202 453 251 377 383 393S551 337 685 272" stroke="url(#sea)" stroke-width="1" opacity="0.53"/><path d="M0 446C202 457 251 376 383 397S551 341 685 278" stroke="url(#sea)" stroke-width="1" opacity="0.52"/><path d="M0 448C202 461 251 375 383 401S551 345 685 284" stroke="url(#sea)" stroke-width="1" opacity="0.51"/><path d="M0 450C202 465 251 374 383 405S551 349 685 290" stroke="url(#sea)" stroke-width="1" opacity="0.50"/><path d="M0 452C202 469 251 373 383 409S551 353 685 296" stroke="url(#sea)" stroke-width="1" opacity="0.50"/><path d="M0 454C202 473 251 372 383 413S551 357 685 302" stroke="url(#sea)" stroke-width="1" opacity="0.49"/><path d="M0 456C202 477 251 371 383 417S551 361 685 308" stroke="url(#sea)" stroke-width="1" opacity="0.48"/><path d="M0 458C202 481 251 370 383 421S551 365 685 314" stroke="url(#sea)" stroke-width="1" opacity="0.47"/><path d="M0 460C202 485 251 369 383 425S551 369 685 320" stroke="url(#sea)" stroke-width="1" opacity="0.46"/><path d="M0 462C202 489 251 368 383 429S551 373 685 326" stroke="url(#sea)" stroke-width="1" opacity="0.46"/><path d="M0 464C202 493 251 367 383 433S551 377 685 332" stroke="url(#sea)" stroke-width="1" opacity="0.45"/><path d="M0 466C202 497 251 366 383 437S551 381 685 338" stroke="url(#sea)" stroke-width="1" opacity="0.44"/><path d="M0 468C202 501 251 365 383 441S551 385 685 344" stroke="url(#sea)" stroke-width="1" opacity="0.43"/><path d="M0 470C202 505 251 364 383 445S551 389 685 350" stroke="url(#sea)" stroke-width="1" opacity="0.42"/><path d="M0 472C202 509 251 363 383 449S551 393 685 356" stroke="url(#sea)" stroke-width="1" opacity="0.42"/><path d="M0 474C202 513 251 362 383 453S551 397 685 362" stroke="url(#sea)" stroke-width="1" opacity="0.41"/><path d="M0 476C202 517 251 361 383 457S551 401 685 368" stroke="url(#sea)" stroke-width="1" opacity="0.40"/><path d="M0 478C202 521 251 360 383 461S551 405 685 374" stroke="url(#sea)" stroke-width="1" opacity="0.39"/><path d="M0 480C202 525 251 359 383 465S551 409 685 380" stroke="url(#sea)" stroke-width="1" opacity="0.38"/><path d="M0 412C276 405 230 245 440 321S551 320 690 247V445H0Z" fill="#092f32"/><path d="M0 412C276 405 230 245 440 321S551 320 690 247" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 415C276 410 230 253 440 325S551 327 690 250" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 418C276 415 230 261 440 329S551 334 690 253" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 421C276 420 230 269 440 333S551 341 690 256" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 424C276 425 230 277 440 337S551 348 690 259" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 427C276 430 230 285 440 341S551 355 690 262" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 430C276 435 230 293 440 345S551 362 690 265" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 433C276 440 230 301 440 349S551 369 690 268" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 436C276 445 230 309 440 353S551 376 690 271" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 439C276 450 230 317 440 357S551 383 690 274" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 442C276 455 230 325 440 361S551 390 690 277" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 445C276 460 230 333 440 365S551 397 690 280" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 448C276 465 230 341 440 369S551 404 690 283" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 451C276 470 230 349 440 373S551 411 690 286" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 454C276 475 230 357 440 377S551 418 690 289" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 457C276 480 230 365 440 381S551 425 690 292" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 460C276 485 230 373 440 385S551 432 690 295" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 463C276 490 230 381 440 389S551 439 690 298" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 466C276 495 230 389 440 393S551 446 690 301" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 469C276 500 230 397 440 397S551 453 690 304" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 472C276 505 230 405 440 401S551 460 690 307" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 475C276 510 230 413 440 405S551 467 690 310" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 478C276 515 230 421 440 409S551 474 690 313" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 481C276 520 230 429 440 413S551 481 690 316" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 484C276 525 230 437 440 417S551 488 690 319" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 487C276 530 230 445 440 421S551 495 690 322" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 490C276 535 230 453 440 425S551 502 690 325" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 493C276 540 230 461 440 429S551 509 690 328" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 496C276 545 230 469 440 433S551 516 690 331" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M0 499C276 550 230 477 440 437S551 523 690 334" stroke="url(#goldLine)" stroke-width=".86" opacity=".61"/><path d="M28 398C135 395 210 272 309 296S499 300 662 15" stroke="url(#goldLine)" stroke-width="2.2"/>
 <g stroke="#ffdfa6" fill="#0e3b38" stroke-width="2"><circle cx="309" cy="296" r="5"/><circle cx="471" cy="266" r="0"/></g>
-<path fill="#f8d896" d="M333 80l1.7 7.3L342 89l-7.3 1.7L333 98l-1.7-7.3L324 89l7.3-1.7zM575 57l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg><div class="caps">Markets Unfiltered <i></i> Edition 22</div>
-<h1 id="bookTitle">The retail <br>investor’s <em>guide</em></h1><p class="intro">How can I grow my savings over time and still have money when I need it?</p><nav class="uxFast" aria-label="Guide shortcuts"><a href="#q35">Start reading <span aria-hidden="true">→</span></a><a href="#workbook"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h3"/></svg>Workbook</a><a href="#definitions"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14Q7 17 12 20Q17 17 22 19V5Q17 3 12 6v14"/></svg>Glossary</a></nav></div><a id="uxResume" hidden></a>
+<path fill="#f8d896" d="M333 80l1.7 7.3L342 89l-7.3 1.7L333 98l-1.7-7.3L324 89l7.3-1.7zM575 57l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg><div class="caps">Markets Unfiltered <i></i> Edition 23</div>
+<h1 id="bookTitle">The retail <br>investor’s <em>guide</em></h1><p class="intro">How can I grow my savings over time and still have money when I need it?</p><nav class="uxFast" aria-label="Guide shortcuts"><a href="#q35">Start reading <span aria-hidden="true">→</span></a><a href="#workbook"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h3"/></svg>Workbook</a><a href="#definitions"><svg class="lineD" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14Q7 17 12 20Q17 17 22 19V5Q17 3 12 6v14"/></svg>Glossary</a></nav></div><span class="revline">Updated <time class="revised" datetime="2027-01-01T13:44Z">1 January 2027 · 13:44 UTC</time></span><a id="uxResume" hidden></a>
 <aside class="notice22" aria-label="Important investment risks"><strong>International edition · US dollars</strong><span class="metaD">8 parts &nbsp; / &nbsp; 50 questions</span>
 <p>This AI-assisted guide is for general education. It offers no personal financial advice. A named fund, example order or workbook result does not tell you what to buy or sell.</p>
 <p><b>You can lose your entire investment.</b> Historical returns and hypothetical backtests cannot guarantee future results or limit losses. Verify the figures and local rules before acting.</p>
@@ -1888,7 +1914,7 @@ main figure[data-diagram="45"] svg.fsvg text{font-size:16px}
 <aside><div class="label">Final check</div><p id="n25-25">Can you explain what you own, what could go wrong, when to act and how to pay bills during a crash and broker failure?</p></aside>
 <details class="transfer-check" id="check-25"><summary>Try it yourself — a practical decision</summary><p>Your European fund gains 10% in euros, but each euro buys 10% fewer dollars. What is your USD return?</p><details class="transfer-answer"><summary>Check your reasoning</summary><p>1.10 × 0.90 − 1 = −1% before costs. The exchange rate affects both principal and gains.</p></details></details><div class="review-note"><h4>Final challenge: would you add a concentrated fund?</h4><p>You have $100,000 of long-term capital and can tolerate severe losses only up to roughly 40%. You can buy a broad fund or a semiconductor fund alongside accessible USD cash. You have two hours a week. The candidate data below are invented for this exercise; these are not live investment recommendations.</p><div class="tableBox"><table><thead><tr><th>Candidate</th><th>Broad fund A</th><th>Sector fund B</th></tr></thead><tbody><tr><th>Price and current earnings/unit</th><td>$200 / $10</td><td>$200 / $8</td></tr><tr><th>Assumed annual growth in earnings per unit and price paid per dollar of earnings in year 10</th><td>5% / 16×</td><td>12% / 20×</td></tr><tr><th>Assumed fall in a market crash (before currency changes)</th><td>60%</td><td>70%</td></tr><tr><th>Annual fee</th><td>0.08%</td><td>0.35%</td></tr></tbody></table></div><p><strong>Make a decision.</strong> Estimate the price of each fund in year ten. Grow earnings for ten years, then multiply by the assumed price-to-earnings ratio. What annual price growth would take $200 to that price before fees and dividends? Which assumptions worry you most?</p><p>Now test a crash in which both funds hold foreign assets and their common currency also loses 15% against the dollar. Compare 60% in A and 40% in USD cash with 50% in A, 10% in B and 40% in USD cash. Which mix would you choose, if either? What would you check before buying?</p><details class="transfer-answer"><summary>Compare your answer with a worked solution</summary><p><strong>Future prices.</strong> For A, $10 × 1.05¹⁰ × 16 ≈ $261. For B, $8 × 1.12¹⁰ × 20 ≈ $497. To find the compound yearly return, divide the future price by $200, raise the result to the power of 1/10 and subtract 1. That gives about 2.7% for A and 9.5% for B, before <a href="#g-dividend" class="gloss-link" title="Cash or other assets a company distributes to its shareholders.">dividends</a>, fees, taxes and currency movements. These are assumptions. If B grows only 5% and investors pay 16 times earnings, its price is just $8 × 1.05¹⁰ × 16 ≈ $209.</p><p><strong>Crash test.</strong> A keeps 40% of its local value and B keeps 30%. Each foreign currency unit now buys 85% as many dollars. Cash stays at $40,000. With A alone, you have $40,000 + $60,000 × 0.40 × 0.85 = $60,400, a 39.6% loss. With both funds, you have $40,000 + ($50,000 × 0.40 + $10,000 × 0.30) × 0.85 = $59,550, a 40.45% loss.</p><aside class="risk22">A loss just inside 40% in one scenario offers little protection against a worse shock. <a href="#legal">Important disclosures</a></aside><figure class="viz learnvis fcustom" data-plot="46" data-diagram="57" aria-labelledby="figureHeading57" aria-describedby="chartNote57"><div class="plotnum">Figure 46 · Example</div><div class="vtitle" id="figureHeading57">A $60,000 threshold separates two close results</div><div class="cue">Each portfolio starts with $100,000, including $40,000 in US dollar cash that stays unchanged. A falls 60% and B falls 70% in local currency. Their currency then loses 15% against the dollar. The centre line marks $60,000, a 40% loss.</div><div class="flegend" style="display:flex;justify-content:space-between;font-weight:700"><span>$59,500</span><span style="display:block;text-align:center">$60,000<br><small>40% loss</small></span><span>$60,500</span></div><div class="flimit" style="--pine:#315d81"><div><span>60% A · 40% cash</span><b>$60,400 left</b><div><i></i></div><strong>39.6% loss · $400 above</strong></div><div><span>50% A · 10% B · 40% cash</span><b>$59,550 left</b><div><i></i></div><strong>40.45% loss · $450 below</strong></div></div><figcaption id="chartNote57">In the first portfolio, a 60% fall leaves $24,000 of the $60,000 invested in A. The currency loss takes 15% of that $24,000, leaving $20,400. Add the $40,000 cash to get $60,400. Each side of the scale spans $500. The two balances differ by $850.</figcaption></figure><p><strong>Decision.</strong> Assuming constant weights, the quoted annual fees would initially cost about $48 for the first mix and $75 for the second on $100,000. The $27 difference is small compared with the uncertainty about profits. The second mix crosses the 40% limit. The first leaves almost no room for a worse crash. For example, $50,000 in A and $50,000 in cash leaves $50,000 + $50,000 × 0.40 × 0.85 = $67,000. That 33% loss leaves seven percentage points of room in this scenario. A worse shock could still breach the limit. I would test a smaller share allocation before buying either mix. Check how much of B is already in A, what the extra fees buy and whether a global fund would spread the risk better. Verify the fund’s <a href="#g-isin" class="gloss-link" title="A code that identifies a particular investment, such as one version of a fund. The same investment may trade under different short names (tickers) on different exchanges.">ISIN</a>, how closely it follows its index, how easily it trades, tax treatment, <a href="#g-custody" class="gloss-link" title="Keeping track of investments and holding them for their owners. A bank deposit works differently because the bank owes you money. The legal safeguards depend on your account and country.">custody</a> arrangements and currency costs. Write down the order you would place and how often you would compare returns and losses in dollars with the simpler mix.</p></details></div><p class="src" data-kind="Sources &amp; notes" id="n25-26"><a href="https://rpc.cfainstitute.org/sites/default/files/docs/codes-and-standards/introduction-to-the-gips-standards-for-asset-owners_requirements_online.pdf#page=23" target="_blank" rel="noopener noreferrer">CFA Institute on measuring performance</a> · Illustrative policy for education. The assumptions are specific to this case. Check account, tax and product rules for your own circumstances.</p>
 <div class="check19"><b>Worked example</b><p>If the entire $20,000 arrives at the start, losing $3,000 on $120,000 is a 2.5% loss. If it arrives just before the final statement and earns nothing, the loss on the original $100,000 is 3%. The same closing balance can tell either story.</p><b>Challenge the assumption</b><p>At $650,000, 35 years of $24,000 withdrawals at zero real growth leave a $190,000 funding gap. Cutting spending by $500 monthly from day one lowers the need to $630,000. Waiting five years before cutting adds $30,000 and leaves a $10,000 shortfall.</p></div><a class="diveReturn" href="#q25">← Back to lesson · Q50</a></div></details><section class="planLine"><h3>My plan · Part 8 of 8</h3><p class="prompt">Every ___ I will compare my results with ___. If I cannot act, ___ knows where to find the plan.</p><p class="readerAside"><a href="#plan19-review">Record this in my workbook</a></p></section><div class="trail"><a href="#top">↑ Introduction</a><a href="#exam18">Next · Practical exam →</a></div></article><section id="exam18" class="lab"><h2>Could you run this household’s portfolio?</h2><aside class="risk22">All figures and orders in this exercise are fictional. The marking guide tests reasoning under those assumptions. <a href="#legal">Important disclosures</a></aside><p>Allow 30 minutes. Write a decision and a calculation for each question before opening the model answer. Use the workbook or paper. There are 20 points. A well-supported alternative can earn full credit.</p><h3>Noah and Lea, a different household</h3><p>Their $96,000 bank balance covers everything. They owe $6,000 at 14%, have $10,000 of bills and want six months of $5,000 essentials protected. After regular spending they can save $800 each month for 20 years. They want $300,000 in today’s money, can reduce future travel spending and would struggle with a loss above 30%. They currently own no securities.</p><div class="wide" tabindex="0" role="region" aria-label="Scrollable comparison"><table><thead><tr><th>Fictional choice</th><th>Annual charge</th><th>Other terms</th></tr></thead><tbody><tr><td>A · unhedged global shares</td><td>0.12%</td><td>$45 first purchase</td></tr><tr><td>B · same index and income policy</td><td>0.22%</td><td>$5 first purchase</td></tr><tr><td>C · single industry</td><td>0.40%</td><td>Influencer promises 15% every year</td></tr><tr><td>D · USD savings</td><td>No account charge</td><td>Accessible, assume zero nominal interest in crash</td></tr></tbody></table></div><ol><li>Separate spending, debt and reserves. How much can they invest?</li><li>Test their goal at zero real growth. What can they change?</li><li>Compare A and B on a flat $18,000 purchase. What would you verify about C?</li><li>Design a mix. Assume all shares have foreign exposure. Shares lose 60% and their currency falls 15%. Show the combined result and why another shock matters.</li><li>Write a first order for A with $18,000 including costs, ask $80 and whole units. If 40 units fill, what should you check?</li><li>At review, a separate $50,000 account received $9,600 and ends at $58,000. Did the investments make money? How will you judge performance?</li><li>Explain your response to a crash, job loss and a caller demanding a release fee.</li></ol><details class="answer18"><summary>Open the worked answer and marking guide</summary><b>1 · Three points.</b> Repay $6,000, set aside $10,000 and protect $30,000. The remaining $50,000 can support the long-term plan. Keep the reserve accessible.<b>2 · Three points.</b> At zero real return, 240 payments of $800 plus $50,000 reach $242,000. The shortfall is $58,000. About $1,042 monthly would reach the target at that return. Check if the budget can support it. Delay, reduce spending or consider a range of uncertain returns.<b>3 · Three points.</b> The extra $40 to buy A saves $18 a year. Break-even takes about 2.22 years before other differences. Confirm ISIN, tax, tracking and future order costs. Reject the promise. Verify the provider and payment destination independently.<b>4 · Four points.</b> One possible split is 36% shares and 64% USD cash. Each $1 of shares becomes 0.40 × 0.85 = $0.34. $18,000 becomes $6,120. Add $32,000 and the loss is $11,880 or 23.76%. If shares lose 75% and the currency falls 20%, the overall loss is 28.8%. No maximum is guaranteed. Any alternative should protect spending and show its arithmetic.<b>5 · Two points.</b> With the $45 fee, 224 units at $80 cost $17,965 including fees. A buy limit at $80 caps the unit price but may not fill. Check whether 184 units remain open, whether fees change and when settlement occurs before placing another order.<b>6 · Two points.</b> The investment result is negative $1,600. Obtain dated contributions and values around them, then compare a time-weighted return in USD against the same target mix and review fees.<b>7 · Three points.</b> Rebalance only under the written rule after checking liquidity. During job loss, pause contributions and update the reserve. Refuse the caller and contact the provider independently. Report unexpected activity immediately.<p>If you missed a reserve, borrowed unintentionally or would pay an unverified caller, revisit those decisions even with a high score. Redo the exercise with a 20% loss limit. Under the combined 80% loss on shares in dollars (0.25 × 0.80 leaves 20%), the share weight must be no more than 25% to stay within that scenario.</p></details></section><section class="lab" id="workbook">
-<h2>My investment workbook · Edition 22</h2>
+<h2>My investment workbook · Edition 23</h2><span class="revline">Updated <time class="revised" datetime="2027-01-01T13:44Z">1 January 2027 · 13:44 UTC</time></span>
 <div id="uxWork"><div><select id="uxJump" aria-label="Jump to workbook step"><option value="">Jump to step</option><option value="1">1 · Inventory</option><option value="2">2 · Future spending</option><option value="3">3 · Drawdown</option><option value="4">4 · Fund costs</option><option value="5">5 · Written policy</option><option value="6">6 · Performance</option><option value="7">Exam answers</option></select><button type="button" id="uxSave" title="Download answers as JSON">Save</button><button type="button" id="uxLoad" title="Reopen a saved JSON file">Reopen</button></div><small id="uxStatus" role="status">Example figures · Save downloads a private, unencrypted file.</small></div>
 <aside class="risk22"><b>USD practice workbook.</b> Results depend entirely on your inputs. These hypothetical calculations provide no personal advice or guarantee against loss. The workbook cannot judge suitability or verify what you can afford. Review any saved answers before using them. <a href="#legal">Important disclosures</a></aside><p>Start with Mara’s figures or replace them with your own. Enter all amounts in US dollars. Do not reload answers recorded in another currency without converting them first. Use today’s buying power for retirement planning. In step 6 use actual statement values and cash flows in one currency. The calculator assumes end-of-month contributions that rise with inflation. Use a whole-portfolio return after tax, fees and inflation for step 2. The shock in step 3 is a separate, immediate change in market value. Steps 4 and 6 are independent examples.</p>
 <p class="readerAside">Use approximate amounts only. The workbook processes entries in this browser with no automatic saving or submission. The host receives normal page requests. Save a copy before closing. “Save my answers” downloads an unencrypted JSON text file. Use “Reopen answers” to restore it in this workbook. Keep it private. Leave out account numbers, passwords and identifying information.</p>
@@ -1969,11 +1995,11 @@ main figure[data-diagram="45"] svg.fsvg text{font-size:16px}
 <p>Check the dates. A three-day study may include the day before the news broke. You could not have earned that day’s return by buying after the announcement. Over longer periods, other news can affect the result and several events may cover the same dates.</p>
 <p>Check how often investors gained. If nine shares each lose 1% and one gains 19%, the average gain is 1%. Yet nine out of ten lost money. You need the individual results or a published count to know how often a strategy worked.</p>
 <p>The studies cover different countries and periods. We did not obtain a complete set of individual events for 2006–2025. The published averages cannot tell you what you would have earned after trading costs, subscriptions, taxes and currency conversion.</p>
-<details><summary>How could I test a trading rule based on the news?</summary><p>Define the event before looking at the results. Record when the news became public and the first price you could realistically trade at. Distinguish announced share purchases from completed ones. Include failed deals and companies that stopped trading, recording what their investors received. Adjust prices for share splits.</p><p>Compare returns after 3, 12 and 36 months with an alternative of similar risk. Report the average, the middle result and the range of outcomes, including the best and worst 10%. Count how often you gained, lost or beat the alternative. Check whether the pattern holds in other periods and groups of companies.</p></details></div><p class="note" id="src-19">Revised 31 December 2026 · Edition 22. Invented examples illustrate calculations. Past results cannot tell you what you will earn. Rounding can cause small differences. This guide provides general education and does not give personal investment, legal or tax advice.</p>
+<details><summary>How could I test a trading rule based on the news?</summary><p>Define the event before looking at the results. Record when the news became public and the first price you could realistically trade at. Distinguish announced share purchases from completed ones. Include failed deals and companies that stopped trading, recording what their investors received. Adjust prices for share splits.</p><p>Compare returns after 3, 12 and 36 months with an alternative of similar risk. Report the average, the middle result and the range of outcomes, including the best and worst 10%. Count how often you gained, lost or beat the alternative. Check whether the pattern holds in other periods and groups of companies.</p></details></div><p class="note" id="src-19">Revised <time class="revised" datetime="2027-01-01T13:44Z">1 January 2027 · 13:44 UTC</time> · Edition 23. Invented examples illustrate calculations. Past results cannot tell you what you will earn. Rounding can cause small differences. This guide provides general education and does not give personal investment, legal or tax advice.</p>
 <a class="back" href="#top">↑ Back to the questions</a>
 </section><section id="legal" class="lab" tabindex="-1" aria-labelledby="legalHeading">
 <h2 id="legalHeading">Important disclosures</h2>
-<p><b>Markets Unfiltered · International USD edition 22 · 31 December 2026</b></p>
+<p><b>Markets Unfiltered · International USD Edition 23 · <time class="revised" datetime="2027-01-01T13:44Z">1 January 2027 · 13:44 UTC</time></b></p>
 <h3>Purpose and scope</h3>
 <p>The guide, diagrams, exercises and workbook explain how to evaluate investments. They provide general education only. They do not provide personal investment, legal, accounting or tax advice. Reading the guide or using a calculator does not establish an advisory, brokerage or fiduciary relationship. Nobody monitors your account or updates your plan through this site.</p>
 <p>Company names, funds, tickers, portfolio weights, trade rules and order examples illustrate specific concepts. They are neither offers nor solicitations to transact. No product has been assessed for your circumstances. A worked answer describes what follows from assumptions, including when it uses the first person.</p>
@@ -2732,11 +2758,43 @@ $('uxJump').onchange=e=>{
 };
 form.oninput=e=>{if(!fields.includes(e.target))return;
  if(!dirty||!status.textContent.startsWith('Unsaved'))updateStatus(true,'Unsaved changes · Save a copy before leaving.');if(['first','added','taken','last'].includes(e.target.name))form.elements.prior.value='';refresh()};form.onsubmit=e=>e.preventDefault();form.onreset=e=>{if(!confirm('Replace your entries with the example?'))e.preventDefault();else setTimeout(()=>{refresh();updateStatus(false,"Example figures restored.");},0)};
-$('save18').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({edition:22,currency:"USD",answers:Object.fromEntries(fields.map(f=>[f.name,f.value]))},null,2)],{type:'application/json'}));a.download='My_investment_plan_USD.json';a.click();updateStatus(false,'Download requested · Check your downloads for the file.');setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('open18').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>1000000)throw Error();let d=JSON.parse(await f.text());if(d.edition===18&&d.answers){d.answers.bridge='0';d.answers.prior='';for(let i=1;i<=7;i++)d.answers['exam'+i]=''}if(![18,19,20,21,22].includes(d.edition)||(d.edition===22&&d.currency!=="USD")||!fields.every(k=>typeof d.answers[k.name]==='string'))throw Error();if(!confirm(d.edition<22?'This older file has no reliable currency label. Load only if all amounts are already in US dollars. No conversion will occur. Replace the current entries?':'Replace the displayed entries with this USD plan?'))return;fields.forEach(k=>k.value=d.answers[k.name]);refresh();updateStatus(false,'USD answers loaded.');$('notice18').textContent='Answers loaded.'}catch{updateStatus(dirty,'Could not open file. Use a saved USD workbook JSON file.'+(dirty?' Unsaved edits kept.':''));$('notice18').textContent='Use a valid USD workbook JSON file. No currency conversion is provided.'}finally{e.target.value=''}};
+const guideEdition=Number(document.querySelector('meta[name="guide-edition"]').content);
+$('save18').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({edition:guideEdition,updated:document.querySelector("time.revised").dateTime,currency:"USD",answers:Object.fromEntries(fields.map(f=>[f.name,f.value]))},null,2)],{type:'application/json'}));a.download='My_investment_plan_USD.json';a.click();updateStatus(false,'Download requested · Check your downloads for the file.');setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('open18').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>1000000)throw Error();let d=JSON.parse(await f.text());if(d.edition===18&&d.answers){d.answers.bridge='0';d.answers.prior='';for(let i=1;i<=7;i++)d.answers['exam'+i]=''}if(!Number.isInteger(d.edition)||d.edition<18||d.edition>guideEdition||(d.edition>=22&&d.currency!=="USD")||!fields.every(k=>typeof d.answers[k.name]==='string'))throw Error();if(!confirm(d.edition<22?'This older file has no reliable currency label. Load only if all amounts are already in US dollars. No conversion will occur. Replace the current entries?':'Replace the displayed entries with this USD plan?'))return;fields.forEach(k=>k.value=d.answers[k.name]);refresh();updateStatus(false,'USD answers loaded.');$('notice18').textContent='Answers loaded.'}catch{updateStatus(dirty,'Could not open file. Use a saved USD workbook JSON file.'+(dirty?' Unsaved edits kept.':''));$('notice18').textContent='Use a valid USD workbook JSON file. No currency conversion is provided.'}finally{e.target.value=''}};
 $('print18').onclick=()=>{document.body.classList.add('onlybook');window.print()};
 let exam=form.querySelector('details'),wasOpen=false;
 window.addEventListener('beforeprint',()=>{wasOpen=exam.open;exam.open=true;for(let f of fields){let p=document.createElement('p');p.className='printanswer';p.textContent=f.value||'_____________________________';f.after(p)}});
 window.addEventListener('afterprint',()=>{exam.open=wasOpen;document.body.classList.remove('onlybook');document.querySelectorAll('.printanswer').forEach(p=>p.remove())});refresh()
+})();
+</script><script>(()=>{
+const byId=id=>document.getElementById(id), btn=byId('fontBtn'),box=byId('typeBox'),root=document.documentElement,key='markets-unfiltered.readingSize';
+let size=100;
+try{const saved=Number(localStorage.getItem(key));if(saved>=90&&saved<=150&&saved%10===0)size=saved}catch{}
+function apply(next,save){
+ const x=innerWidth>940?innerWidth*.65:innerWidth*.5,y=Math.min(160,innerHeight/3);
+ const el=save&&document.elementsFromPoint(x,y).find(e=>e.matches('main *')&&e.getBoundingClientRect().height<innerHeight*2);
+ if(save)root.style.overflowAnchor='none';
+ const top=el&&el.getBoundingClientRect().top;
+ size=Math.max(90,Math.min(150,next));
+ root.style.setProperty('--reading',size/100);root.toggleAttribute('data-large',size>100);
+ byId('readValue').value=size+'%';
+ byId('smaller').disabled=size===90;byId('larger').disabled=size===150;
+ btn.title='Reading size · '+size+'%';
+ if(save){
+   try{localStorage.setItem(key,String(size))}catch{}
+   if(el)window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:'instant'});
+   requestAnimationFrame(()=>root.style.removeProperty('overflow-anchor'));
+ }
+}
+function toggle(open){box.hidden=!open;btn.setAttribute('aria-expanded',String(open))}
+btn.onclick=()=>toggle(box.hidden);
+btn.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey&&!box.hidden){e.preventDefault();box.querySelector('button:enabled').focus()}};
+byId('smaller').onclick=()=>apply(size-10,true);
+byId('larger').onclick=()=>apply(size+10,true);
+byId('resetSize').onclick=()=>apply(100,true);
+document.addEventListener('click',e=>{if(!box.contains(e.target)&&!btn.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){toggle(false);btn.focus()}});
+document.addEventListener('focusin',e=>{if(!box.contains(e.target)&&e.target!==btn)toggle(false)});
+apply(size,false)
 })();
 </script></body></html>
